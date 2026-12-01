@@ -67,6 +67,34 @@ final class GampetooCoreTests: XCTestCase {
         XCTAssertEqual(shiftedDay.workoutId, "push")
     }
 
+    func testQueryingTomorrowNeverMutatesOrRotatesCycleAnchor() {
+        let kv = InMemoryKeyValueStore()
+        let programEngine = ProgramEngine(store: kv)
+        let user = "emad"
+
+        let today = Date()
+        let todayISO = DateUtility.todayLocalISO(today)
+        let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: today)!
+
+        var program = SeedDataLoader.shared.makeFreshDefaultProgram(startDate: todayISO)
+        program.workout = WorkoutCycle(days: [
+            WorkoutDay(id: "d1", workoutId: nil, title: "استراحت", activity: .walk),
+            WorkoutDay(id: "d2", workoutId: "push", title: "پوش", activity: .workout),
+            WorkoutDay(id: "d3", workoutId: "pull", title: "پول", activity: .workout),
+        ])
+        program.cycleAnchor = CycleAnchor(date: todayISO, dayIndex: 0)
+        programEngine.savePrograms(ProgramsState(activeProgramId: program.id, programs: [program]), username: user)
+
+        // Repeatedly querying today + tomorrow (like HomeView renders) must keep both completely stable
+        for _ in 0..<10 {
+            let tDay = programEngine.programDay(username: user, date: today)
+            let nextDay = programEngine.programDay(username: user, date: tomorrow)
+            XCTAssertEqual(tDay.id, "d1")
+            XCTAssertEqual(nextDay.id, "d2")
+            XCTAssertEqual(programEngine.getActiveProgram(username: user).cycleAnchor, CycleAnchor(date: todayISO, dayIndex: 0))
+        }
+    }
+
     // MARK: - 4. Workout Resolution (Overrides + Order + Sets)
 
     func testResolveTodaysWorkoutAppliesOverridesAndCustomOrder() {

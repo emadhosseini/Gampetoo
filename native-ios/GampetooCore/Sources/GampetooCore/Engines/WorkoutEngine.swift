@@ -188,7 +188,7 @@ public final class WorkoutEngine: @unchecked Sendable {
         date: Date = Date(),
         todayISO: String? = nil
     ) -> ResolvedTodaysWorkout {
-        let effectiveToday = todayISO ?? DateUtility.toLocalDateString(date)
+        let effectiveToday = todayISO ?? DateUtility.todayLocalISO()
         let hasProgram = programEngine.hasStartDate(username: username)
         let day = hasProgram ? programEngine.programDay(username: username, date: date, todayISO: effectiveToday) : nil
         let session = getSession(username: username, todayISO: effectiveToday)

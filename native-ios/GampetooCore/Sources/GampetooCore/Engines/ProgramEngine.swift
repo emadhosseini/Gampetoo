@@ -139,7 +139,7 @@ public final class ProgramEngine: @unchecked Sendable {
     public func programDayIndex(username: String, date: Date = Date(), todayISO: String? = nil) -> Int {
         let program = getActiveProgram(username: username)
         guard !program.startDate.isEmpty else { return 0 }
-        let effectiveToday = todayISO ?? DateUtility.todayLocalISO(date)
+        let effectiveToday = todayISO ?? DateUtility.todayLocalISO()
         let anchor = resolveCycleAnchor(username: username, todayISO: effectiveToday)
         let targetISO = DateUtility.toLocalDateString(date)
         let diff = DateUtility.daysBetween(from: anchor.date, to: targetISO)
