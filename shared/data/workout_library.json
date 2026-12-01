@@ -1,0 +1,2996 @@
+[
+  {
+    "id": "push",
+    "title": "پوش",
+    "groups": [
+      {
+        "id": "chest",
+        "title": "سینه",
+        "exercises": [
+          {
+            "id": "chest-press",
+            "name": "پرس سینه هالتر",
+            "nameEn": "Barbell Bench Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "پایه‌ای‌ترین و مؤثرترین حرکت برای حجم‌دهی به کل عضله سینه، مخصوصاً بخش میانی آن. همزمان فشار زیادی روی پشت‌بازو و بخش جلویی سرشانه وارد می‌کند. چون با هالتر و وزنه سنگین انجام می‌شود، بهترین گزینه برای افزایش قدرت کلی بالاتنه است.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Triceps",
+              "Front Deltoids"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "dumbbell-bench-press",
+            "name": "پرس سینه دمبل",
+            "nameEn": "Dumbbell Bench Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "همان کارکرد پرس هالتر را دارد اما دامنه حرکتی بازتری به سینه می‌دهد و کشش بیشتری در پایین حرکت ایجاد می‌کند. پشت‌بازو و سرشانه جلویی هم درگیر می‌شوند. چون هر دست جدا کار می‌کند، عدم تعادل قدرت بین دو سمت بدن را برطرف می‌کند.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Triceps",
+              "Front Deltoids"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "incline-barbell-press",
+            "name": "پرس بالا سینه هالتر",
+            "nameEn": "Incline Barbell Bench Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "زاویه شیب‌دار نیمکت باعث می‌شود فشار اصلی روی بخش بالایی عضله سینه بیفتد، جایی که معمولاً عقب‌ماندگی دارد. سرشانه جلویی در این حرکت درگیری بیشتری نسبت به پرس تخت دارد و پشت‌بازو هم کمک می‌کند. برای ساختن ظاهر پُر و برجسته قفسه سینه ضروری است.",
+            "primaryMuscle": "Upper Chest",
+            "secondaryMuscles": [
+              "Front Deltoids",
+              "Triceps"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "incline-dumbbell-press",
+            "name": "پرس بالا سینه دمبل",
+            "nameEn": "Incline Dumbbell Bench Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "نسخه دمبلی پرس بالا سینه که کشش و دامنه حرکتی بیشتری به بخش بالایی سینه می‌دهد. سرشانه جلویی و پشت‌بازو به‌عنوان عضلات کمکی وارد عمل می‌شوند. برای کسانی که با هالتر در مفصل شانه احساس فشار می‌کنند گزینه راحت‌تری است.",
+            "primaryMuscle": "Upper Chest",
+            "secondaryMuscles": [
+              "Front Deltoids",
+              "Triceps"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "decline-bench-press",
+            "name": "پرس پایین سینه",
+            "nameEn": "Decline Barbell Bench Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "با شیب رو به پایین، تمرکز حرکت روی بخش زیرین عضله سینه می‌رود و به خط زیر سینه فرم می‌دهد. پشت‌بازو کمک قابل توجهی می‌کند اما درگیری سرشانه نسبت به پرس بالا سینه کمتر است. معمولاً فشار کمتری به مفصل شانه وارد می‌کند.",
+            "primaryMuscle": "Lower Chest",
+            "secondaryMuscles": [
+              "Triceps",
+              "Front Deltoids"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "chest-press-machine",
+            "name": "پرس سینه دستگاه",
+            "nameEn": "Machine Chest Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "مسیر حرکت توسط دستگاه کنترل می‌شود، بنابراین می‌توانید بدون نگرانی از تعادل، تمام تمرکز را روی انقباض عضله سینه بگذارید. پشت‌بازو و سرشانه جلویی کمک می‌کنند اما نقششان کمتر از حرکات آزاد است. گزینه‌ای امن برای مبتدی‌ها و برای ست‌های پایانی تا حد ناتوانی.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Triceps",
+              "Front Deltoids"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "smith-chest-press",
+            "name": "پرس سینه اسمیت",
+            "nameEn": "Smith Machine Bench Press",
+            "description": "روی نیمکت تخت و با میله‌ای که روی ریل اسمیت حرکت می‌کند، کل عضله سینه زیر فشار قرار می‌گیرد. پشت‌بازو و سرشانه جلویی به‌عنوان عضلات کمکی درگیر می‌شوند. چون نیازی به تعادل نیست، می‌توانید بدون یار کمکی سنگین بزنید.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Triceps",
+              "Front Deltoids"
+            ],
+            "equipment": "Smith Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "dumbbell-fly",
+            "name": "فلای دمبل",
+            "nameEn": "Dumbbell Fly",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "یک حرکت تک‌مفصلی که با باز و بسته کردن دست‌ها، کشش عمیقی روی عضله سینه ایجاد می‌کند و روی عرض و تفکیک آن کار می‌کند. سرشانه جلویی کمی درگیر می‌شود اما پشت‌بازو تقریباً نقشی ندارد. باید با وزنه سبک‌تر و کنترل کامل انجام شود.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Front Deltoids"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "cable-fly",
+            "name": "فلای سیم‌کش",
+            "nameEn": "Cable Fly",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "برخلاف دمبل، سیم‌کش در تمام طول دامنه حرکت فشار ثابتی روی عضله سینه نگه می‌دارد و انقباض انتهایی بسیار قوی‌تری می‌دهد. عمدتاً روی بخش میانی و داخلی سینه کار می‌کند و سرشانه جلویی به‌عنوان عضله ثانویه کمک جزئی دارد. برای پایان‌بندی تمرین سینه عالی است.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Front Deltoids"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "pec-deck-fly",
+            "name": "فلای دستگاه پروانه",
+            "nameEn": "Pec Deck Fly",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "دستگاه پروانه مسیر حرکت را کاملاً ثابت نگه می‌دارد و اجازه می‌دهد بدون درگیری تعادل، فقط روی فشرده کردن عضله سینه تمرکز کنید. سرشانه جلویی درگیری خیلی کمی دارد و پشت‌بازو کاملاً خارج از حرکت است. بهترین گزینه برای حس کردن انقباض سینه.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Front Deltoids"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "cable-crossover",
+            "name": "کراس اور",
+            "nameEn": "Cable Crossover",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "دست‌ها از بالا روی هم عبور می‌کنند و همین باعث انقباض کامل بخش داخلی و پایینی عضله سینه می‌شود. سرشانه جلویی کمک جزئی می‌کند و فشار در تمام دامنه حرکت ثابت می‌ماند. برای تفکیک و خط انداختن روی سینه یکی از بهترین‌هاست.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Front Deltoids"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "pushup",
+            "name": "شنا سوئدی",
+            "nameEn": "Push Up",
+            "sets": 3,
+            "reps": 15,
+            "enabled": false,
+            "metValue": 5,
+            "description": "حرکتی با وزن بدن که کل عضله سینه را همراه با پشت‌بازو و سرشانه جلویی درگیر می‌کند. عضلات مرکزی بدن هم برای حفظ خط صاف بدن فعال می‌مانند. بدون هیچ تجهیزاتی قابل اجراست و برای گرم کردن یا ست‌های پایانی عالی است.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Triceps",
+              "Front Deltoids",
+              "Abdominals"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "chest-dip",
+            "name": "دیپ سینه",
+            "nameEn": "Chest Dip",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "با خم کردن بالاتنه به جلو، فشار حرکت روی بخش پایینی عضله سینه متمرکز می‌شود. پشت‌بازو و سرشانه جلویی نقش کمکی پررنگی دارند. یکی از قوی‌ترین حرکات با وزن بدن برای ساختن حجم بالاتنه است.",
+            "primaryMuscle": "Lower Chest",
+            "secondaryMuscles": [
+              "Triceps",
+              "Front Deltoids"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "machine-butterfly-hammer-grip",
+            "name": "باترفلای دستگاه چکشی",
+            "nameEn": "Machine Butterfly (Hammer Grip)",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "گرفتن دسته‌ها به شکل چکشی، فشار حرکت را بیشتر روی بخش داخلی و پایینی عضله سینه متمرکز می‌کند. سرشانه جلویی هم به‌صورت کمکی درگیر می‌شود. مسیر ثابت دستگاه اجرای آن را ساده و کم‌خطر می‌کند.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Front Deltoids"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "cable-chest-press",
+            "name": "پرس سینه سیم‌کش",
+            "nameEn": "Standing Cable Chest Press",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "با کشش ثابت سیم‌کش در تمام دامنه حرکت، عضله سینه زیر فشار پیوسته قرار می‌گیرد و بسته به ارتفاع قرقره می‌توان بخش میانی، بالایی یا زیر سینه را هدف گرفت. پشت‌بازو، سرشانه جلویی و عضلات مرکزی برای حفظ تعادل درگیر می‌شوند. گزینه‌ای ایمن برای کنترل مسیر حرکت و فشار مداوم.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Triceps",
+              "Front Deltoids",
+              "Abdominals"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Compound"
+          }
+        ]
+      },
+      {
+        "id": "shoulders",
+        "title": "سرشانه",
+        "exercises": [
+          {
+            "id": "barbell-shoulder-press",
+            "name": "پرس سرشانه هالتر",
+            "nameEn": "Barbell Overhead Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "اصلی‌ترین حرکت برای ساختن قدرت و حجم سرشانه، با تمرکز روی بخش جلویی و میانی دلتوئید. پشت‌بازو و عضلات کول به‌عنوان کمکی وارد عمل می‌شوند. چون ایستاده انجام می‌شود، عضلات مرکزی بدن هم برای ثابت نگه داشتن تنه فعال می‌مانند.",
+            "primaryMuscle": "Front Deltoids",
+            "secondaryMuscles": [
+              "Side Deltoids",
+              "Triceps",
+              "Traps"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "dumbbell-shoulder-press",
+            "name": "پرس سرشانه دمبل",
+            "nameEn": "Dumbbell Shoulder Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "دامنه حرکتی طبیعی‌تری نسبت به هالتر دارد و بخش جلویی و میانی سرشانه را همزمان درگیر می‌کند. پشت‌بازو در قسمت پایانی حرکت کمک می‌کند. چون هر دست مستقل کار می‌کند، تعادل قدرت بین دو شانه را اصلاح می‌کند.",
+            "primaryMuscle": "Front Deltoids",
+            "secondaryMuscles": [
+              "Side Deltoids",
+              "Triceps"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "arnold-press",
+            "name": "آرنولد پرس",
+            "nameEn": "Arnold Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "چرخش مچ در طول حرکت باعث می‌شود هر سه بخش سرشانه، به‌ویژه جلویی و میانی، در یک تکرار درگیر شوند. پشت‌بازو نقش کمکی دارد و دامنه حرکت از پرس معمولی بیشتر است. برای رشد همه‌جانبه دلتوئید بسیار مؤثر است.",
+            "primaryMuscle": "Front Deltoids",
+            "secondaryMuscles": [
+              "Side Deltoids",
+              "Triceps"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "machine-shoulder-press",
+            "name": "پرس سرشانه دستگاه",
+            "nameEn": "Machine Shoulder Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "مسیر ثابت دستگاه نیاز به تعادل را حذف می‌کند و اجازه می‌دهد تمرکز کامل روی فشار آوردن به سرشانه جلویی و میانی باشد. پشت‌بازو کمک می‌کند اما درگیری عضلات مرکزی بدن بسیار کم است. برای مبتدی‌ها و ست‌های سنگین پایانی مناسب است.",
+            "primaryMuscle": "Front Deltoids",
+            "secondaryMuscles": [
+              "Side Deltoids",
+              "Triceps"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "lateral-raise",
+            "name": "نشر جانب",
+            "nameEn": "Dumbbell Lateral Raise",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "مهم‌ترین حرکت برای بخش میانی سرشانه که مستقیماً روی عرض و پهنای شانه‌ها کار می‌کند. عضلات کول در بالای حرکت کمی درگیر می‌شوند. باید با وزنه سبک و بدون تاب دادن بدن اجرا شود تا فشار روی خود دلتوئید بماند.",
+            "primaryMuscle": "Side Deltoids",
+            "secondaryMuscles": [
+              "Traps"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "cable-lateral-raise",
+            "name": "نشر جانب سیم‌کش",
+            "nameEn": "Cable Lateral Raise",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "نسخه سیم‌کشی نشر جانب که برخلاف دمبل، از همان ابتدای حرکت فشار را روی بخش میانی سرشانه نگه می‌دارد. عضلات کول کمک بسیار جزئی می‌کنند. برای کسانی که در نشر دمبل حس خوبی از عضله نمی‌گیرند گزینه بهتری است.",
+            "primaryMuscle": "Side Deltoids",
+            "secondaryMuscles": [
+              "Traps"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "front-raise",
+            "name": "نشر جلو",
+            "nameEn": "Dumbbell Front Raise",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "به‌طور مستقیم بخش جلویی سرشانه را هدف می‌گیرد و به برجستگی جلوی شانه فرم می‌دهد. بخش بالایی عضله سینه و کول کمک جزئی می‌کنند. چون سرشانه جلویی در همه حرکات پرس درگیر است، معمولاً به حجم کمی از این حرکت نیاز است.",
+            "primaryMuscle": "Front Deltoids",
+            "secondaryMuscles": [
+              "Upper Chest",
+              "Traps"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "dumbbell-standing-alternate-vertical-front-raise",
+            "name": "سرشانه نشر از جلو دمبل چکشی متناوب",
+            "nameEn": "Dumbbell Standing Alternate Vertical Front Raises",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "گرفتن دمبل به‌صورت عمودی و چکشی، فشار حرکت را روی بخش جلویی سرشانه متمرکز می‌کند. اجرای متناوب هر دست به تمرکز و کنترل بیشتری در حرکت نیاز دارد. عضلات مرکزی بدن برای ثابت نگه داشتن تنه در حین اجرا فعال می‌مانند.",
+            "primaryMuscle": "Front Deltoids",
+            "secondaryMuscles": [
+              "Upper Chest",
+              "Traps"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "bent-over-raise",
+            "name": "نشر خم",
+            "nameEn": "Bent Over Reverse Fly",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "با خم شدن به جلو، فشار روی بخش عقبی سرشانه می‌افتد که در برنامه‌های پوش معمولاً نادیده گرفته می‌شود. عضلات میانی پشت و کول هم درگیر می‌شوند. تقویت این بخش به تعادل شانه و اصلاح افتادگی شانه‌ها کمک می‌کند.",
+            "primaryMuscle": "Rear Deltoids",
+            "secondaryMuscles": [
+              "Traps",
+              "Middle Back"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "machine-lateral-raise",
+            "name": "نشر جانب دستگاه",
+            "nameEn": "Machine Lateral Raise",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "مسیر کنترل‌شده دستگاه اجازه می‌دهد بدون تاب دادن تنه و با فشار پیوسته در تمام دامنه حرکت، بخش میانی سرشانه را هدف بگیرید. عضلات کول کمک جزئی می‌کنند. گزینه‌ای ایمن و دقیق برای پهن کردن شانه‌ها.",
+            "primaryMuscle": "Side Deltoids",
+            "secondaryMuscles": [
+              "Traps"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation"
+          }
+        ]
+      },
+      {
+        "id": "triceps",
+        "title": "پشت بازو",
+        "exercises": [
+          {
+            "id": "close-grip-bench-press",
+            "name": "پرس سینه دست جمع",
+            "nameEn": "Close Grip Bench Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "با نزدیک کردن فاصله دست‌ها روی هالتر، بار اصلی حرکت از سینه به پشت‌بازو منتقل می‌شود. عضله سینه و سرشانه جلویی هم به‌عنوان کمکی درگیر می‌مانند. سنگین‌ترین و بهترین حرکت چندمفصلی برای ساختن حجم پشت‌بازو است.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Chest",
+              "Front Deltoids"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "cable-pushdown",
+            "name": "پشت بازو سیم‌کش",
+            "nameEn": "Cable Pushdown",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "حرکت پایه‌ای تفکیکی برای پشت‌بازو که فشار ثابتی در تمام دامنه حرکت روی هر سه سر این عضله نگه می‌دارد. عضله ساعد برای گرفتن میله کمی درگیر می‌شود. برای حجم دادن به کل پشت‌بازو مناسب است.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "rope-pushdown",
+            "name": "پشت بازو طناب",
+            "nameEn": "Rope Pushdown",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "باز کردن طناب در انتهای حرکت باعث انقباض کامل‌تر پشت‌بازو، مخصوصاً سر خارجی آن، می‌شود. ساعد نقش کمکی جزئی دارد. نسبت به میله صاف، فشار کمتری به مچ وارد می‌کند.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "lying-barbell-extension",
+            "name": "پشت بازو هالتر خوابیده",
+            "nameEn": "Lying Triceps Extension",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "معروف به اسکال کراشر، که با باز و بسته کردن آرنج در حالت خوابیده، کشش عمیقی روی سر بلند پشت‌بازو ایجاد می‌کند. سرشانه جلویی برای ثابت نگه داشتن بازو کمی درگیر می‌شود. یکی از مؤثرترین حرکات برای ضخامت پشت‌بازو است.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Front Deltoids"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "overhead-dumbbell-extension",
+            "name": "پشت بازو دمبل بالای سر",
+            "nameEn": "Overhead Dumbbell Extension",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "قرار گرفتن بازو بالای سر باعث کشش حداکثری سر بلند پشت‌بازو می‌شود، بخشی که در حرکات سیم‌کش کمتر درگیر می‌شود. عضلات مرکزی بدن برای حفظ حالت تنه فعال می‌مانند. برای رشد کامل و بلندی پشت‌بازو ضروری است.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Abdominals"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "overhead-cable-extension",
+            "name": "پشت بازو سیم‌کش بالای سر",
+            "nameEn": "Overhead Cable Extension",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "همان زاویه کششی حرکت بالای سر را دارد اما با فشار ثابت سیم‌کش در تمام دامنه حرکت. تمرکز اصلی روی سر بلند پشت‌بازو است و ساعد کمک جزئی می‌کند. گزینه‌ای بسیار خوب برای ست‌های پرتکرار پایان تمرین.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "machine-triceps",
+            "name": "پشت بازو دستگاه",
+            "nameEn": "Machine Triceps Extension",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "مسیر ثابت دستگاه اجازه می‌دهد بدون درگیری تعادل، تمام فشار روی پشت‌بازو بماند. عضلات کمکی تقریباً هیچ نقشی ندارند. برای مبتدی‌ها و برای رساندن عضله به ناتوانی کامل در ست آخر مناسب است.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [],
+            "equipment": "Machine",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "triceps-dip",
+            "name": "دیپ پشت بازو",
+            "nameEn": "Triceps Dip",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5,
+            "description": "با نگه داشتن بالاتنه صاف و عمود، بار حرکت به‌جای سینه روی پشت‌بازو می‌افتد. سینه و سرشانه جلویی کمک می‌کنند اما نقش اصلی با پشت‌بازوست. یکی از سنگین‌ترین حرکات با وزن بدن برای این عضله است.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Chest",
+              "Front Deltoids"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "bench-dip",
+            "name": "دیپ روی نیمکت",
+            "nameEn": "Bench Dip",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "نسخه ساده‌تر دیپ که با تکیه دادن دست‌ها روی نیمکت انجام می‌شود و مستقیماً پشت‌بازو را هدف می‌گیرد. سرشانه جلویی و سینه کمک جزئی می‌کنند. برای مبتدی‌ها یا اجرای بدون دستگاه گزینه خوبی است.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Front Deltoids",
+              "Chest"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound"
+          },
+          {
+            "id": "triceps-kickback",
+            "name": "کیک‌بک",
+            "nameEn": "Dumbbell Triceps Kickback",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "در انتهای حرکت، پشت‌بازو به حداکثر انقباض می‌رسد و همین آن را به یک حرکت تفکیکی خالص تبدیل می‌کند. سرشانه عقبی برای ثابت نگه داشتن بازو کمی درگیر می‌شود. باید با وزنه سبک و اجرای کنترل‌شده انجام شود.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Rear Deltoids"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "cable-standing-one-arm-triceps-extension-reverse",
+            "name": "پشت بازو سیم کش ایستاده تک دست برعکس",
+            "nameEn": "Cable Standing One Arm Triceps Extension",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "گرفتن دسته با کف دست رو به بالا، فشار حرکت را روی سر داخلی پشت‌بازو متمرکز می‌کند. اجرای تک‌دست به تمرکز کامل روی هر بازو کمک می‌کند. برای رفع عدم تعادل قدرت بین دو دست گزینه خوبی است.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation"
+          },
+          {
+            "id": "standing-cable-triceps-extension",
+            "name": "پشت بازو سیم کش ایستاده",
+            "nameEn": "Standing Cable Triceps Extension",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5,
+            "description": "حالت ایستاده به بدن اجازه می‌دهد از عضلات مرکزی برای ثابت نگه داشتن تنه استفاده کند و در عین حال فشار ثابت سیم‌کش روی پشت‌بازو بماند. هر دو سر پشت‌بازو با گرفتن میله صاف درگیر می‌شوند. حرکتی ساده و مناسب برای هر سطحی است.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pull",
+    "title": "پول",
+    "groups": [
+      {
+        "id": "back",
+        "title": "پشت",
+        "exercises": [
+          {
+            "id": "pull-up",
+            "name": "بارفیکس",
+            "nameEn": "Pull Up",
+            "description": "بهترین حرکت با وزن بدن برای پهن کردن عضلات پشت (زیربغل) و ساختن فرم V شکل بالاتنه. جلو بازو و ساعد به‌عنوان عضلات کمکی فشار زیادی تحمل می‌کنند. چون تمام وزن بدن را جابه‌جا می‌کنید، شاخص خوبی از قدرت نسبی بدن است.",
+            "primaryMuscle": "Lats",
+            "secondaryMuscles": [
+              "Biceps",
+              "Middle Back",
+              "Forearms"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "lat-pulldown",
+            "name": "لت سیم‌کش دست جمع",
+            "nameEn": "Close Grip Lat Pulldown",
+            "description": "با فاصله کم دست‌ها، فشار بیشتری روی ضخامت و بخش پایینی عضلات زیربغل می‌آید. جلو بازو و عضلات میانی پشت هم درگیر می‌شوند. برای کسانی که هنوز بارفیکس نمی‌توانند بزنند جایگزین بسیار خوبی است.",
+            "primaryMuscle": "Lats",
+            "secondaryMuscles": [
+              "Biceps",
+              "Middle Back"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "barbell-row",
+            "name": "قایقی هالتر خم",
+            "nameEn": "Bent Over Barbell Row",
+            "description": "حرکت پایه برای ضخامت دادن به کل عضلات پشت، از زیربغل تا بخش میانی کتف‌ها. جلو بازو و سرشانه عقبی کمک می‌کنند و فیله کمر برای ثابت نگه داشتن تنه فعال می‌ماند. یکی از سنگین‌ترین و مؤثرترین حرکات روز پشت است.",
+            "primaryMuscle": "Middle Back",
+            "secondaryMuscles": [
+              "Lats",
+              "Biceps",
+              "Rear Deltoids",
+              "Lower Back"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "seated-row",
+            "name": "زیر بغل سیم کش قایقی",
+            "nameEn": "Seated Cable Row",
+            "description": "فشار ثابت سیم‌کش در تمام دامنه حرکت، ضخامت عضلات میانی پشت را هدف می‌گیرد. زیربغل و جلو بازو کمک می‌کنند و چون نشسته انجام می‌شود فشار کمتری به کمر وارد می‌آید. برای اصلاح افتادگی شانه‌ها بسیار مفید است.",
+            "primaryMuscle": "Middle Back",
+            "secondaryMuscles": [
+              "Lats",
+              "Biceps",
+              "Rear Deltoids"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "t-bar-row",
+            "name": "تی‌بار",
+            "nameEn": "T-Bar Row",
+            "description": "زاویه حرکت و دسته خنثی باعث فشار سنگین روی ضخامت مرکز پشت و زیربغل می‌شود. جلو بازو و فیله کمر به‌عنوان کمکی درگیر می‌مانند. برای اضافه کردن حجم به بخش میانی پشت یکی از بهترین‌هاست.",
+            "primaryMuscle": "Middle Back",
+            "secondaryMuscles": [
+              "Lats",
+              "Biceps",
+              "Lower Back"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "dumbbell-row",
+            "name": "روئینگ دمبل",
+            "nameEn": "Dumbbell Row",
+            "description": "چون هر سمت جدا کار می‌کند، عدم تعادل قدرت بین دو طرف پشت برطرف می‌شود و دامنه حرکتی بیشتری روی زیربغل به دست می‌آید. جلو بازو و سرشانه عقبی کمک می‌کنند. تکیه دادن یک دست روی نیمکت فشار کمر را حذف می‌کند.",
+            "primaryMuscle": "Lats",
+            "secondaryMuscles": [
+              "Middle Back",
+              "Biceps",
+              "Rear Deltoids"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "face-pull",
+            "name": "فیس پول",
+            "nameEn": "Face Pull",
+            "description": "کشیدن طناب به سمت صورت، مستقیماً سرشانه عقبی و عضلات بین کتف را هدف می‌گیرد. عضلات کول هم درگیر می‌شوند. یکی از بهترین حرکات برای سلامت شانه و اصلاح شانه‌های افتاده به جلو است.",
+            "primaryMuscle": "Rear Deltoids",
+            "secondaryMuscles": [
+              "Traps",
+              "Middle Back"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "straight-arm-cable-pulldown",
+            "name": "زیر بغل سیم‌کش هلالی",
+            "nameEn": "Straight Arm Cable Pulldown",
+            "description": "با دست‌های تقریباً صاف و کشیدن دسته در یک قوس به سمت پایین، عضله زیربغل بدون دخالت جلو بازو به‌صورت تفکیکی زیر فشار قرار می‌گیرد. سر بلند پشت‌بازو و عضلات مرکزی برای ثابت نگه داشتن تنه کمک می‌کنند. هم به‌صورت جفت‌دست و هم تک‌دست برای حس بهتر انقباض زیربغل عالی است.",
+            "primaryMuscle": "Lats",
+            "secondaryMuscles": [
+              "Middle Back",
+              "Triceps",
+              "Abdominals"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5
+          }
+        ]
+      },
+      {
+        "id": "rear-shoulder",
+        "title": "سرشانه عقب",
+        "exercises": [
+          {
+            "id": "reverse-fly",
+            "name": "فلای معکوس",
+            "nameEn": "Reverse Fly",
+            "description": "با باز کردن دست‌ها به طرفین، سرشانه عقبی به‌صورت تفکیکی زیر فشار قرار می‌گیرد. عضلات میانی پشت و کول کمک جزئی می‌کنند. برای گرد و کامل شدن فرم شانه ضروری است.",
+            "primaryMuscle": "Rear Deltoids",
+            "secondaryMuscles": [
+              "Middle Back",
+              "Traps"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "bent-over-raise",
+            "name": "نشر خم",
+            "nameEn": "Bent Over Reverse Fly",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "face-pull-rear-shoulder",
+            "name": "فیس پول سرشانه عقب",
+            "nameEn": "Face Pull",
+            "description": "همان حرکت فیس پول با تمرکز بیشتر روی سرشانه عقبی، بخشی که در تمرینات پرس تقریباً هیچ فشاری نمی‌گیرد. عضلات کول و میانی پشت کمک می‌کنند. تعادل عضلانی بین جلو و عقب شانه را برقرار می‌کند.",
+            "primaryMuscle": "Rear Deltoids",
+            "secondaryMuscles": [
+              "Traps",
+              "Middle Back"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "lever-seated-reverse-fly",
+            "name": "فلای معکوس دستگاه",
+            "nameEn": "Lever Seated Reverse Fly",
+            "description": "مسیر ثابت دستگاه اجازه می‌دهد بدون درگیری تعادل، تمام فشار روی سرشانه عقبی بماند. عضلات میانی پشت به‌صورت کمکی درگیر می‌شوند. برای مبتدی‌ها و برای اجرای کنترل‌شده گزینه مناسبی است.",
+            "primaryMuscle": "Rear Deltoids",
+            "secondaryMuscles": [
+              "Middle Back"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5
+          }
+        ]
+      },
+      {
+        "id": "biceps",
+        "title": "جلو بازو",
+        "exercises": [
+          {
+            "id": "barbell-curl",
+            "name": "جلو بازو هالتر",
+            "nameEn": "Barbell Curl",
+            "description": "پایه‌ای‌ترین حرکت برای حجم دادن به جلو بازو که اجازه می‌دهد سنگین‌ترین وزنه ممکن را استفاده کنید. ساعد به‌عنوان عضله کمکی درگیر می‌شود. برای رشد کلی بازو ستون اصلی برنامه است.",
+            "primaryMuscle": "Biceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "alternating-dumbbell-curl",
+            "name": "جلو بازو دمبل",
+            "nameEn": "Alternating Dumbbell Curl",
+            "description": "اجرای یک‌درمیان اجازه می‌دهد روی هر بازو جداگانه تمرکز کنید و چرخش مچ انقباض بهتری در جلو بازو ایجاد کند. ساعد کمک می‌کند. برای رفع اختلاف حجم بین دو بازو مناسب است.",
+            "primaryMuscle": "Biceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "hammer-curl",
+            "name": "جلو بازو چکشی",
+            "nameEn": "Hammer Curl",
+            "description": "گرفتن دمبل به‌صورت خنثی، علاوه بر جلو بازو، عضله بازویی و ساعد را هم به‌شدت درگیر می‌کند. همین باعث ضخیم‌تر شدن کل بازو می‌شود. برای قدرت گرفتن دست هم بسیار مؤثر است.",
+            "primaryMuscle": "Biceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "cable-curl",
+            "name": "جلو بازو سیم‌کش",
+            "nameEn": "Cable Curl",
+            "description": "برخلاف هالتر، سیم‌کش در تمام دامنه حرکت فشار ثابتی روی جلو بازو نگه می‌دارد و لحظه استراحت نمی‌دهد. ساعد کمک جزئی می‌کند. برای ست‌های پرتکرار پایان تمرین عالی است.",
+            "primaryMuscle": "Biceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "reverse-cable-curl",
+            "name": "جلو بازو سیم‌کش مچ برعکس",
+            "nameEn": "Reverse Cable Curl",
+            "description": "گرفتن میله با کف دست رو به پایین و فشار ثابت سیم‌کش، علاوه بر جلو بازو، عضله بازویی‌زندی (براکیورادیالیس) و روی ساعد را به‌شدت درگیر می‌کند. برای ضخامت بخش بالایی ساعد و تعادل قدرت بازو بسیار مؤثر است. نسبت به هالتر کشش یکنواخت‌تری در کل دامنه حرکت ایجاد می‌کند.",
+            "primaryMuscle": "Biceps",
+            "secondaryMuscles": [
+              "Forearms",
+              "Brachioradialis"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "machine-preacher-curl",
+            "name": "جلو بازو لاری دستگاه",
+            "nameEn": "Machine Preacher Curl",
+            "description": "تکیه دادن بازوها روی پد لاری امکان تقلب و تاب دادن بدن را حذف می‌کند و فشار را به‌صورت خالص روی جلو بازو، به‌ویژه بخش پایینی آن، متمرکز می‌کند. ساعد کمک جزئی دارد. برای تفکیک و پیک جلو بازو یکی از بهترین حرکات دستگاهی است.",
+            "primaryMuscle": "Biceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5
+          }
+        ]
+      },
+      {
+        "id": "forearms",
+        "title": "ساعد",
+        "exercises": [
+          {
+            "id": "barbell-shrug",
+            "name": "کول هالتر",
+            "nameEn": "Barbell Shrug",
+            "description": "بالا کشیدن شانه‌ها با هالتر سنگین، مستقیماً حجم عضلات کول را هدف می‌گیرد. ساعد برای نگه داشتن وزنه به‌شدت درگیر می‌شود. برای پر کردن فاصله بین گردن و شانه بهترین حرکت است.",
+            "primaryMuscle": "Traps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "dumbbell-shrug",
+            "name": "کول دمبل",
+            "nameEn": "Dumbbell Shrug",
+            "description": "دمبل اجازه دامنه حرکتی طبیعی‌تر و کشش بیشتری در پایین حرکت روی عضلات کول می‌دهد. ساعد نقش کمکی پررنگی دارد. نسبت به هالتر فشار کمتری به مچ وارد می‌کند.",
+            "primaryMuscle": "Traps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "seated-dumbbell-shrug",
+            "name": "شراگز دمبل نشسته",
+            "nameEn": "Seated Dumbbell Shrug",
+            "description": "حالت نشسته امکان تمرکز روی عضلات کول را بدون کمک گرفتن از پاها فراهم می‌کند. ساعد برای نگه داشتن دمبل‌ها درگیر می‌ماند. برای جدا کردن فشار از تنه و تمرکز خالص روی کول مناسب است.",
+            "primaryMuscle": "Traps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "reverse-wrist-curl",
+            "name": "مچ معکوس",
+            "nameEn": "Reverse Wrist Curl",
+            "description": "با کف دست رو به پایین، عضلات بازکننده مچ در بخش پشتی ساعد هدف قرار می‌گیرند که معمولاً ضعیف می‌مانند. عضله بازویی‌زندی (براکیورادیالیس) به‌عنوان ثانویه کمک می‌کند. تقویت آن به قدرت گرفتن وزنه در تمام حرکات کششی کمک می‌کند.",
+            "primaryMuscle": "Forearms",
+            "secondaryMuscles": [
+              "Brachioradialis"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "barbell-wrist-curl",
+            "name": "مچ هالتر",
+            "nameEn": "Barbell Wrist Curl",
+            "description": "با کف دست رو به بالا، بخش داخلی ساعد که مسئول قدرت گرفتن است تقویت می‌شود. تقریباً هیچ عضله کمکی دیگری درگیر نیست. برای بهتر شدن قدرت پنجه در ددلیفت و بارفیکس مؤثر است.",
+            "primaryMuscle": "Forearms",
+            "secondaryMuscles": [],
+            "equipment": "Barbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          }
+        ]
+      },
+      {
+        "id": "core",
+        "title": "مرکزی",
+        "exercises": [
+          {
+            "id": "bird-dog",
+            "name": "برد داگ",
+            "nameEn": "Bird Dog",
+            "description": "با دراز کردن همزمان دست و پای مخالف، عضلات عمقی مرکزی بدن و فیله کمر برای حفظ ثبات فعال می‌شوند. عضلات سرینی و شانه هم نقش کمکی دارند. حرکتی کم‌فشار برای تقویت ثبات ستون فقرات و پیشگیری از کمردرد است.",
+            "primaryMuscle": "Lower Back",
+            "secondaryMuscles": [
+              "Abdominals",
+              "Glutes",
+              "Shoulders"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "legs",
+    "title": "پا و شکم",
+    "groups": [
+      {
+        "id": "legs",
+        "title": "پا",
+        "exercises": [
+          {
+            "id": "barbell-squat",
+            "name": "اسکوات هالتر",
+            "nameEn": "Barbell Squat",
+            "description": "پادشاه حرکات پایین‌تنه که جلو ران را به‌عنوان عضله اصلی و سرینی و پشت ران را به‌عنوان کمکی هدف می‌گیرد. فیله کمر و عضلات مرکزی برای حفظ حالت تنه شدیداً فعال می‌مانند. بیشترین تأثیر را روی قدرت و حجم کلی بدن دارد.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings",
+              "Lower Back",
+              "Abdominals"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "leg-press",
+            "name": "پرس پا دستگاه",
+            "nameEn": "Leg Press",
+            "description": "اجازه می‌دهد بدون درگیر کردن کمر، وزنه بسیار سنگینی روی جلو ران بیندازید. سرینی و پشت ران به‌عنوان کمکی وارد عمل می‌شوند. برای حجم دادن به پا بعد از اسکوات بهترین انتخاب است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "hack-squat",
+            "name": "هک اسکوات",
+            "nameEn": "Hack Squat",
+            "description": "زاویه دستگاه فشار را روی جلو ران، مخصوصاً بخش خارجی آن، متمرکز می‌کند و کمر را کاملاً پشتیبانی می‌کند. سرینی و پشت ران به‌عنوان عضلات ثانویه کمک می‌کنند. برای کسانی که با اسکوات هالتر مشکل کمر دارند جایگزین عالی است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "dumbbell-lunge",
+            "name": "لانج دمبل",
+            "nameEn": "Dumbbell Lunge",
+            "description": "کار کردن روی یک پا در هر تکرار، جلو ران و سرینی را به‌شدت درگیر می‌کند و تعادل را می‌سازد. پشت ران و عضلات مرکزی کمک می‌کنند. برای رفع اختلاف قدرت بین دو پا بسیار مؤثر است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings",
+              "Abdominals"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "walking-lunge",
+            "name": "لانج راه رفتنی",
+            "nameEn": "Walking Lunge",
+            "description": "حرکت پیوسته رو به جلو، فشار مداومی روی جلو ران و سرینی نگه می‌دارد و ضربان قلب را هم بالا می‌برد. پشت ران و عضلات مرکزی درگیر می‌مانند. ترکیبی از تمرین قدرتی و استقامتی است.",
+            "primaryMuscle": "Glutes",
+            "secondaryMuscles": [
+              "Quads",
+              "Hamstrings",
+              "Abdominals"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "step-up",
+            "name": "استپ آپ",
+            "nameEn": "Step Up",
+            "description": "بالا رفتن روی جعبه، سرینی و جلو ران را به‌صورت تک‌پا زیر فشار می‌برد. پشت ران و ساق کمک می‌کنند. الگوی حرکتی آن بسیار نزدیک به بالا رفتن از پله در زندگی روزمره است.",
+            "primaryMuscle": "Glutes",
+            "secondaryMuscles": [
+              "Quads",
+              "Hamstrings",
+              "Calves"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "romanian-deadlift",
+            "name": "ددلیفت رومانیایی",
+            "nameEn": "Romanian Deadlift",
+            "description": "با زانوی نیمه‌صاف، کشش عمیقی روی پشت ران و سرینی ایجاد می‌شود. فیله کمر و عضلات پشت برای حفظ کمر صاف فعال می‌مانند. بهترین حرکت برای حجم دادن به پشت ران است.",
+            "primaryMuscle": "Hamstrings",
+            "secondaryMuscles": [
+              "Glutes",
+              "Lower Back"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "lying-leg-curl",
+            "name": "پشت پا خوابیده",
+            "nameEn": "Lying Leg Curl",
+            "description": "در حالت خوابیده، پشت ران به‌صورت کاملاً تفکیکی زیر فشار قرار می‌گیرد. ساق کمک جزئی می‌کند و سرینی تقریباً درگیر نیست. برای تعادل عضلانی بین جلو و پشت ران ضروری است.",
+            "primaryMuscle": "Hamstrings",
+            "secondaryMuscles": [
+              "Calves"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "leg-extension",
+            "name": "جلو پا دستگاه",
+            "nameEn": "Leg Extension",
+            "description": "حرکت تفکیکی خالص برای جلو ران که هیچ عضله کمکی قابل توجهی ندارد. تمرکز کامل روی انقباض و تفکیک چهار سر ران است. برای گرم کردن زانو قبل از اسکوات هم مناسب است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "hip-thrust",
+            "name": "هیپ تراست",
+            "nameEn": "Hip Thrust",
+            "description": "مؤثرترین حرکت برای حجم و قدرت عضلات سرینی، با انقباض کامل در بالای حرکت. پشت ران و عضلات مرکزی کمک می‌کنند. برای فرم‌دهی باسن و بهبود قدرت در اسکوات و ددلیفت بسیار مؤثر است.",
+            "primaryMuscle": "Glutes",
+            "secondaryMuscles": [
+              "Hamstrings",
+              "Abdominals"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "calf-raise",
+            "name": "ساق پا ایستاده",
+            "nameEn": "Standing Calf Raise",
+            "description": "در حالت ایستاده و با زانوی صاف، عضله دوقلو (گاستروکنمیوس) که حجم اصلی ساق را می‌سازد هدف قرار می‌گیرد. عضله نعلی زیر آن به‌عنوان ثانویه کمک می‌کند. برای ضخامت دادن به ساق بهترین انتخاب است.",
+            "primaryMuscle": "Calves",
+            "secondaryMuscles": [
+              "Soleus"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "seated-calf-raise",
+            "name": "ساق پا نشسته",
+            "nameEn": "Seated Calf Raise",
+            "description": "خم بودن زانو عضله دوقلو را غیرفعال می‌کند و فشار مستقیم روی عضله نعلی (سولئوس) در عمق ساق می‌افتد. عضله دوقلو تنها کمک بسیار جزئی دارد. مکمل ضروری ساق ایستاده است.",
+            "primaryMuscle": "Calves",
+            "secondaryMuscles": [
+              "Gastrocnemius"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "lever-seated-hip-adduction",
+            "name": "داخل پا دستگاه",
+            "nameEn": "Lever Seated Hip Adduction",
+            "description": "نشسته روی دستگاه و فشار دادن پاها به سمت داخل، عضلات داخل ران را به‌صورت تفکیکی هدف می‌گیرد. سرینی کمک جزئی دارد. برای ثبات لگن و پیشگیری از کشیدگی کشاله ران مفید است.",
+            "primaryMuscle": "Adductors",
+            "secondaryMuscles": [
+              "Glutes"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "machine-squat",
+            "name": "اسکوات دستگاه",
+            "nameEn": "Machine Squat",
+            "description": "مسیر کنترل‌شده دستگاه نیاز به حفظ تعادل را حذف می‌کند و اجازه می‌دهد با ایمنی بیشتر فشار سنگینی روی جلو ران بیندازید. عضلات سرینی و پشت ران به‌عنوان کمکی درگیر می‌شوند. گزینه‌ای مناسب برای تمرکز روی عضلات پا با فشار کمتر روی کمر.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "dumbbell-sumo-squat",
+            "name": "خیاطه دمبل بین پا",
+            "nameEn": "Dumbbell Sumo Squat",
+            "description": "با باز کردن عرض پاها و قرار دادن دمبل بین پا، فشار اصلی روی عضلات داخل ران (خیاطه) و سرینی متمرکز می‌شود. جلو ران و پشت ران نیز به‌عنوان عضلات کمکی درگیر می‌شوند. برای تقویت کشاله ران و فرم‌دهی به پایین‌تنه بسیار مؤثر است.",
+            "primaryMuscle": "Adductors",
+            "secondaryMuscles": [
+              "Quads",
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5
+          }
+        ]
+      },
+      {
+        "id": "abs",
+        "title": "شکم",
+        "exercises": [
+          {
+            "id": "crunch",
+            "name": "کرانچ زمینی",
+            "nameEn": "Floor Crunch",
+            "description": "حرکت پایه برای بخش بالایی عضلات شکم با دامنه کوتاه و کنترل‌شده. عضلات پهلو کمک جزئی می‌کنند. چون بدون تجهیزات است، همه‌جا قابل اجراست.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "machine-crunch",
+            "name": "کرانچ دستگاه",
+            "nameEn": "Machine Crunch",
+            "description": "دستگاه اجازه می‌دهد روی عضلات شکم وزنه اضافه کنید، دقیقاً مثل هر عضله دیگری. عضلات پهلو کمک جزئی دارند. برای ضخیم کردن شکم مؤثرتر از کرانچ ساده است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "cable-crunch",
+            "name": "کرانچ سیم‌کش",
+            "nameEn": "Cable Crunch",
+            "description": "فشار ثابت سیم‌کش در تمام دامنه حرکت، انقباض بسیار قوی روی عضلات شکم ایجاد می‌کند. عضلات پهلو کمک می‌کنند. یکی از بهترین حرکات وزنه‌ای برای شکم است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "leg-raise",
+            "name": "بالا آوردن پا آویزان",
+            "nameEn": "Hanging Leg Raise",
+            "description": "آویزان شدن و بالا آوردن پاها، بخش پایینی شکم را که سخت‌ترین قسمت برای درگیر کردن است هدف می‌گیرد. عضلات پهلو برای کنترل چرخش، و ساعد و زیربغل برای نگه داشتن بدن فعال می‌مانند. یکی از سخت‌ترین و مؤثرترین حرکات شکم است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques",
+              "Forearms",
+              "Lats"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "knee-raise",
+            "name": "بالا آوردن زانو",
+            "nameEn": "Hanging Knee Raise",
+            "description": "نسخه ساده‌تر بالا آوردن پا که همچنان بخش پایینی شکم را هدف می‌گیرد. عضلات پهلو و ساعد کمک می‌کنند. نقطه شروع خوبی قبل از رفتن سراغ حرکت با پای صاف است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques",
+              "Forearms"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "reverse-crunch",
+            "name": "ریورس کرانچ",
+            "nameEn": "Reverse Crunch",
+            "description": "با بالا آوردن لگن به سمت سینه، بخش پایینی شکم به‌صورت مستقیم منقبض می‌شود. عضلات پهلو کمک جزئی دارند. فشار بسیار کمی به گردن وارد می‌کند.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "plank",
+            "name": "پلانک",
+            "nameEn": "Plank",
+            "description": "یک حرکت ایزومتریک که عضلات عمقی مرکزی بدن را برای حفظ خط صاف بدن درگیر می‌کند. سرشانه و سرینی هم فعال می‌مانند. بهترین حرکت برای ثبات مرکزی و پیشگیری از کمردرد است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Shoulders",
+              "Glutes"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "unit": "seconds",
+            "reps": 45,
+            "enabled": false,
+            "metValue": 3.8
+          },
+          {
+            "id": "side-plank",
+            "name": "پلانک بغل",
+            "nameEn": "Side Plank",
+            "description": "به‌صورت ایزومتریک عضلات پهلو و ثبات‌دهنده‌های جانبی تنه را درگیر می‌کند. سرشانه و سرینی برای حفظ حالت فعال می‌مانند. برای تعادل عضلانی دو طرف تنه ضروری است.",
+            "primaryMuscle": "Obliques",
+            "secondaryMuscles": [
+              "Abdominals",
+              "Shoulders",
+              "Glutes"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "unit": "seconds",
+            "reps": 30,
+            "enabled": false,
+            "metValue": 3.8
+          },
+          {
+            "id": "dead-bug",
+            "name": "ددباگ",
+            "nameEn": "Dead Bug",
+            "description": "با حرکت متقابل دست و پا، عضلات عمقی شکم بدون فشار آوردن به کمر تقویت می‌شوند. هماهنگی عصبی-عضلانی هم بهبود پیدا می‌کند. یکی از ایمن‌ترین حرکات شکم برای افراد با کمردرد است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "ab-wheel",
+            "name": "آب ویل",
+            "nameEn": "Ab Wheel Rollout",
+            "description": "باز کردن بدن با چرخ، کل عضلات شکم را در حالت کششی زیر بیشترین فشار ممکن قرار می‌دهد. زیربغل و سرشانه هم درگیر می‌شوند. یکی از سخت‌ترین حرکات شکم است و نیاز به مهارت دارد.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques",
+              "Lats",
+              "Shoulders"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "pallof-press",
+            "name": "پالوف پرس",
+            "nameEn": "Pallof Press",
+            "description": "با مقاومت در برابر چرخش سیم‌کش، عضلات مرکزی و پهلو به‌صورت ضدچرخشی تقویت می‌شوند. سرشانه برای ثابت نگه داشتن دست‌ها فعال است. بهترین حرکت برای ثبات واقعی تنه در ورزش و زندگی روزمره.",
+            "primaryMuscle": "Obliques",
+            "secondaryMuscles": [
+              "Abdominals",
+              "Shoulders"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "wood-chop",
+            "name": "وود چاپر",
+            "nameEn": "Cable Wood Chop",
+            "description": "حرکت مورب سیم‌کش، عضلات پهلو را در الگوی چرخشی طبیعی بدن درگیر می‌کند. شکم و سرشانه هم کمک می‌کنند. برای قدرت چرخشی تنه در ورزش‌هایی مثل تنیس و گلف مفید است.",
+            "primaryMuscle": "Obliques",
+            "secondaryMuscles": [
+              "Abdominals",
+              "Shoulders"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "russian-twist",
+            "name": "روسین توئیست",
+            "nameEn": "Russian Twist",
+            "description": "چرخش تنه به دو طرف، مستقیماً عضلات پهلو را هدف می‌گیرد. عضلات شکم برای نگه داشتن حالت نشسته فعال می‌مانند. با وزنه هم قابل سنگین‌تر کردن است.",
+            "primaryMuscle": "Obliques",
+            "secondaryMuscles": [
+              "Abdominals"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "v-up",
+            "name": "وی آپ",
+            "nameEn": "V-Up",
+            "description": "بالا آوردن همزمان دست و پا، بخش بالایی و پایینی شکم را در یک تکرار درگیر می‌کند. عضلات پهلو و خم‌کننده لگن کمک می‌کنند. حرکتی پیشرفته که هماهنگی خوبی می‌طلبد.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "toes-to-bar",
+            "name": "توز تو بار",
+            "nameEn": "Toes to Bar",
+            "description": "رساندن پاها به میله، کل عضلات شکم مخصوصاً بخش پایینی را در بیشترین دامنه ممکن درگیر می‌کند. زیربغل و ساعد برای نگه داشتن بدن شدیداً فعال‌اند. یکی از سخت‌ترین حرکات شکم است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Lats",
+              "Forearms",
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "hollow-hold",
+            "name": "هالو هولد",
+            "nameEn": "Hollow Hold",
+            "description": "نگه داشتن بدن در حالت قایقی، عضلات عمقی شکم را به‌صورت ایزومتریک زیر فشار مداوم می‌گذارد. خم‌کننده‌های لگن هم درگیر می‌شوند. پایه بسیاری از حرکات ژیمناستیک و کالیستنیکس است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "unit": "seconds",
+            "reps": 30,
+            "enabled": false,
+            "metValue": 3.8
+          },
+          {
+            "id": "bird-dog",
+            "name": "برد داگ",
+            "nameEn": "Bird Dog",
+            "description": "با دراز کردن همزمان دست و پای مخالف، عضلات عمقی مرکزی بدن و فیله کمر برای حفظ ثبات فعال می‌شوند. عضلات سرینی و شانه هم نقش کمکی دارند. حرکتی کم‌فشار برای تقویت ثبات ستون فقرات و پیشگیری از کمردرد است.",
+            "primaryMuscle": "Lower Back",
+            "secondaryMuscles": [
+              "Abdominals",
+              "Glutes",
+              "Shoulders"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "back-extension",
+            "name": "بک اکستنشن",
+            "nameEn": "Back Extension",
+            "description": "فیله کمر را به‌صورت مستقیم تقویت می‌کند و سرینی و پشت ران هم کمک می‌کنند. برای متعادل کردن قدرت بین جلو و پشت تنه ضروری است. تقویت آن ریسک کمردرد را به‌شکل قابل توجهی کم می‌کند.",
+            "primaryMuscle": "Lower Back",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "half-situp-hands-parallel",
+            "name": "دراز نشست نیمه دست موازی زمین",
+            "nameEn": "Half Sit-up (Hands Parallel to Ground)",
+            "description": "بالا آوردن نیمه‌ی بالاتنه با دست‌های کشیده و موازی زمین، فشار را روی بخش بالایی شکم متمرکز می‌کند. دامنه کوتاه‌تر نسبت به دراز نشست کامل، فشار کمتری به کمر وارد می‌کند. برای مبتدی‌ها نقطه شروع خوبی است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "bicycle-crunch-floor",
+            "name": "شکم دوچرخه روی زمین",
+            "nameEn": "Bicycle Crunches (on Floor)",
+            "description": "چرخش متناوب آرنج به سمت زانوی مخالف، هم شکم و هم پهلو را در یک حرکت درگیر می‌کند. خم‌کننده‌های لگن هم کمک می‌کنند. یکی از کامل‌ترین حرکات زمینی برای شکم است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "unit": "seconds",
+            "reps": 30,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "standing-alternate-crunch",
+            "name": "کرانچ متناوب ایستاده",
+            "nameEn": "Standing Alternate Crunch",
+            "description": "آوردن متناوب زانو به سمت آرنج مخالف در حالت ایستاده، پهلو و شکم را همزمان درگیر می‌کند. تعادل بدن هم در حین اجرا به چالش کشیده می‌شود. حرکتی سبک و مناسب برای گرم کردن یا فینیشر.",
+            "primaryMuscle": "Obliques",
+            "secondaryMuscles": [
+              "Abdominals"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 15,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "floor-half-crunch",
+            "name": "کرانچ روی زمین نیمه",
+            "nameEn": "Floor Half Crunch",
+            "description": "نسخه‌ای با دامنه کوتاه‌تر از کرانچ زمینی که فشار بیشتری روی بخش فوقانی شکم نگه می‌دارد. گردن و کمر در این دامنه کوتاه کمتر درگیر می‌شوند. برای اجرای کنترل‌شده و ایمن مناسب است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 15,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "floor-crunch-legs-90",
+            "name": "کرانچ روی زمین پا 90 درجه",
+            "nameEn": "Floor Crunch (Legs at 90 Degrees)",
+            "description": "بالا نگه داشتن ساق پا در زاویه ۹۰ درجه، امکان تقلب با نیروی پاها را از بین می‌برد و تمام فشار را روی شکم نگه می‌دارد. کمر پایین کاملاً روی زمین ثابت می‌ماند. تمرکز عضلانی بالاتری نسبت به کرانچ معمولی دارد.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "hyperextension",
+            "name": "فیله کمر دستگاه",
+            "nameEn": "Hyperextension",
+            "description": "خم و راست شدن کنترل‌شده روی دستگاه، مستقیماً فیله کمر را تقویت می‌کند. سرینی و پشت ران به‌عنوان کمکی درگیر می‌شوند. برای پیشگیری از کمردرد و تعادل قدرت جلو و پشت تنه اهمیت زیادی دارد.",
+            "primaryMuscle": "Lower Back",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "side-lying-straight-leg-raise-arm",
+            "name": "پهلو پا صاف خوابیده با حرکت دست",
+            "nameEn": "Side Lying Straight Leg Raise with Arm Movement",
+            "description": "خوابیدن به پهلو و بالا آوردن پای صاف همراه با حرکت هماهنگ دست، عضلات پهلو و سرینی خارجی را درگیر می‌کند. اضافه شدن حرکت دست هماهنگی و ثبات تنه را هم به چالش می‌کشد. حرکتی سبک و کم‌فشار برای پهلوهاست.",
+            "primaryMuscle": "Obliques",
+            "secondaryMuscles": [
+              "Abductors"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "seated-diagonal-knee-raise-bench",
+            "name": "زیر شکم لبه میز مورب",
+            "nameEn": "Seated Diagonal Knee Raise on Bench",
+            "description": "نشستن روی لبه میز و بالا آوردن مورب زانوها، هم بخش پایینی شکم و هم پهلو را درگیر می‌کند. دست‌ها برای ثابت نگه داشتن تنه روی میز تکیه دارند. برای هدف قرار دادن هم‌زمان شکم و پهلو مناسب است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 12,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "side-crunch",
+            "name": "پهلو کرانچ",
+            "nameEn": "Side Crunch / Oblique Crunch",
+            "description": "خم شدن جانبی کنترل‌شده، مستقیماً عضلات پهلو را منقبض می‌کند. شکم به‌صورت کمکی درگیر می‌شود. حرکتی تفکیکی و ساده برای فرم دادن به پهلوهاست.",
+            "primaryMuscle": "Obliques",
+            "secondaryMuscles": [
+              "Abdominals"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 15,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "decline-bench-crunch",
+            "name": "کرانچ روی میز شیب‌دار",
+            "nameEn": "Decline Bench Crunch",
+            "description": "اجرای کرانچ روی میز شیب‌دار به دلیل زاویه منفی، مقاومت گرانش را روی عضلات شکم افزایش می‌دهد و انقباض قوی‌تری ایجاد می‌کند. عضلات پهلو و خم‌کننده‌های لگن به‌صورت کمکی درگیر می‌شوند. برای سنگین‌تر کردن تمرین شکم بدون نیاز به دستگاه بسیار مناسب است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 15,
+            "enabled": false,
+            "metValue": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "upper",
+    "title": "بالا تنه",
+    "groups": [
+      {
+        "id": "moves",
+        "title": "حرکات",
+        "exercises": [
+          {
+            "id": "bird-dog",
+            "name": "برد داگ",
+            "nameEn": "Bird Dog",
+            "description": "با دراز کردن همزمان دست و پای مخالف، عضلات عمقی مرکزی بدن و فیله کمر برای حفظ ثبات فعال می‌شوند. عضلات سرینی و شانه هم نقش کمکی دارند. حرکتی کم‌فشار برای تقویت ثبات ستون فقرات و پیشگیری از کمردرد است.",
+            "primaryMuscle": "Lower Back",
+            "secondaryMuscles": [
+              "Abdominals",
+              "Glutes",
+              "Shoulders"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "chest-press",
+            "name": "پرس سینه هالتر",
+            "nameEn": "Barbell Bench Press",
+            "description": "حرکت پایه پرس روی نیمکت تخت که کل عضله سینه را هدف می‌گیرد. پشت‌بازو و سرشانه جلویی به‌عنوان عضلات کمکی فشار زیادی تحمل می‌کنند. ستون اصلی هر برنامه بالاتنه‌ای است.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Triceps",
+              "Front Deltoids"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "barbell-shoulder-press",
+            "name": "پرس سرشانه هالتر",
+            "nameEn": "Barbell Overhead Press",
+            "description": "حرکت پایه قدرت سرشانه که بخش جلویی و میانی دلتوئید را هدف می‌گیرد. پشت‌بازو و کول کمک می‌کنند و عضلات مرکزی بدن برای ثابت نگه داشتن تنه فعال می‌مانند. یکی از بهترین شاخص‌های قدرت بالاتنه است.",
+            "primaryMuscle": "Front Deltoids",
+            "secondaryMuscles": [
+              "Side Deltoids",
+              "Triceps",
+              "Traps",
+              "Abdominals"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "pull-up",
+            "name": "بارفیکس",
+            "nameEn": "Pull Up",
+            "description": "بهترین حرکت با وزن بدن برای پهن کردن عضلات پشت (زیربغل) و ساختن فرم V شکل بالاتنه. جلو بازو و ساعد به‌عنوان عضلات کمکی فشار زیادی تحمل می‌کنند. چون تمام وزن بدن را جابه‌جا می‌کنید، شاخص خوبی از قدرت نسبی بدن است.",
+            "primaryMuscle": "Lats",
+            "secondaryMuscles": [
+              "Biceps",
+              "Middle Back",
+              "Forearms"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "lat-pulldown",
+            "name": "لت سیم‌کش دست جمع",
+            "nameEn": "Close Grip Lat Pulldown",
+            "description": "با فاصله کم دست‌ها، فشار بیشتری روی ضخامت و بخش پایینی عضلات زیربغل می‌آید. جلو بازو و عضلات میانی پشت هم درگیر می‌شوند. برای کسانی که هنوز بارفیکس نمی‌توانند بزنند جایگزین بسیار خوبی است.",
+            "primaryMuscle": "Lats",
+            "secondaryMuscles": [
+              "Biceps",
+              "Middle Back"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "barbell-row",
+            "name": "قایقی هالتر خم",
+            "nameEn": "Bent Over Barbell Row",
+            "description": "با خم شدن از کمر و کشیدن هالتر به سمت شکم، ضخامت عضلات میانی پشت و زیربغل ساخته می‌شود. سرشانه عقبی و جلو بازو نقش کمکی دارند. حفظ کمر صاف در تمام حرکت برای جلوگیری از آسیب ضروری است.",
+            "primaryMuscle": "Middle Back",
+            "secondaryMuscles": [
+              "Lats",
+              "Biceps",
+              "Rear Deltoids",
+              "Lower Back"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "lateral-raise",
+            "name": "نشر جانب",
+            "nameEn": "Dumbbell Lateral Raise",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "biceps-curl",
+            "name": "جلو بازو دستگاه",
+            "nameEn": "Machine Biceps Curl",
+            "description": "مسیر ثابت دستگاه تاب دادن بدن را حذف می‌کند و تمام فشار را روی جلو بازو نگه می‌دارد. درگیری ساعد نسبت به حرکات آزاد کمتر است. برای مبتدی‌ها و برای رساندن عضله به ناتوانی کامل مناسب است.",
+            "primaryMuscle": "Biceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "triceps-extension",
+            "name": "پشت بازو هالتر ایستاده",
+            "nameEn": "Standing Barbell Triceps Extension",
+            "description": "باز کردن آرنج از بالای سر، کشش حداکثری روی سر بلند پشت‌بازو ایجاد می‌کند. عضلات مرکزی بدن برای حفظ حالت تنه فعال می‌مانند. برای بلندی و ضخامت پشت‌بازو مؤثر است.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Abdominals"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lower",
+    "title": "پایین تنه",
+    "groups": [
+      {
+        "id": "moves",
+        "title": "حرکات",
+        "exercises": [
+          {
+            "id": "bird-dog",
+            "name": "برد داگ",
+            "nameEn": "Bird Dog",
+            "description": "با دراز کردن همزمان دست و پای مخالف، عضلات عمقی مرکزی بدن و فیله کمر برای حفظ ثبات فعال می‌شوند. عضلات سرینی و شانه هم نقش کمکی دارند. حرکتی کم‌فشار برای تقویت ثبات ستون فقرات و پیشگیری از کمردرد است.",
+            "primaryMuscle": "Lower Back",
+            "secondaryMuscles": [
+              "Abdominals",
+              "Glutes",
+              "Shoulders"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "squat",
+            "name": "اسکوات",
+            "nameEn": "Squat",
+            "description": "حرکت پایه پایین‌تنه با تمرکز اصلی روی جلو ران و کمک گرفتن از سرینی و پشت ران. عضلات مرکزی بدن برای ثابت نگه داشتن تنه درگیر می‌شوند. پایه هر برنامه پایین‌تنه‌ای است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings",
+              "Abdominals"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "leg-press",
+            "name": "پرس پا دستگاه",
+            "nameEn": "Leg Press",
+            "description": "اجازه می‌دهد بدون درگیر کردن کمر، وزنه بسیار سنگینی روی جلو ران بیندازید. سرینی و پشت ران به‌عنوان کمکی وارد عمل می‌شوند. برای حجم دادن به پا بعد از اسکوات بهترین انتخاب است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "deadlift",
+            "name": "ددلیفت",
+            "nameEn": "Deadlift",
+            "description": "سنگین‌ترین حرکت کل بدن که زنجیره خلفی — پشت ران، سرینی و فیله کمر — را همزمان درگیر می‌کند. عضلات پشت، کول و ساعد هم شدیداً فعال می‌شوند. بیشترین تأثیر را روی قدرت کلی بدن دارد.",
+            "primaryMuscle": "Hamstrings",
+            "secondaryMuscles": [
+              "Glutes",
+              "Lower Back",
+              "Middle Back",
+              "Traps",
+              "Forearms"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "lunge",
+            "name": "لانج",
+            "nameEn": "Lunge",
+            "description": "حرکتی تک‌پا که جلو ران و سرینی را هدف می‌گیرد و همزمان تعادل و ثبات لگن را تقویت می‌کند. پشت ران نقش کمکی دارد. بدون تجهیزات هم قابل اجراست.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "leg-extension",
+            "name": "جلو پا دستگاه",
+            "nameEn": "Leg Extension",
+            "description": "حرکت تفکیکی خالص برای جلو ران که هیچ عضله کمکی قابل توجهی ندارد. تمرکز کامل روی انقباض و تفکیک چهار سر ران است. برای گرم کردن زانو قبل از اسکوات هم مناسب است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "leg-curl",
+            "name": "پشت پا دستگاه نشسته",
+            "nameEn": "Seated Leg Curl",
+            "description": "حالت نشسته کشش بیشتری روی پشت ران ایجاد می‌کند و انقباض قوی‌تری می‌دهد. ساق کمک جزئی دارد. مکمل ضروری حرکات جلو ران برای جلوگیری از آسیب زانوست.",
+            "primaryMuscle": "Hamstrings",
+            "secondaryMuscles": [
+              "Calves"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "calf-raise",
+            "name": "ساق پا ایستاده",
+            "nameEn": "Standing Calf Raise",
+            "description": "در حالت ایستاده و با زانوی صاف، عضله دوقلو (گاستروکنمیوس) که حجم اصلی ساق را می‌سازد هدف قرار می‌گیرد. عضله نعلی زیر آن به‌عنوان ثانویه کمک می‌کند. برای ضخامت دادن به ساق بهترین انتخاب است.",
+            "primaryMuscle": "Calves",
+            "secondaryMuscles": [
+              "Soleus"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "hip-thrust",
+            "name": "هیپ تراست",
+            "nameEn": "Hip Thrust",
+            "description": "مؤثرترین حرکت برای حجم و قدرت عضلات سرینی، با انقباض کامل در بالای حرکت. پشت ران و عضلات مرکزی کمک می‌کنند. برای فرم‌دهی باسن و بهبود قدرت در اسکوات و ددلیفت بسیار مؤثر است.",
+            "primaryMuscle": "Glutes",
+            "secondaryMuscles": [
+              "Hamstrings",
+              "Abdominals"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "adductor-machine",
+            "name": "داخل ران دستگاه",
+            "nameEn": "Adductor Machine",
+            "description": "با فشار دادن پاها به سمت داخل، عضلات داخل ران که در حرکات معمول کمتر درگیر می‌شوند تقویت می‌شوند. سرینی کمک جزئی دارد. برای ثبات لگن و پیشگیری از کشیدگی کشاله ران مفید است.",
+            "primaryMuscle": "Adductors",
+            "secondaryMuscles": [
+              "Glutes"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "abductor-machine",
+            "name": "دستگاه خارج ران",
+            "nameEn": "Abductor Machine",
+            "description": "با باز کردن پاها به سمت بیرون، بخش خارجی عضلات سرینی هدف قرار می‌گیرد. عضلات داخل ران در این حرکت نقشی ندارند. برای فرم‌دهی به بالای باسن و ثبات جانبی لگن مؤثر است.",
+            "primaryMuscle": "Abductors",
+            "secondaryMuscles": [
+              "Glutes"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "full_body",
+    "title": "تمام بدن",
+    "groups": [
+      {
+        "id": "moves",
+        "title": "حرکات",
+        "exercises": [
+          {
+            "id": "bird-dog",
+            "name": "برد داگ",
+            "nameEn": "Bird Dog",
+            "description": "با دراز کردن همزمان دست و پای مخالف، عضلات عمقی مرکزی بدن و فیله کمر برای حفظ ثبات فعال می‌شوند. عضلات سرینی و شانه هم نقش کمکی دارند. حرکتی کم‌فشار برای تقویت ثبات ستون فقرات و پیشگیری از کمردرد است.",
+            "primaryMuscle": "Lower Back",
+            "secondaryMuscles": [
+              "Abdominals",
+              "Glutes",
+              "Shoulders"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "squat",
+            "name": "اسکوات",
+            "nameEn": "Squat",
+            "description": "حرکت پایه پایین‌تنه با تمرکز اصلی روی جلو ران و کمک گرفتن از سرینی و پشت ران. عضلات مرکزی بدن برای ثابت نگه داشتن تنه درگیر می‌شوند. پایه هر برنامه پایین‌تنه‌ای است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings",
+              "Abdominals"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "deadlift",
+            "name": "ددلیفت",
+            "nameEn": "Deadlift",
+            "description": "سنگین‌ترین حرکت کل بدن که زنجیره خلفی — پشت ران، سرینی و فیله کمر — را همزمان درگیر می‌کند. عضلات پشت، کول و ساعد هم شدیداً فعال می‌شوند. بیشترین تأثیر را روی قدرت کلی بدن دارد.",
+            "primaryMuscle": "Hamstrings",
+            "secondaryMuscles": [
+              "Glutes",
+              "Lower Back",
+              "Middle Back",
+              "Traps",
+              "Forearms"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "chest-press",
+            "name": "پرس سینه هالتر",
+            "nameEn": "Barbell Bench Press",
+            "description": "حرکت پایه پرس روی نیمکت تخت که کل عضله سینه را هدف می‌گیرد. پشت‌بازو و سرشانه جلویی به‌عنوان عضلات کمکی فشار زیادی تحمل می‌کنند. ستون اصلی هر برنامه بالاتنه‌ای است.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Triceps",
+              "Front Deltoids"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "barbell-shoulder-press",
+            "name": "پرس سرشانه هالتر",
+            "nameEn": "Barbell Overhead Press",
+            "description": "حرکت پایه قدرت سرشانه که بخش جلویی و میانی دلتوئید را هدف می‌گیرد. پشت‌بازو و کول کمک می‌کنند و عضلات مرکزی بدن برای ثابت نگه داشتن تنه فعال می‌مانند. یکی از بهترین شاخص‌های قدرت بالاتنه است.",
+            "primaryMuscle": "Front Deltoids",
+            "secondaryMuscles": [
+              "Side Deltoids",
+              "Triceps",
+              "Traps",
+              "Abdominals"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "pull-up",
+            "name": "بارفیکس",
+            "nameEn": "Pull Up",
+            "description": "بهترین حرکت با وزن بدن برای پهن کردن عضلات پشت (زیربغل) و ساختن فرم V شکل بالاتنه. جلو بازو و ساعد به‌عنوان عضلات کمکی فشار زیادی تحمل می‌کنند. چون تمام وزن بدن را جابه‌جا می‌کنید، شاخص خوبی از قدرت نسبی بدن است.",
+            "primaryMuscle": "Lats",
+            "secondaryMuscles": [
+              "Biceps",
+              "Middle Back",
+              "Forearms"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "lat-pulldown",
+            "name": "لت سیم‌کش دست جمع",
+            "nameEn": "Close Grip Lat Pulldown",
+            "description": "با فاصله کم دست‌ها، فشار بیشتری روی ضخامت و بخش پایینی عضلات زیربغل می‌آید. جلو بازو و عضلات میانی پشت هم درگیر می‌شوند. برای کسانی که هنوز بارفیکس نمی‌توانند بزنند جایگزین بسیار خوبی است.",
+            "primaryMuscle": "Lats",
+            "secondaryMuscles": [
+              "Biceps",
+              "Middle Back"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "biceps-curl",
+            "name": "جلو بازو دستگاه",
+            "nameEn": "Machine Biceps Curl",
+            "description": "مسیر ثابت دستگاه تاب دادن بدن را حذف می‌کند و تمام فشار را روی جلو بازو نگه می‌دارد. درگیری ساعد نسبت به حرکات آزاد کمتر است. برای مبتدی‌ها و برای رساندن عضله به ناتوانی کامل مناسب است.",
+            "primaryMuscle": "Biceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "triceps-extension",
+            "name": "پشت بازو هالتر ایستاده",
+            "nameEn": "Standing Barbell Triceps Extension",
+            "description": "باز کردن آرنج از بالای سر، کشش حداکثری روی سر بلند پشت‌بازو ایجاد می‌کند. عضلات مرکزی بدن برای حفظ حالت تنه فعال می‌مانند. برای بلندی و ضخامت پشت‌بازو مؤثر است.",
+            "primaryMuscle": "Triceps",
+            "secondaryMuscles": [
+              "Abdominals"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "plank",
+            "name": "پلانک",
+            "nameEn": "Plank",
+            "description": "یک حرکت ایزومتریک که عضلات عمقی مرکزی بدن را برای حفظ خط صاف بدن درگیر می‌کند. سرشانه و سرینی هم فعال می‌مانند. بهترین حرکت برای ثبات مرکزی و پیشگیری از کمردرد است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Shoulders",
+              "Glutes"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "unit": "seconds",
+            "reps": 45,
+            "enabled": false,
+            "metValue": 3.8
+          },
+          {
+            "id": "crunch",
+            "name": "کرانچ زمینی",
+            "nameEn": "Floor Crunch",
+            "description": "حرکت پایه برای بخش بالایی عضلات شکم با دامنه کوتاه و کنترل‌شده. عضلات پهلو کمک جزئی می‌کنند. چون بدون تجهیزات است، همه‌جا قابل اجراست.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "torso-twist",
+            "name": "چرخش شکم",
+            "nameEn": "Torso Twist",
+            "description": "چرخش کنترل‌شده تنه، عضلات پهلو را درگیر می‌کند و تحرک ستون فقرات را بهبود می‌دهد. عضلات شکم برای ثابت نگه داشتن مرکز بدن فعال می‌مانند. حرکتی سبک و مناسب برای گرم کردن.",
+            "primaryMuscle": "Obliques",
+            "secondaryMuscles": [
+              "Abdominals"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "leg-press-machine",
+            "name": "پرس پا دستگاه عمودی",
+            "nameEn": "Vertical Leg Press",
+            "description": "زاویه عمودی دستگاه کشش بیشتری روی سرینی و پشت ران ایجاد می‌کند و همزمان جلو ران را هدف می‌گیرد. کمر کاملاً روی تکیه‌گاه ثابت می‌ماند. دامنه حرکتی آن از پرس پای معمولی بیشتر است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "leg-curl",
+            "name": "پشت پا دستگاه نشسته",
+            "nameEn": "Seated Leg Curl",
+            "description": "حالت نشسته کشش بیشتری روی پشت ران ایجاد می‌کند و انقباض قوی‌تری می‌دهد. ساق کمک جزئی دارد. مکمل ضروری حرکات جلو ران برای جلوگیری از آسیب زانوست.",
+            "primaryMuscle": "Hamstrings",
+            "secondaryMuscles": [
+              "Calves"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "lat-pulldown-front",
+            "name": "زیر بغل لت از جلو",
+            "nameEn": "Front Lat Pulldown",
+            "description": "میله را از جلوی صورت تا بالای سینه پایین می‌آورید که کشش کاملی روی زیربغل ایجاد می‌کند. عضلات میانی پشت و جلو بازو کمک می‌کنند. نسبت به کشیدن از پشت گردن برای مفصل شانه بسیار ایمن‌تر است.",
+            "primaryMuscle": "Lats",
+            "secondaryMuscles": [
+              "Middle Back",
+              "Biceps"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "smith-chest-press",
+            "name": "پرس سینه اسمیت",
+            "nameEn": "Smith Machine Bench Press",
+            "description": "حرکت پرس سینه روی دستگاه اسمیت که مسیر میله کاملاً ثابت است و تمرکز را روی انقباض عضله سینه نگه می‌دارد. پشت‌بازو و سرشانه جلویی کمک می‌کنند. گزینه‌ای امن برای اضافه کردن وزنه به تمرین سینه.",
+            "primaryMuscle": "Chest",
+            "secondaryMuscles": [
+              "Triceps",
+              "Front Deltoids"
+            ],
+            "equipment": "Smith Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "seated-dumbbell-shoulder-press",
+            "name": "سرشانه با دمبل نشسته",
+            "nameEn": "Seated Dumbbell Shoulder Press",
+            "description": "حالت نشسته تاب دادن بدن را حذف می‌کند و فشار را روی سرشانه جلویی و میانی نگه می‌دارد. پشت‌بازو در انتهای حرکت کمک می‌کند. هر دست جدا کار می‌کند و تعادل قدرت دو شانه را اصلاح می‌کند.",
+            "primaryMuscle": "Front Deltoids",
+            "secondaryMuscles": [
+              "Side Deltoids",
+              "Triceps"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "leg-press",
+            "name": "پرس پا دستگاه",
+            "nameEn": "Leg Press",
+            "description": "اجازه می‌دهد بدون درگیر کردن کمر، وزنه بسیار سنگینی روی جلو ران بیندازید. سرینی و پشت ران به‌عنوان کمکی وارد عمل می‌شوند. برای حجم دادن به پا بعد از اسکوات بهترین انتخاب است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "seated-cable-row",
+            "name": "قایقی سیم‌کش دسته باز",
+            "nameEn": "Wide Grip Seated Cable Row",
+            "description": "دسته پهن باعث می‌شود سرشانه عقبی و بخش بالایی پشت بیشتر از حالت دست جمع درگیر شوند. زیربغل و جلو بازو هم نقش کمکی دارند. مکمل خوبی برای حرکات کششی عمودی مثل لت است.",
+            "primaryMuscle": "Middle Back",
+            "secondaryMuscles": [
+              "Rear Deltoids",
+              "Lats",
+              "Biceps"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "pec-deck-fly",
+            "name": "فلای دستگاه پروانه",
+            "nameEn": "Pec Deck Fly",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "hip-thrust",
+            "name": "هیپ تراست",
+            "nameEn": "Hip Thrust",
+            "description": "مؤثرترین حرکت برای حجم و قدرت عضلات سرینی، با انقباض کامل در بالای حرکت. پشت ران و عضلات مرکزی کمک می‌کنند. برای فرم‌دهی باسن و بهبود قدرت در اسکوات و ددلیفت بسیار مؤثر است.",
+            "primaryMuscle": "Glutes",
+            "secondaryMuscles": [
+              "Hamstrings",
+              "Abdominals"
+            ],
+            "equipment": "Barbell",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "lat-pulldown-top",
+            "name": "لت سیم‌کش از بالا",
+            "nameEn": "Overhead Lat Pulldown",
+            "description": "با دست‌های کشیده از بالای سر، کشش حداکثری روی بخش بالایی زیربغل ایجاد می‌شود. جلو بازو درگیری کمتری دارد و تمرکز روی خود عضله پشت می‌ماند. برای حس کردن بهتر انقباض زیربغل مناسب است.",
+            "primaryMuscle": "Lats",
+            "secondaryMuscles": [
+              "Middle Back",
+              "Biceps"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "chest-press-machine",
+            "name": "پرس سینه دستگاه",
+            "nameEn": "Machine Chest Press",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "abductor-machine",
+            "name": "دستگاه خارج ران",
+            "nameEn": "Abductor Machine",
+            "description": "نسخه‌ای از حرکت باز کردن ران که فشار بیشتری روی ثبات‌دهنده‌های لگن می‌آورد. سرینی به‌عنوان عضله کمکی درگیر می‌شود. تقویت آن به سلامت زانو و پایداری در حرکات تک‌پا کمک می‌کند.",
+            "primaryMuscle": "Abductors",
+            "secondaryMuscles": [
+              "Glutes"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "standing-dumbbell-lateral-raise",
+            "name": "نشر جانب دمبل ایستاده",
+            "nameEn": "Standing Dumbbell Lateral Raise",
+            "description": "کلاسیک‌ترین حرکت برای عرض شانه که مستقیماً بخش میانی دلتوئید را هدف می‌گیرد. کول در بالای حرکت کمی درگیر می‌شود. باید با وزنه سبک و بدون تاب دادن اجرا شود.",
+            "primaryMuscle": "Side Deltoids",
+            "secondaryMuscles": [
+              "Traps"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "lower-back-extension-machine",
+            "name": "فیله کمر روی دستگاه",
+            "nameEn": "Machine Back Extension",
+            "description": "نسخه دستگاهی بک اکستنشن که اجازه می‌دهد روی فیله کمر وزنه اضافه کنید. سرینی و پشت ران کمک می‌کنند. برای تقویت کنترل‌شده کمر بدون فشار ناگهانی مناسب است.",
+            "primaryMuscle": "Lower Back",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "incline-chest-press-machine",
+            "name": "پرس بالا سینه دستگاه",
+            "nameEn": "Incline Machine Chest Press",
+            "description": "زاویه شیب‌دار دستگاه فشار را روی بخش بالایی عضله سینه متمرکز می‌کند و مسیر حرکت کاملاً کنترل‌شده است. سرشانه جلویی و پشت‌بازو کمک می‌کنند. گزینه‌ای امن برای هدف گرفتن بالاسینه.",
+            "primaryMuscle": "Upper Chest",
+            "secondaryMuscles": [
+              "Front Deltoids",
+              "Triceps"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "front-lat-pulldown",
+            "name": "لت سیم‌کش دست باز",
+            "nameEn": "Wide Grip Lat Pulldown",
+            "description": "فاصله زیاد دست‌ها باعث می‌شود عرض عضلات زیربغل هدف اصلی قرار بگیرد و بالاتنه پهن‌تر دیده شود. جلو بازو نسبت به حالت دست جمع کمتر درگیر می‌شود. یکی از پایه‌ای‌ترین حرکات روز پشت است.",
+            "primaryMuscle": "Lats",
+            "secondaryMuscles": [
+              "Middle Back",
+              "Biceps"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "seated-row-machine",
+            "name": "قایقی دستگاه نشسته",
+            "nameEn": "Seated Machine Row",
+            "description": "مسیر ثابت دستگاه اجازه می‌دهد بدون درگیری تعادل یا فشار روی کمر، تمرکز کامل روی انقباض عضلات پشت باشد. زیربغل و جلو بازو کمک می‌کنند. گزینه‌ای امن برای مبتدی‌ها و ست‌های سنگین پایانی.",
+            "primaryMuscle": "Middle Back",
+            "secondaryMuscles": [
+              "Lats",
+              "Biceps"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "shoulder-press-machine",
+            "name": "پرس سرشانه دستگاه نشسته",
+            "nameEn": "Seated Machine Shoulder Press",
+            "description": "مسیر ثابت دستگاه نیاز به تعادل را حذف می‌کند و تمرکز کامل روی سرشانه جلویی و میانی می‌ماند. پشت‌بازو کمک می‌کند. برای مبتدی‌ها و ست‌های سنگین پایانی مناسب است.",
+            "primaryMuscle": "Front Deltoids",
+            "secondaryMuscles": [
+              "Side Deltoids",
+              "Triceps"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "cable-pushdown",
+            "name": "پشت بازو سیم‌کش",
+            "nameEn": "Cable Pushdown",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "cable-crunch",
+            "name": "کرانچ سیم‌کش",
+            "nameEn": "Cable Crunch",
+            "description": "فشار ثابت سیم‌کش در تمام دامنه حرکت، انقباض بسیار قوی روی عضلات شکم ایجاد می‌کند. عضلات پهلو کمک می‌کنند. یکی از بهترین حرکات وزنه‌ای برای شکم است.",
+            "primaryMuscle": "Abdominals",
+            "secondaryMuscles": [
+              "Obliques"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "face-pull",
+            "name": "فیس پول",
+            "nameEn": "Face Pull",
+            "description": "کشیدن طناب به سمت صورت، مستقیماً سرشانه عقبی و عضلات بین کتف را هدف می‌گیرد. عضلات کول هم درگیر می‌شوند. یکی از بهترین حرکات برای سلامت شانه و اصلاح شانه‌های افتاده به جلو است.",
+            "primaryMuscle": "Rear Deltoids",
+            "secondaryMuscles": [
+              "Traps",
+              "Middle Back"
+            ],
+            "equipment": "Cable",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "alternating-dumbbell-curl",
+            "name": "جلو بازو دمبل",
+            "nameEn": "Alternating Dumbbell Curl",
+            "description": "اجرای یک‌درمیان اجازه می‌دهد روی هر بازو جداگانه تمرکز کنید و چرخش مچ انقباض بهتری در جلو بازو ایجاد کند. ساعد کمک می‌کند. برای رفع اختلاف حجم بین دو بازو مناسب است.",
+            "primaryMuscle": "Biceps",
+            "secondaryMuscles": [
+              "Forearms"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "leg-extension",
+            "name": "جلو پا دستگاه",
+            "nameEn": "Leg Extension",
+            "description": "حرکت تفکیکی خالص برای جلو ران که هیچ عضله کمکی قابل توجهی ندارد. تمرکز کامل روی انقباض و تفکیک چهار سر ران است. برای گرم کردن زانو قبل از اسکوات هم مناسب است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "leg-curl-machine",
+            "name": "پشت پا دستگاه ایستاده",
+            "nameEn": "Standing Leg Curl",
+            "description": "هر پا جداگانه کار می‌کند و همین باعث تمرکز کامل روی پشت ران همان سمت می‌شود. سرینی برای ثابت نگه داشتن لگن کمی درگیر می‌شود. برای رفع اختلاف قدرت بین دو پا مناسب است.",
+            "primaryMuscle": "Hamstrings",
+            "secondaryMuscles": [
+              "Glutes",
+              "Calves"
+            ],
+            "equipment": "Machine",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "smith-squat",
+            "name": "اسکوات اسمیت",
+            "nameEn": "Smith Machine Squat",
+            "description": "چون میله روی ریل ثابت حرکت می‌کند، نیاز به تعادل حذف شده و می‌توانید با خیال راحت فشار بیشتری روی جلو ران بیاورید. سرینی و پشت ران کمک می‌کنند. برای مبتدی‌ها یا تمرین سنگین بدون یار کمکی مناسب است.",
+            "primaryMuscle": "Quads",
+            "secondaryMuscles": [
+              "Glutes",
+              "Hamstrings"
+            ],
+            "equipment": "Smith Machine",
+            "mechanic": "Compound",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "dumbbell-lateral-raise",
+            "name": "نشر جانب دمبل نشسته",
+            "nameEn": "Seated Dumbbell Lateral Raise",
+            "description": "حالت نشسته اجازه تقلب و تاب دادن بدن را نمی‌دهد، پس تمام فشار روی بخش میانی سرشانه می‌ماند. عضلات کول کمک جزئی می‌کنند. برای پهن شدن شانه‌ها یکی از خالص‌ترین حرکات است.",
+            "primaryMuscle": "Side Deltoids",
+            "secondaryMuscles": [
+              "Traps"
+            ],
+            "equipment": "Dumbbell",
+            "mechanic": "Isolation",
+            "sets": 3,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "warmup",
+    "title": "گرم کردن عمومی",
+    "groups": [
+      {
+        "id": "general-warmup",
+        "title": "هوازی سبک",
+        "exercises": [
+          {
+            "id": "treadmill-walk",
+            "name": "راه رفتن روی تردمیل",
+            "nameEn": "Treadmill Walk",
+            "description": "فعالیت هوازی سبک که ضربان قلب را بالا می‌برد و جریان خون در عضلات پا را افزایش می‌دهد. سرینی و ساق به‌آرامی درگیر می‌شوند. برای گرم کردن قبل از تمرین یا ریکاوری فعال بین جلسات عالی است.",
+            "primaryMuscle": "Cardio",
+            "secondaryMuscles": [
+              "Quads",
+              "Glutes",
+              "Calves"
+            ],
+            "equipment": "Cardio Machine",
+            "mechanic": "Compound",
+            "sets": 1,
+            "unit": "minutes",
+            "reps": 10,
+            "enabled": false,
+            "metValue": 3.5
+          },
+          {
+            "id": "light-jog",
+            "name": "دویدن آرام",
+            "nameEn": "Light Jog",
+            "description": "دویدن با شدت کم که سیستم قلبی-عروقی را فعال می‌کند و دمای بدن را بالا می‌برد. جلو ران، پشت ران و ساق درگیر می‌شوند. بهترین گزینه برای گرم کردن عمومی قبل از تمرین وزنه است.",
+            "primaryMuscle": "Cardio",
+            "secondaryMuscles": [
+              "Quads",
+              "Hamstrings",
+              "Calves"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 1,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 7
+          },
+          {
+            "id": "stationary-bike",
+            "name": "دوچرخه ثابت",
+            "nameEn": "Stationary Bike",
+            "description": "تمرین هوازی کم‌فشار که بیشترین درگیری را روی جلو ران دارد و به مفاصل زانو فشار نمی‌آورد. سرینی و ساق کمک می‌کنند. برای گرم کردن پایین‌تنه یا کاردیوی بدون ضربه مناسب است.",
+            "primaryMuscle": "Cardio",
+            "secondaryMuscles": [
+              "Quads",
+              "Glutes",
+              "Calves"
+            ],
+            "equipment": "Cardio Machine",
+            "mechanic": "Compound",
+            "sets": 1,
+            "unit": "minutes",
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5.5
+          },
+          {
+            "id": "elliptical",
+            "name": "الپتیکال",
+            "nameEn": "Elliptical Trainer",
+            "description": "حرکت روان و بدون ضربه که همزمان پایین‌تنه و بالاتنه را به‌صورت سبک درگیر می‌کند. جلو ران، سرینی و عضلات پشت فعال می‌شوند. برای گرم کردن کل بدن یا کاردیوی ملایم مناسب است.",
+            "primaryMuscle": "Cardio",
+            "secondaryMuscles": [
+              "Quads",
+              "Glutes",
+              "Middle Back"
+            ],
+            "equipment": "Cardio Machine",
+            "mechanic": "Compound",
+            "sets": 1,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 5
+          },
+          {
+            "id": "jump-rope",
+            "name": "طناب زدن",
+            "nameEn": "Jump Rope",
+            "description": "تمرین هوازی پرشدت که ضربان قلب را سریع بالا می‌برد و ساق پا را به‌شدت درگیر می‌کند. عضلات مرکزی و ساعد هم فعال می‌مانند. هماهنگی و چابکی را هم بهبود می‌دهد.",
+            "primaryMuscle": "Cardio",
+            "secondaryMuscles": [
+              "Calves",
+              "Abdominals",
+              "Forearms"
+            ],
+            "equipment": "Bodyweight",
+            "mechanic": "Compound",
+            "sets": 1,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 8
+          },
+          {
+            "id": "light-rowing",
+            "name": "روئینگ سبک",
+            "nameEn": "Light Rowing Machine",
+            "description": "تمرین هوازی تمام‌بدن که همزمان عضلات پشت، پا و بازو را درگیر می‌کند. سیستم قلبی-عروقی را بدون فشار به مفاصل فعال می‌کند. برای گرم کردن کامل قبل از تمرین سنگین ایده‌آل است.",
+            "primaryMuscle": "Cardio",
+            "secondaryMuscles": [
+              "Middle Back",
+              "Quads",
+              "Biceps"
+            ],
+            "equipment": "Cardio Machine",
+            "mechanic": "Compound",
+            "sets": 1,
+            "reps": 10,
+            "enabled": false,
+            "metValue": 4.8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bro-split",
+    "title": "برو اسپلیت",
+    "groups": []
+  },
+  {
+    "id": "hiit",
+    "title": "HIIT",
+    "groups": []
+  },
+  {
+    "id": "circuit-training",
+    "title": "تمرین دوره‌ای (سیرکویت)",
+    "groups": []
+  },
+  {
+    "id": "calisthenics-bodyweight",
+    "title": "کالیستنیکس / وزن بدن",
+    "groups": []
+  },
+  {
+    "id": "cardio-stamina",
+    "title": "کاردیو و استقامت",
+    "groups": []
+  },
+  {
+    "id": "pilates-core-stability",
+    "title": "پیلاتس - ثبات مرکزی",
+    "groups": []
+  },
+  {
+    "id": "pilates-full-body-sculpt",
+    "title": "پیلاتس - فرم‌دهی تمام بدن",
+    "groups": []
+  },
+  {
+    "id": "yoga-vinyasa",
+    "title": "یوگا - وینیاسا",
+    "groups": []
+  },
+  {
+    "id": "yoga-hatha",
+    "title": "یوگا - هاتا",
+    "groups": []
+  },
+  {
+    "id": "mobility-stretching",
+    "title": "تحرک مفاصل و کشش",
+    "groups": []
+  },
+  {
+    "id": "recovery-active-rest",
+    "title": "بازیابی فعال",
+    "groups": []
+  },
+  {
+    "id": "core-abs-focus",
+    "title": "تمرکز شکم و پهلو",
+    "groups": []
+  },
+  {
+    "id": "posture-back-health",
+    "title": "اصلاح وضعیت بدنی",
+    "groups": []
+  },
+  {
+    "id": "home-workout",
+    "title": "تمرین در خانه",
+    "groups": []
+  },
+  {
+    "id": "express-15min",
+    "title": "تمرین فشرده ۱۵ دقیقه‌ای",
+    "groups": []
+  }
+]

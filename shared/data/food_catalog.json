@@ -1,0 +1,4108 @@
+[
+  {
+    "id": "egg",
+    "nameFa": "تخم مرغ کامل",
+    "nameEn": "Whole Egg",
+    "aliases": [
+      "تخم مرغ"
+    ],
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 50
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 143,
+    "proteinPer100g": 12.6,
+    "carbsPer100g": 0.7,
+    "fatPer100g": 9.5,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "chicken",
+    "nameFa": "سینه مرغ",
+    "nameEn": "Chicken Breast (plain, cooked)",
+    "aliases": [
+      "مرغ",
+      "سینه مرغ ساده"
+    ],
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "گرم",
+        "grams": 1
+      },
+      {
+        "label": "فیله",
+        "grams": 120
+      },
+      {
+        "label": "پرس",
+        "grams": 150
+      }
+    ],
+    "caloriesPer100g": 165,
+    "proteinPer100g": 31,
+    "carbsPer100g": 0,
+    "fatPer100g": 3.6,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "beef",
+    "nameFa": "گوشت کم چرب",
+    "nameEn": "Lean Beef (cooked)",
+    "aliases": [
+      "گوشت قرمز کم چرب",
+      "گوشت"
+    ],
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "گرم",
+        "grams": 1
+      },
+      {
+        "label": "پرس",
+        "grams": 150
+      }
+    ],
+    "caloriesPer100g": 190,
+    "proteinPer100g": 30,
+    "carbsPer100g": 0,
+    "fatPer100g": 7.5,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "fish",
+    "nameFa": "ماهی سفید",
+    "nameEn": "White Fish (cooked)",
+    "aliases": [
+      "ماهی"
+    ],
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "گرم",
+        "grams": 1
+      },
+      {
+        "label": "پرس",
+        "grams": 150
+      }
+    ],
+    "caloriesPer100g": 120,
+    "proteinPer100g": 21,
+    "carbsPer100g": 0,
+    "fatPer100g": 4,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "oats",
+    "nameFa": "جو دوسر",
+    "nameEn": "Oats (dry)",
+    "aliases": [
+      "جو پرک",
+      "اوتس"
+    ],
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "گرم",
+        "grams": 1
+      },
+      {
+        "label": "پیمانه",
+        "grams": 90
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 10
+      }
+    ],
+    "caloriesPer100g": 380,
+    "proteinPer100g": 13,
+    "carbsPer100g": 67,
+    "fatPer100g": 7,
+    "fiberPer100g": 10
+  },
+  {
+    "id": "vegetables",
+    "nameFa": "سبزیجات پخته",
+    "nameEn": "Mixed Cooked Vegetables",
+    "aliases": [
+      "سبزیجات"
+    ],
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 150
+      },
+      {
+        "label": "پرس",
+        "grams": 200
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 45,
+    "proteinPer100g": 2.5,
+    "carbsPer100g": 9,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 3
+  },
+  {
+    "id": "salad",
+    "nameFa": "سالاد",
+    "nameEn": "Green Salad (no dressing)",
+    "aliases": [
+      "سالاد ساده",
+      "سالاد سبز"
+    ],
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 150
+      },
+      {
+        "label": "کاسه",
+        "grams": 200
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 20,
+    "proteinPer100g": 1.2,
+    "carbsPer100g": 4,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 1.6
+  },
+  {
+    "id": "ghormeh-sabzi",
+    "nameFa": "قرمه سبزی",
+    "nameEn": "Ghormeh Sabzi",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 300
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 140,
+    "proteinPer100g": 7.3,
+    "carbsPer100g": 6,
+    "fatPer100g": 8.7,
+    "fiberPer100g": 2
+  },
+  {
+    "id": "gheimeh",
+    "nameFa": "قیمه",
+    "nameEn": "Gheimeh",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 300
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 127,
+    "proteinPer100g": 6.7,
+    "carbsPer100g": 6.7,
+    "fatPer100g": 7.3,
+    "fiberPer100g": 1.7
+  },
+  {
+    "id": "zereshk-polo-morgh",
+    "nameFa": "زرشک پلو با مرغ",
+    "nameEn": "Zereshk Polo ba Morgh",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 350
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 149,
+    "proteinPer100g": 8,
+    "carbsPer100g": 18.6,
+    "fatPer100g": 4.3,
+    "fiberPer100g": 0.6
+  },
+  {
+    "id": "fesenjan",
+    "nameFa": "فسنجان",
+    "nameEn": "Fesenjan",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 300
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 150,
+    "proteinPer100g": 8,
+    "carbsPer100g": 7.3,
+    "fatPer100g": 9.3,
+    "fiberPer100g": 1.3
+  },
+  {
+    "id": "abgoosht",
+    "nameFa": "آبگوشت",
+    "nameEn": "Abgoosht",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 400
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 120,
+    "proteinPer100g": 6.5,
+    "carbsPer100g": 8.8,
+    "fatPer100g": 6,
+    "fiberPer100g": 2
+  },
+  {
+    "id": "kuku-sabzi",
+    "nameFa": "کوکو سبزی",
+    "nameEn": "Kuku Sabzi",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "قطعه",
+        "grams": 50
+      },
+      {
+        "label": "پرس",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 220,
+    "proteinPer100g": 10,
+    "carbsPer100g": 8,
+    "fatPer100g": 16,
+    "fiberPer100g": 2
+  },
+  {
+    "id": "mirza-ghasemi",
+    "nameFa": "میرزا قاسمی",
+    "nameEn": "Mirza Ghasemi",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 200
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 105,
+    "proteinPer100g": 4,
+    "carbsPer100g": 6,
+    "fatPer100g": 7.5,
+    "fiberPer100g": 2
+  },
+  {
+    "id": "khoresh-bademjan",
+    "nameFa": "خورشت بادمجان",
+    "nameEn": "Khoresh Bademjan",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 300
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 130,
+    "proteinPer100g": 6,
+    "carbsPer100g": 6.7,
+    "fatPer100g": 8,
+    "fiberPer100g": 1.7
+  },
+  {
+    "id": "adas-polo",
+    "nameFa": "عدس پلو",
+    "nameEn": "Adas Polo",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 150
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 133,
+    "proteinPer100g": 4.3,
+    "carbsPer100g": 23.3,
+    "fatPer100g": 2.7,
+    "fiberPer100g": 2
+  },
+  {
+    "id": "dolmeh",
+    "nameFa": "دلمه برگ مو",
+    "nameEn": "Dolmeh (Stuffed Grape Leaves)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 33
+      },
+      {
+        "label": "پرس",
+        "grams": 200
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 130,
+    "proteinPer100g": 3.5,
+    "carbsPer100g": 17.5,
+    "fatPer100g": 5,
+    "fiberPer100g": 2.5
+  },
+  {
+    "id": "naan-sangak",
+    "nameFa": "نان سنگک",
+    "nameEn": "Sangak Bread",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "عدد کامل",
+        "grams": 150
+      },
+      {
+        "label": "برش",
+        "grams": 30
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 260,
+    "proteinPer100g": 8.7,
+    "carbsPer100g": 52,
+    "fatPer100g": 1.3,
+    "fiberPer100g": 3.3
+  },
+  {
+    "id": "naan-lavash",
+    "nameFa": "نان لواش",
+    "nameEn": "Lavash Bread",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 60
+      },
+      {
+        "label": "برش",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 267,
+    "proteinPer100g": 8.3,
+    "carbsPer100g": 53.3,
+    "fatPer100g": 1.7,
+    "fiberPer100g": 3.3
+  },
+  {
+    "id": "naan-barbari",
+    "nameFa": "نان بربری",
+    "nameEn": "Barbari Bread",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 200
+      },
+      {
+        "label": "برش",
+        "grams": 40
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 260,
+    "proteinPer100g": 8,
+    "carbsPer100g": 52.5,
+    "fatPer100g": 1.5,
+    "fiberPer100g": 2
+  },
+  {
+    "id": "white-rice",
+    "nameFa": "برنج سفید",
+    "nameEn": "White Rice (cooked)",
+    "aliases": [
+      "برنج پخته",
+      "برنج"
+    ],
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 150
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 130,
+    "proteinPer100g": 2.7,
+    "carbsPer100g": 28.7,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 0.7
+  },
+  {
+    "id": "yogurt",
+    "nameFa": "ماست",
+    "nameEn": "Plain Yogurt",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "لیوان",
+        "grams": 245
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 60,
+    "proteinPer100g": 3.5,
+    "carbsPer100g": 4.7,
+    "fatPer100g": 3.3,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "doogh",
+    "nameFa": "دوغ",
+    "nameEn": "Doogh (Yogurt Drink)",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "لیوان",
+        "grams": 250
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 24,
+    "proteinPer100g": 1.2,
+    "carbsPer100g": 2,
+    "fatPer100g": 1,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "iranian-feta",
+    "nameFa": "پنیر سفید ایرانی",
+    "nameEn": "Iranian White Cheese",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "برش",
+        "grams": 20
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 250,
+    "proteinPer100g": 13.3,
+    "carbsPer100g": 3.3,
+    "fatPer100g": 20,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "milk",
+    "nameFa": "شیر",
+    "nameEn": "Milk",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "لیوان",
+        "grams": 250
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 52,
+    "proteinPer100g": 3.2,
+    "carbsPer100g": 4.8,
+    "fatPer100g": 2,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "joojeh-kabab",
+    "nameFa": "جوجه کباب",
+    "nameEn": "Joojeh Kabab (Grilled Chicken Kebab)",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "سیخ",
+        "grams": 150
+      },
+      {
+        "label": "تکه",
+        "grams": 50
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 187,
+    "proteinPer100g": 23.3,
+    "carbsPer100g": 1.3,
+    "fatPer100g": 9.3,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "kubideh-kabab",
+    "nameFa": "کباب کوبیده",
+    "nameEn": "Kubideh Kabab",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "سیخ",
+        "grams": 100
+      },
+      {
+        "label": "تکه",
+        "grams": 50
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 290,
+    "proteinPer100g": 20,
+    "carbsPer100g": 2,
+    "fatPer100g": 22,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "omelet",
+    "nameFa": "املت",
+    "nameEn": "Omelet",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 120
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 183,
+    "proteinPer100g": 11.7,
+    "carbsPer100g": 1.7,
+    "fatPer100g": 14.2,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "chicken-fillet",
+    "nameFa": "فیله مرغ",
+    "nameEn": "Chicken Fillet (grilled)",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "برش",
+        "grams": 30
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 165,
+    "proteinPer100g": 31,
+    "carbsPer100g": 0,
+    "fatPer100g": 3.6,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "grilled-trout",
+    "nameFa": "ماهی قزل‌آلا",
+    "nameEn": "Grilled Trout",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "برش",
+        "grams": 40
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 190,
+    "proteinPer100g": 26,
+    "carbsPer100g": 0,
+    "fatPer100g": 9,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "kotlet",
+    "nameFa": "کتلت",
+    "nameEn": "Kotlet (Persian Cutlet)",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 80
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 263,
+    "proteinPer100g": 13.8,
+    "carbsPer100g": 15,
+    "fatPer100g": 16.3,
+    "fiberPer100g": 1.3
+  },
+  {
+    "id": "dates",
+    "nameFa": "خرما",
+    "nameEn": "Dates",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 7.5
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 283,
+    "proteinPer100g": 2.3,
+    "carbsPer100g": 73.3,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 8
+  },
+  {
+    "id": "mixed-nuts",
+    "nameFa": "آجیل خام",
+    "nameEn": "Mixed Raw Nuts",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 10
+      },
+      {
+        "label": "مشت",
+        "grams": 30
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 583,
+    "proteinPer100g": 20,
+    "carbsPer100g": 20,
+    "fatPer100g": 50,
+    "fiberPer100g": 10
+  },
+  {
+    "id": "halva",
+    "nameFa": "حلوا",
+    "nameEn": "Halva",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 517,
+    "proteinPer100g": 10,
+    "carbsPer100g": 50,
+    "fatPer100g": 30,
+    "fiberPer100g": 3.3
+  },
+  {
+    "id": "raisins",
+    "nameFa": "کشمش",
+    "nameEn": "Raisins",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 10
+      },
+      {
+        "label": "مشت",
+        "grams": 30
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 300,
+    "proteinPer100g": 3.3,
+    "carbsPer100g": 73.3,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 3.3
+  },
+  {
+    "id": "zereh-polo",
+    "nameFa": "زیره پلو",
+    "nameEn": "Zereh Polo (Cumin Rice with Meat)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 350
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 175,
+    "proteinPer100g": 7,
+    "carbsPer100g": 24,
+    "fatPer100g": 5,
+    "fiberPer100g": 1
+  },
+  {
+    "id": "chelo",
+    "nameFa": "چلو",
+    "nameEn": "Chelo (Plain Steamed Rice)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 250
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 130,
+    "proteinPer100g": 2.7,
+    "carbsPer100g": 28.7,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 0.7
+  },
+  {
+    "id": "loobia-polo",
+    "nameFa": "لوبیا پلو",
+    "nameEn": "Loobia Polo (Green Bean Rice with Meat)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 350
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 165,
+    "proteinPer100g": 6.5,
+    "carbsPer100g": 22,
+    "fatPer100g": 5.5,
+    "fiberPer100g": 2.3
+  },
+  {
+    "id": "estanboli-polo",
+    "nameFa": "استانبولی پلو",
+    "nameEn": "Estanboli Polo (Tomato Rice)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 300
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 145,
+    "proteinPer100g": 3.5,
+    "carbsPer100g": 26,
+    "fatPer100g": 3.3,
+    "fiberPer100g": 1.7
+  },
+  {
+    "id": "baghali-polo",
+    "nameFa": "باقالی پلو با گوشت",
+    "nameEn": "Baghali Polo ba Gousht (Lima Bean Rice with Meat)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 350
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 170,
+    "proteinPer100g": 7,
+    "carbsPer100g": 22,
+    "fatPer100g": 5.7,
+    "fiberPer100g": 2.7
+  },
+  {
+    "id": "tahchin",
+    "nameFa": "ته‌چین مرغ",
+    "nameEn": "Tahchin Morgh (Saffron Rice Cake with Chicken)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 250
+      },
+      {
+        "label": "برش",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 210,
+    "proteinPer100g": 8,
+    "carbsPer100g": 24,
+    "fatPer100g": 8.7,
+    "fiberPer100g": 0.7
+  },
+  {
+    "id": "kashk-bademjan",
+    "nameFa": "کشک بادمجان",
+    "nameEn": "Kashk-e Bademjan (Eggplant & Whey Dip)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 200
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 145,
+    "proteinPer100g": 5,
+    "carbsPer100g": 9,
+    "fatPer100g": 10,
+    "fiberPer100g": 3
+  },
+  {
+    "id": "adasi",
+    "nameFa": "عدسی",
+    "nameEn": "Adasi (Lentil Soup)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "کاسه",
+        "grams": 300
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 95,
+    "proteinPer100g": 5.7,
+    "carbsPer100g": 15,
+    "fatPer100g": 1.7,
+    "fiberPer100g": 4
+  },
+  {
+    "id": "ash-reshteh",
+    "nameFa": "آش رشته",
+    "nameEn": "Ash Reshteh (Persian Noodle Soup)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "کاسه",
+        "grams": 350
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 90,
+    "proteinPer100g": 3.7,
+    "carbsPer100g": 14,
+    "fatPer100g": 2.3,
+    "fiberPer100g": 2.7
+  },
+  {
+    "id": "halim",
+    "nameFa": "حلیم",
+    "nameEn": "Halim (Wheat & Meat Porridge)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "کاسه",
+        "grams": 300
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 160,
+    "proteinPer100g": 8,
+    "carbsPer100g": 18,
+    "fatPer100g": 6,
+    "fiberPer100g": 2
+  },
+  {
+    "id": "koofteh-tabrizi",
+    "nameFa": "کوفته تبریزی",
+    "nameEn": "Koofteh Tabrizi (Stuffed Meatball)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 250
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 190,
+    "proteinPer100g": 10,
+    "carbsPer100g": 14,
+    "fatPer100g": 10.7,
+    "fiberPer100g": 1.7
+  },
+  {
+    "id": "baghali-ghatogh",
+    "nameFa": "باقالی قاتق",
+    "nameEn": "Baghali Ghatogh (Lima Bean & Dill Stew)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 250
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 110,
+    "proteinPer100g": 5,
+    "carbsPer100g": 10,
+    "fatPer100g": 5.3,
+    "fiberPer100g": 3
+  },
+  {
+    "id": "falafel",
+    "nameFa": "فلافل",
+    "nameEn": "Falafel",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 30
+      },
+      {
+        "label": "پرس",
+        "grams": 150
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 333,
+    "proteinPer100g": 13.3,
+    "carbsPer100g": 31.8,
+    "fatPer100g": 17.8,
+    "fiberPer100g": 4.9
+  },
+  {
+    "id": "pizza",
+    "nameFa": "پیتزا",
+    "nameEn": "Pizza",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "برش",
+        "grams": 120
+      },
+      {
+        "label": "عدد کامل",
+        "grams": 500
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 266,
+    "proteinPer100g": 11,
+    "carbsPer100g": 33,
+    "fatPer100g": 10,
+    "fiberPer100g": 2.3
+  },
+  {
+    "id": "samosa",
+    "nameFa": "سمبوسه",
+    "nameEn": "Samosa",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 50
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 260,
+    "proteinPer100g": 5,
+    "carbsPer100g": 26,
+    "fatPer100g": 15,
+    "fiberPer100g": 2
+  },
+  {
+    "id": "lime-sour",
+    "nameFa": "لیموترش تازه",
+    "nameEn": "Fresh Lime",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 60
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 30,
+    "proteinPer100g": 0.7,
+    "carbsPer100g": 10.5,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 2.8
+  },
+  {
+    "id": "lime-juice",
+    "nameFa": "آبلیمو تازه",
+    "nameEn": "Fresh Lime Juice",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "لیوان",
+        "grams": 240
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 25,
+    "proteinPer100g": 0.4,
+    "carbsPer100g": 8.4,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 0.4
+  },
+  {
+    "id": "lime-dried",
+    "nameFa": "لیمو عمانی",
+    "nameEn": "Dried Lime",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 8
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 54,
+    "proteinPer100g": 1.5,
+    "carbsPer100g": 12,
+    "fatPer100g": 0.5,
+    "fiberPer100g": 5
+  },
+  {
+    "id": "lemon-yellow",
+    "nameFa": "لیمو شیرین",
+    "nameEn": "Sweet Lemon",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 120
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 43,
+    "proteinPer100g": 0.8,
+    "carbsPer100g": 11,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 2.8
+  },
+  {
+    "id": "espresso",
+    "nameFa": "اسپرسو",
+    "nameEn": "Espresso",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "شات",
+        "grams": 30
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 9,
+    "proteinPer100g": 0.1,
+    "carbsPer100g": 1.7,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "americano",
+    "nameFa": "آمریکانو",
+    "nameEn": "Americano",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "فنجان",
+        "grams": 240
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 2,
+    "proteinPer100g": 0.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "instant-coffee",
+    "nameFa": "نسکافه (قهوه فوری)",
+    "nameEn": "Instant Coffee",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "فنجان",
+        "grams": 200
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 4,
+    "proteinPer100g": 0.2,
+    "carbsPer100g": 0.8,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "latte",
+    "nameFa": "لاته",
+    "nameEn": "Caffè Latte",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "لیوان",
+        "grams": 240
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 46,
+    "proteinPer100g": 2.4,
+    "carbsPer100g": 3.9,
+    "fatPer100g": 2.3,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "cappuccino",
+    "nameFa": "کاپوچینو",
+    "nameEn": "Cappuccino",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "فنجان",
+        "grams": 180
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 38,
+    "proteinPer100g": 2.1,
+    "carbsPer100g": 3.1,
+    "fatPer100g": 1.9,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "mocha",
+    "nameFa": "موکا",
+    "nameEn": "Café Mocha",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "لیوان",
+        "grams": 240
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 76,
+    "proteinPer100g": 2.5,
+    "carbsPer100g": 10.5,
+    "fatPer100g": 2.8,
+    "fiberPer100g": 0.6
+  },
+  {
+    "id": "turkish-coffee",
+    "nameFa": "قهوه ترک",
+    "nameEn": "Turkish Coffee",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "فنجان",
+        "grams": 80
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 7,
+    "proteinPer100g": 0.2,
+    "carbsPer100g": 1.2,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "coffee-with-milk",
+    "nameFa": "قهوه با شیر",
+    "nameEn": "Coffee with Milk",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "لیوان",
+        "grams": 240
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 26,
+    "proteinPer100g": 1.5,
+    "carbsPer100g": 2.2,
+    "fatPer100g": 1.2,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "rice-dampokhtak-no-oil",
+    "nameFa": "دمپخت بدون روغن",
+    "nameEn": "Steamed Rice (no oil)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 150
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 123,
+    "proteinPer100g": 2.6,
+    "carbsPer100g": 27.2,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 0.6
+  },
+  {
+    "id": "rice-dampokht",
+    "nameFa": "دمپخت",
+    "nameEn": "Dampokht (rice with oil)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 150
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 168,
+    "proteinPer100g": 2.6,
+    "carbsPer100g": 27.5,
+    "fatPer100g": 5.4,
+    "fiberPer100g": 0.6
+  },
+  {
+    "id": "rice-kateh",
+    "nameFa": "کته",
+    "nameEn": "Kateh",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 150
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 145,
+    "proteinPer100g": 2.7,
+    "carbsPer100g": 28,
+    "fatPer100g": 2.5,
+    "fiberPer100g": 0.7
+  },
+  {
+    "id": "rice-basmati",
+    "nameFa": "برنج باسماتی پخته",
+    "nameEn": "Basmati Rice (cooked)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 150
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 121,
+    "proteinPer100g": 3.1,
+    "carbsPer100g": 25.2,
+    "fatPer100g": 0.4,
+    "fiberPer100g": 0.6
+  },
+  {
+    "id": "rice-brown-cooked",
+    "nameFa": "برنج قهوه‌ای پخته (ایرانی)",
+    "nameEn": "Brown Rice (cooked)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 150
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 123,
+    "proteinPer100g": 2.7,
+    "carbsPer100g": 25.6,
+    "fatPer100g": 1,
+    "fiberPer100g": 1.8
+  },
+  {
+    "id": "rice-tahchin-free",
+    "nameFa": "ته دیگ برنج",
+    "nameEn": "Tahdig (rice)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 60
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 290,
+    "proteinPer100g": 3.5,
+    "carbsPer100g": 38,
+    "fatPer100g": 14,
+    "fiberPer100g": 0.8
+  },
+  {
+    "id": "rice-saffron",
+    "nameFa": "برنج زعفرانی",
+    "nameEn": "Saffron Rice",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 150
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 150,
+    "proteinPer100g": 2.8,
+    "carbsPer100g": 28.5,
+    "fatPer100g": 3,
+    "fiberPer100g": 0.7
+  },
+  {
+    "id": "spaghetti-cooked",
+    "nameFa": "اسپاگتی پخته",
+    "nameEn": "Spaghetti (cooked, plain)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 250
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 158,
+    "proteinPer100g": 5.8,
+    "carbsPer100g": 30.9,
+    "fatPer100g": 0.9,
+    "fiberPer100g": 1.8
+  },
+  {
+    "id": "penne-cooked",
+    "nameFa": "پنه پخته",
+    "nameEn": "Penne (cooked)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 250
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 157,
+    "proteinPer100g": 5.8,
+    "carbsPer100g": 30.7,
+    "fatPer100g": 0.9,
+    "fiberPer100g": 1.8
+  },
+  {
+    "id": "fettuccine-cooked",
+    "nameFa": "فتوچینی پخته",
+    "nameEn": "Fettuccine (cooked)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 250
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 160,
+    "proteinPer100g": 6,
+    "carbsPer100g": 31,
+    "fatPer100g": 1,
+    "fiberPer100g": 1.8
+  },
+  {
+    "id": "lasagna-sheet",
+    "nameFa": "لازانیا (ورقه پخته)",
+    "nameEn": "Lasagna Sheets (cooked)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 250
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 158,
+    "proteinPer100g": 5.8,
+    "carbsPer100g": 30.9,
+    "fatPer100g": 0.9,
+    "fiberPer100g": 1.8
+  },
+  {
+    "id": "pasta-whole-wheat",
+    "nameFa": "ماکارونی سبوس‌دار پخته",
+    "nameEn": "Whole Wheat Pasta (cooked)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 250
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 124,
+    "proteinPer100g": 5.3,
+    "carbsPer100g": 26.5,
+    "fatPer100g": 0.5,
+    "fiberPer100g": 4.5
+  },
+  {
+    "id": "pasta-with-meat-sauce",
+    "nameFa": "ماکارونی با سس گوشت",
+    "nameEn": "Pasta with Meat Sauce",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 350
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 182,
+    "proteinPer100g": 8.5,
+    "carbsPer100g": 22,
+    "fatPer100g": 6.5,
+    "fiberPer100g": 1.6
+  },
+  {
+    "id": "pasta-with-tomato-sauce",
+    "nameFa": "پاستا با سس گوجه",
+    "nameEn": "Pasta with Tomato Sauce",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 350
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 131,
+    "proteinPer100g": 4.4,
+    "carbsPer100g": 23.5,
+    "fatPer100g": 2.4,
+    "fiberPer100g": 2
+  },
+  {
+    "id": "pasta-alfredo-ir",
+    "nameFa": "پاستا با سس سفید",
+    "nameEn": "Pasta with White Sauce",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 350
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 196,
+    "proteinPer100g": 6.2,
+    "carbsPer100g": 21,
+    "fatPer100g": 9.8,
+    "fiberPer100g": 1.4
+  },
+  {
+    "id": "water-lukewarm",
+    "nameFa": "آب ولرم",
+    "nameEn": "Lukewarm Water",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "لیوان",
+        "grams": 240
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "water",
+    "nameFa": "آب",
+    "nameEn": "Water",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "لیوان",
+        "grams": 240
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "macaroni",
+    "nameFa": "ماکارونی",
+    "nameEn": "Macaroni (cooked, plain)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 250
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 158,
+    "proteinPer100g": 5.8,
+    "carbsPer100g": 30.9,
+    "fatPer100g": 0.9,
+    "fiberPer100g": 1.8
+  },
+  {
+    "id": "toast-bread",
+    "nameFa": "نان تست",
+    "nameEn": "Toast Bread",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "برش",
+        "grams": 25
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 265,
+    "proteinPer100g": 9,
+    "carbsPer100g": 49,
+    "fatPer100g": 3.2,
+    "fiberPer100g": 2.7
+  },
+  {
+    "id": "pizza-cheese",
+    "nameFa": "پنیر پیتزا",
+    "nameEn": "Mozzarella / Pizza Cheese",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 280,
+    "proteinPer100g": 22,
+    "carbsPer100g": 2.2,
+    "fatPer100g": 21,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "butter",
+    "nameFa": "کره",
+    "nameEn": "Butter",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "قاشق چایخوری",
+        "grams": 5
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 717,
+    "proteinPer100g": 0.9,
+    "carbsPer100g": 0.1,
+    "fatPer100g": 81,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "cream",
+    "nameFa": "خامه",
+    "nameEn": "Cream",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 340,
+    "proteinPer100g": 2.8,
+    "carbsPer100g": 3,
+    "fatPer100g": 35,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "persian-ice-cream",
+    "nameFa": "بستنی سنتی",
+    "nameEn": "Traditional Persian Ice Cream",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 220,
+    "proteinPer100g": 3.7,
+    "carbsPer100g": 25,
+    "fatPer100g": 11.7,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "liver-kabab",
+    "nameFa": "جگر کبابی",
+    "nameEn": "Grilled Liver Kabab",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "سیخ",
+        "grams": 100
+      },
+      {
+        "label": "تکه",
+        "grams": 30
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 175,
+    "proteinPer100g": 22,
+    "carbsPer100g": 3,
+    "fatPer100g": 8,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "boiled-egg",
+    "nameFa": "تخم مرغ آب‌پز",
+    "nameEn": "Boiled Egg",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 50
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 155,
+    "proteinPer100g": 13,
+    "carbsPer100g": 1.1,
+    "fatPer100g": 11,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "fried-fish",
+    "nameFa": "ماهی سرخ شده",
+    "nameEn": "Fried Fish",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 210,
+    "proteinPer100g": 20,
+    "carbsPer100g": 6,
+    "fatPer100g": 12,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "shrimp",
+    "nameFa": "میگو",
+    "nameEn": "Shrimp (cooked)",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 99,
+    "proteinPer100g": 24,
+    "carbsPer100g": 0.2,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "sausage",
+    "nameFa": "سوسیس",
+    "nameEn": "Sausage",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 50
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 300,
+    "proteinPer100g": 12,
+    "carbsPer100g": 3,
+    "fatPer100g": 27,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "bologna",
+    "nameFa": "کالباس",
+    "nameEn": "Bologna / Cold Cuts",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "برش",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 250,
+    "proteinPer100g": 14,
+    "carbsPer100g": 5,
+    "fatPer100g": 20,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "cola",
+    "nameFa": "نوشابه",
+    "nameEn": "Cola / Soda",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "لیوان",
+        "grams": 240
+      },
+      {
+        "label": "قوطی",
+        "grams": 330
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 42,
+    "proteinPer100g": 0,
+    "carbsPer100g": 10.6,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "diet-cola",
+    "nameFa": "نوشابه رژیمی",
+    "nameEn": "Diet Cola / Soda",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "لیوان",
+        "grams": 240
+      },
+      {
+        "label": "قوطی",
+        "grams": 330
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0.3,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "orange-juice",
+    "nameFa": "آب پرتقال",
+    "nameEn": "Orange Juice",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "لیوان",
+        "grams": 240
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 45,
+    "proteinPer100g": 0.7,
+    "carbsPer100g": 10.4,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 0.2
+  },
+  {
+    "id": "tea",
+    "nameFa": "چای",
+    "nameEn": "Tea (unsweetened)",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "استکان",
+        "grams": 150
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 1,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0.3,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "coffee",
+    "nameFa": "قهوه",
+    "nameEn": "Black Coffee",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "فنجان",
+        "grams": 150
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 2,
+    "proteinPer100g": 0.1,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "potato-chips",
+    "nameFa": "چیپس سیب‌زمینی",
+    "nameEn": "Potato Chips",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "بسته",
+        "grams": 40
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 536,
+    "proteinPer100g": 7,
+    "carbsPer100g": 53,
+    "fatPer100g": 35,
+    "fiberPer100g": 4.4
+  },
+  {
+    "id": "biscuit",
+    "nameFa": "بیسکویت",
+    "nameEn": "Biscuit",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 10
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 460,
+    "proteinPer100g": 6.5,
+    "carbsPer100g": 68,
+    "fatPer100g": 18,
+    "fiberPer100g": 2
+  },
+  {
+    "id": "chocolate-bar-fa",
+    "nameFa": "شکلات",
+    "nameEn": "Chocolate Bar",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 45
+      },
+      {
+        "label": "مربع",
+        "grams": 8
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 545,
+    "proteinPer100g": 5.5,
+    "carbsPer100g": 59,
+    "fatPer100g": 31,
+    "fiberPer100g": 3.4
+  },
+  {
+    "id": "cake",
+    "nameFa": "کیک",
+    "nameEn": "Cake",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "برش",
+        "grams": 80
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 350,
+    "proteinPer100g": 5,
+    "carbsPer100g": 51,
+    "fatPer100g": 14,
+    "fiberPer100g": 1
+  },
+  {
+    "id": "apple",
+    "nameFa": "سیب",
+    "nameEn": "Apple",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 150
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 52,
+    "proteinPer100g": 0.3,
+    "carbsPer100g": 14,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 2.4
+  },
+  {
+    "id": "banana",
+    "nameFa": "موز",
+    "nameEn": "Banana",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 120
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 89,
+    "proteinPer100g": 1.1,
+    "carbsPer100g": 23,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 2.6
+  },
+  {
+    "id": "orange",
+    "nameFa": "پرتقال",
+    "nameEn": "Orange",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 130
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 47,
+    "proteinPer100g": 0.9,
+    "carbsPer100g": 12,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 2.4
+  },
+  {
+    "id": "grapes",
+    "nameFa": "انگور",
+    "nameEn": "Grapes",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "مشت",
+        "grams": 80
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 69,
+    "proteinPer100g": 0.7,
+    "carbsPer100g": 18,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 0.9
+  },
+  {
+    "id": "watermelon",
+    "nameFa": "هندوانه",
+    "nameEn": "Watermelon",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "برش",
+        "grams": 280
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 30,
+    "proteinPer100g": 0.6,
+    "carbsPer100g": 7.6,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 0.4
+  },
+  {
+    "id": "cucumber",
+    "nameFa": "خیار",
+    "nameEn": "Cucumber",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 120
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 15,
+    "proteinPer100g": 0.7,
+    "carbsPer100g": 3.6,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 0.5
+  },
+  {
+    "id": "tomato",
+    "nameFa": "گوجه فرنگی",
+    "nameEn": "Tomato",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 120
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 18,
+    "proteinPer100g": 0.9,
+    "carbsPer100g": 3.9,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 1.2
+  },
+  {
+    "id": "olive",
+    "nameFa": "زیتون",
+    "nameEn": "Olive",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 145,
+    "proteinPer100g": 1,
+    "carbsPer100g": 3.8,
+    "fatPer100g": 15,
+    "fiberPer100g": 3.2
+  },
+  {
+    "id": "honey",
+    "nameFa": "عسل",
+    "nameEn": "Honey",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 21
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 304,
+    "proteinPer100g": 0.3,
+    "carbsPer100g": 82.4,
+    "fatPer100g": 0,
+    "fiberPer100g": 0.2
+  },
+  {
+    "id": "jam",
+    "nameFa": "مربا",
+    "nameEn": "Jam",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 278,
+    "proteinPer100g": 0.4,
+    "carbsPer100g": 69,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 1
+  },
+  {
+    "id": "roasted-potato",
+    "nameFa": "سیب زمینی تنوری",
+    "nameEn": "Oven-Roasted Potato",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 150
+      },
+      {
+        "label": "پرس",
+        "grams": 200
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 120,
+    "proteinPer100g": 2.3,
+    "carbsPer100g": 26,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 2.5
+  },
+  {
+    "id": "boiled-potato",
+    "nameFa": "سیب زمینی آب‌پز",
+    "nameEn": "Boiled Potato",
+    "aliases": [
+      "سیب زمینی",
+      "سیب‌زمینی"
+    ],
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 150
+      },
+      {
+        "label": "پرس",
+        "grams": 200
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 87,
+    "proteinPer100g": 1.9,
+    "carbsPer100g": 20,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 1.8
+  },
+  {
+    "id": "fried-potato",
+    "nameFa": "سیب زمینی سرخ شده",
+    "nameEn": "Fried Potato",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 150
+      },
+      {
+        "label": "عدد",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 280,
+    "proteinPer100g": 3.5,
+    "carbsPer100g": 35,
+    "fatPer100g": 14,
+    "fiberPer100g": 3
+  },
+  {
+    "id": "shirazi-salad",
+    "nameFa": "سالاد شیرازی",
+    "nameEn": "Shirazi Salad (Cucumber, Tomato & Onion)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 150
+      },
+      {
+        "label": "کاسه",
+        "grams": 200
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 35,
+    "proteinPer100g": 1,
+    "carbsPer100g": 6,
+    "fatPer100g": 1,
+    "fiberPer100g": 1.5
+  },
+  {
+    "id": "cabbage-salad",
+    "nameFa": "سالاد کلم",
+    "nameEn": "Cabbage Salad (Coleslaw)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 150
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 95,
+    "proteinPer100g": 1,
+    "carbsPer100g": 8,
+    "fatPer100g": 7,
+    "fiberPer100g": 1.8
+  },
+  {
+    "id": "seasonal-salad",
+    "nameFa": "سالاد فصل",
+    "nameEn": "Seasonal Garden Salad",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 150
+      },
+      {
+        "label": "کاسه",
+        "grams": 200
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 25,
+    "proteinPer100g": 1,
+    "carbsPer100g": 4,
+    "fatPer100g": 0.5,
+    "fiberPer100g": 1.5
+  },
+  {
+    "id": "greek-salad-fa",
+    "nameFa": "سالاد یونانی",
+    "nameEn": "Greek Salad",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 200
+      },
+      {
+        "label": "کاسه",
+        "grams": 250
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 90,
+    "proteinPer100g": 2.5,
+    "carbsPer100g": 4,
+    "fatPer100g": 7.5,
+    "fiberPer100g": 1.5
+  },
+  {
+    "id": "olivier-salad",
+    "nameFa": "سالاد الویه",
+    "nameEn": "Olivier Salad",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 25
+      },
+      {
+        "label": "پرس",
+        "grams": 150
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 240,
+    "proteinPer100g": 6,
+    "carbsPer100g": 12,
+    "fatPer100g": 19,
+    "fiberPer100g": 1.5
+  },
+  {
+    "id": "chicken-breast-oven",
+    "nameFa": "سینه مرغ تنوری",
+    "nameEn": "Oven-Baked Chicken Breast",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 165,
+    "proteinPer100g": 31,
+    "carbsPer100g": 0,
+    "fatPer100g": 3.6,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "chicken-breast-grill",
+    "nameFa": "سینه مرغ گریل شده",
+    "nameEn": "Grilled Chicken Breast",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 165,
+    "proteinPer100g": 31,
+    "carbsPer100g": 0,
+    "fatPer100g": 3.6,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "chicken-breast-fried-crispy",
+    "nameFa": "سینه مرغ سوخاری",
+    "nameEn": "Fried Breaded Chicken Breast",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 260,
+    "proteinPer100g": 21,
+    "carbsPer100g": 12,
+    "fatPer100g": 15,
+    "fiberPer100g": 0.5
+  },
+  {
+    "id": "chicken-breast-pan-fried",
+    "nameFa": "سینه مرغ سرخ شده",
+    "nameEn": "Pan-Fried Chicken Breast",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 200,
+    "proteinPer100g": 27,
+    "carbsPer100g": 1,
+    "fatPer100g": 10,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "chicken-thigh-boiled",
+    "nameFa": "ران مرغ آب‌پز",
+    "nameEn": "Boiled Chicken Thigh",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "عدد",
+        "grams": 120
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 209,
+    "proteinPer100g": 26,
+    "carbsPer100g": 0,
+    "fatPer100g": 11,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "chicken-thigh-oven",
+    "nameFa": "ران مرغ تنوری",
+    "nameEn": "Oven-Baked Chicken Thigh",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "عدد",
+        "grams": 120
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 215,
+    "proteinPer100g": 26,
+    "carbsPer100g": 0,
+    "fatPer100g": 12,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "chicken-thigh-grilled",
+    "nameFa": "ران مرغ گریل شده",
+    "nameEn": "Grilled Chicken Thigh",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "عدد",
+        "grams": 120
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 210,
+    "proteinPer100g": 26,
+    "carbsPer100g": 0,
+    "fatPer100g": 11.5,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "chicken-thigh-fried-crispy",
+    "nameFa": "ران مرغ سوخاری",
+    "nameEn": "Fried Breaded Chicken Thigh",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "عدد",
+        "grams": 120
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 290,
+    "proteinPer100g": 19,
+    "carbsPer100g": 10,
+    "fatPer100g": 18,
+    "fiberPer100g": 0.5
+  },
+  {
+    "id": "chicken-thigh-pan-fried",
+    "nameFa": "ران مرغ سرخ شده",
+    "nameEn": "Pan-Fried Chicken Thigh",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "عدد",
+        "grams": 120
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 250,
+    "proteinPer100g": 23,
+    "carbsPer100g": 1,
+    "fatPer100g": 16,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "joojeh-kabab-saffron",
+    "nameFa": "جوجه کباب زعفرانی",
+    "nameEn": "Saffron Joojeh Kabab",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "سیخ",
+        "grams": 150
+      },
+      {
+        "label": "تکه",
+        "grams": 50
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 195,
+    "proteinPer100g": 24,
+    "carbsPer100g": 1,
+    "fatPer100g": 10,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "joojeh-kabab-bone-in",
+    "nameFa": "جوجه کباب استخوانی",
+    "nameEn": "Bone-In Joojeh Kabab",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "سیخ",
+        "grams": 150
+      },
+      {
+        "label": "تکه",
+        "grams": 50
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 200,
+    "proteinPer100g": 23,
+    "carbsPer100g": 1,
+    "fatPer100g": 11.5,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "joojeh-kabab-yogurt",
+    "nameFa": "جوجه کباب ماستی",
+    "nameEn": "Yogurt-Marinated Joojeh Kabab",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "سیخ",
+        "grams": 150
+      },
+      {
+        "label": "تکه",
+        "grams": 50
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 180,
+    "proteinPer100g": 24,
+    "carbsPer100g": 2,
+    "fatPer100g": 8,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "hamburger",
+    "nameFa": "همبرگر",
+    "nameEn": "Hamburger",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 220
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 245,
+    "proteinPer100g": 11.8,
+    "carbsPer100g": 18.2,
+    "fatPer100g": 13.2,
+    "fiberPer100g": 0.9
+  },
+  {
+    "id": "sushi-roll",
+    "nameFa": "سوشی (رول کالیفرنیا)",
+    "nameEn": "Sushi (California Roll)",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "قطعه",
+        "grams": 22.5
+      },
+      {
+        "label": "رول کامل",
+        "grams": 180
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 144,
+    "proteinPer100g": 4.4,
+    "carbsPer100g": 21.1,
+    "fatPer100g": 3.9,
+    "fiberPer100g": 1.1
+  },
+  {
+    "id": "pasta-alfredo",
+    "nameFa": "پاستا آلفردو",
+    "nameEn": "Pasta Alfredo",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 300
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 200,
+    "proteinPer100g": 6,
+    "carbsPer100g": 21.7,
+    "fatPer100g": 9.3,
+    "fiberPer100g": 1
+  },
+  {
+    "id": "spaghetti-bolognese",
+    "nameFa": "اسپاگتی بولونیز",
+    "nameEn": "Spaghetti Bolognese",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 350
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 137,
+    "proteinPer100g": 6.3,
+    "carbsPer100g": 17.1,
+    "fatPer100g": 4.6,
+    "fiberPer100g": 1.1
+  },
+  {
+    "id": "caesar-salad",
+    "nameFa": "سالاد سزار",
+    "nameEn": "Caesar Salad",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 250
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 128,
+    "proteinPer100g": 4.8,
+    "carbsPer100g": 4,
+    "fatPer100g": 10.4,
+    "fiberPer100g": 1.2
+  },
+  {
+    "id": "club-sandwich",
+    "nameFa": "ساندویچ کلاب",
+    "nameEn": "Club Sandwich",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 250
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 180,
+    "proteinPer100g": 9.6,
+    "carbsPer100g": 16,
+    "fatPer100g": 8.4,
+    "fiberPer100g": 1.2
+  },
+  {
+    "id": "grilled-steak",
+    "nameFa": "استیک گریل",
+    "nameEn": "Grilled Steak",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 200
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 215,
+    "proteinPer100g": 23,
+    "carbsPer100g": 0,
+    "fatPer100g": 13.5,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "hot-dog",
+    "nameFa": "هات داگ",
+    "nameEn": "Hot Dog",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 150
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 227,
+    "proteinPer100g": 8.7,
+    "carbsPer100g": 20,
+    "fatPer100g": 12.7,
+    "fiberPer100g": 0.7
+  },
+  {
+    "id": "taco",
+    "nameFa": "تاکو",
+    "nameEn": "Taco",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 210,
+    "proteinPer100g": 9,
+    "carbsPer100g": 18,
+    "fatPer100g": 11,
+    "fiberPer100g": 3
+  },
+  {
+    "id": "burrito",
+    "nameFa": "بوریتو",
+    "nameEn": "Burrito",
+    "category": "main_dish",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 300
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 183,
+    "proteinPer100g": 6.7,
+    "carbsPer100g": 23.3,
+    "fatPer100g": 6.7,
+    "fiberPer100g": 2.7
+  },
+  {
+    "id": "oatmeal",
+    "nameFa": "جو دوسر پخته",
+    "nameEn": "Oatmeal (cooked)",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 240
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 20
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 63,
+    "proteinPer100g": 2.1,
+    "carbsPer100g": 11.3,
+    "fatPer100g": 1.3,
+    "fiberPer100g": 1.7
+  },
+  {
+    "id": "whole-wheat-bread",
+    "nameFa": "نان سبوس‌دار",
+    "nameEn": "Whole Wheat Bread",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "برش",
+        "grams": 30
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 267,
+    "proteinPer100g": 13.3,
+    "carbsPer100g": 46.7,
+    "fatPer100g": 3.3,
+    "fiberPer100g": 6.7
+  },
+  {
+    "id": "greek-yogurt",
+    "nameFa": "ماست یونانی",
+    "nameEn": "Greek Yogurt",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "لیوان",
+        "grams": 245
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 97,
+    "proteinPer100g": 9,
+    "carbsPer100g": 4,
+    "fatPer100g": 5,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "cheddar-cheese",
+    "nameFa": "پنیر چدار",
+    "nameEn": "Cheddar Cheese",
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "برش",
+        "grams": 20
+      },
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 400,
+    "proteinPer100g": 23.3,
+    "carbsPer100g": 3.3,
+    "fatPer100g": 33.3,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "grilled-salmon",
+    "nameFa": "ماهی سالمون گریل",
+    "nameEn": "Grilled Salmon",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 208,
+    "proteinPer100g": 22,
+    "carbsPer100g": 0,
+    "fatPer100g": 13,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "hummus",
+    "nameFa": "حمص",
+    "nameEn": "Hummus",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 15
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 180,
+    "proteinPer100g": 8,
+    "carbsPer100g": 16,
+    "fatPer100g": 10,
+    "fiberPer100g": 6
+  },
+  {
+    "id": "french-fries",
+    "nameFa": "سیب زمینی سرخ‌کرده",
+    "nameEn": "French Fries",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 120
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 283,
+    "proteinPer100g": 3.3,
+    "carbsPer100g": 35,
+    "fatPer100g": 14.2,
+    "fiberPer100g": 3.3
+  },
+  {
+    "id": "ice-cream",
+    "nameFa": "بستنی",
+    "nameEn": "Ice Cream",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 100
+      },
+      {
+        "label": "توپ (اسکوپ)",
+        "grams": 60
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 207,
+    "proteinPer100g": 3.5,
+    "carbsPer100g": 24,
+    "fatPer100g": 11,
+    "fiberPer100g": 0.7
+  },
+  {
+    "id": "almonds",
+    "nameFa": "بادام خام",
+    "nameEn": "Almonds",
+    "aliases": [
+      "بادام"
+    ],
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 10
+      },
+      {
+        "label": "مشت",
+        "grams": 30
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 580,
+    "proteinPer100g": 20,
+    "carbsPer100g": 20,
+    "fatPer100g": 50,
+    "fiberPer100g": 11.7
+  },
+  {
+    "id": "peanut-butter",
+    "nameFa": "کره بادام زمینی",
+    "nameEn": "Peanut Butter",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "قاشق غذاخوری",
+        "grams": 16
+      },
+      {
+        "label": "قاشق چای‌خوری",
+        "grams": 5
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 594,
+    "proteinPer100g": 25,
+    "carbsPer100g": 18.8,
+    "fatPer100g": 50,
+    "fiberPer100g": 6.3
+  },
+  {
+    "id": "popcorn",
+    "nameFa": "پاپ کورن",
+    "nameEn": "Popcorn",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 8
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 375,
+    "proteinPer100g": 12.5,
+    "carbsPer100g": 75,
+    "fatPer100g": 3.8,
+    "fiberPer100g": 15
+  },
+  {
+    "id": "avocado",
+    "nameFa": "آووکادو",
+    "nameEn": "Avocado",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 200
+      },
+      {
+        "label": "نصف عدد",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 160,
+    "proteinPer100g": 2,
+    "carbsPer100g": 8.5,
+    "fatPer100g": 15,
+    "fiberPer100g": 6.7
+  },
+  {
+    "id": "chicken-breast-boiled",
+    "nameFa": "سینه مرغ آب‌پز",
+    "nameEn": "Boiled Chicken Breast",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 165,
+    "proteinPer100g": 31,
+    "carbsPer100g": 0,
+    "fatPer100g": 3.6,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "chicken-breast-grilled",
+    "nameFa": "سینه مرغ کبابی",
+    "nameEn": "Grilled Chicken Breast",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 165,
+    "proteinPer100g": 31,
+    "carbsPer100g": 0,
+    "fatPer100g": 3.6,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "turkey-breast",
+    "nameFa": "سینه بوقلمون",
+    "nameEn": "Turkey Breast (grilled)",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "تکه",
+        "grams": 100
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 135,
+    "proteinPer100g": 30,
+    "carbsPer100g": 0,
+    "fatPer100g": 1,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "tuna-canned",
+    "nameFa": "تن ماهی (آب‌پز، آبکش شده)",
+    "nameEn": "Canned Tuna (in water, drained)",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "قوطی",
+        "grams": 90
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 132,
+    "proteinPer100g": 28.2,
+    "carbsPer100g": 0,
+    "fatPer100g": 1.3,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "egg-white-raw",
+    "nameFa": "سفیده تخم مرغ",
+    "nameEn": "Egg White",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 33
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 52,
+    "proteinPer100g": 11,
+    "carbsPer100g": 0.7,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "lean-ground-beef",
+    "nameFa": "گوشت چرخ‌کرده کم‌چرب",
+    "nameEn": "Lean Ground Beef (95%, cooked)",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "پرس",
+        "grams": 150
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 172,
+    "proteinPer100g": 26,
+    "carbsPer100g": 0,
+    "fatPer100g": 7,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "whey-protein",
+    "nameFa": "پودر پروتئین وی",
+    "nameEn": "Whey Protein Powder",
+    "category": "protein",
+    "servingUnits": [
+      {
+        "label": "اسکوپ",
+        "grams": 30
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 380,
+    "proteinPer100g": 78,
+    "carbsPer100g": 8,
+    "fatPer100g": 5,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "cottage-cheese-lowfat",
+    "nameFa": "پنیر کاتیج کم‌چرب",
+    "nameEn": "Low-Fat Cottage Cheese",
+    "aliases": [
+      "پنیر کاتیج",
+      "پنیر کاتیج کم چرب"
+    ],
+    "category": "dairy",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 110
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 72,
+    "proteinPer100g": 12,
+    "carbsPer100g": 2.7,
+    "fatPer100g": 1,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "brown-rice-cooked",
+    "nameFa": "برنج قهوه‌ای پخته",
+    "nameEn": "Cooked Brown Rice",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 150
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 123,
+    "proteinPer100g": 2.7,
+    "carbsPer100g": 26,
+    "fatPer100g": 1,
+    "fiberPer100g": 1.6
+  },
+  {
+    "id": "sweet-potato-baked",
+    "nameFa": "سیب زمینی شیرین پخته",
+    "nameEn": "Baked Sweet Potato",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 130
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 90,
+    "proteinPer100g": 2,
+    "carbsPer100g": 21,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 3.3
+  },
+  {
+    "id": "quinoa-cooked",
+    "nameFa": "کینوا پخته",
+    "nameEn": "Cooked Quinoa",
+    "category": "bread_grain",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 150
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 120,
+    "proteinPer100g": 4.4,
+    "carbsPer100g": 21,
+    "fatPer100g": 1.9,
+    "fiberPer100g": 2.8
+  },
+  {
+    "id": "rice-cakes",
+    "nameFa": "بیسکویت برنجی",
+    "nameEn": "Rice Cakes",
+    "category": "snack",
+    "servingUnits": [
+      {
+        "label": "عدد",
+        "grams": 9
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 387,
+    "proteinPer100g": 8,
+    "carbsPer100g": 82,
+    "fatPer100g": 2.8,
+    "fiberPer100g": 3.5
+  },
+  {
+    "id": "creatine-monohydrate",
+    "nameFa": "کراتین مونوهیدرات",
+    "aliases": [
+      "کراتین",
+      "کراتین منوهیدرات"
+    ],
+    "nameEn": "Creatine Monohydrate",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 5
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "whey-protein-supplement",
+    "nameFa": "پودر پروتئین وی",
+    "aliases": [
+      "پروتئین وی",
+      "وی پروتئین",
+      "whey"
+    ],
+    "nameEn": "Whey Protein Powder",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "اسکوپ",
+        "grams": 30
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 380,
+    "proteinPer100g": 78,
+    "carbsPer100g": 8,
+    "fatPer100g": 5,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "multivitamin",
+    "nameFa": "مولتی ویتامین",
+    "nameEn": "Multivitamin",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "قرص",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "multivitamin-mineral",
+    "nameFa": "مولتی ویتامین مینرال",
+    "aliases": [
+      "مولتی ویتامین مینرال",
+      "مولتی‌ویتامین مینرال"
+    ],
+    "nameEn": "Multivitamin & Mineral",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "قرص",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "omega-3-fish-oil",
+    "nameFa": "امگا ۳ (روغن ماهی)",
+    "aliases": [
+      "امگا ۳",
+      "امگا 3",
+      "کپسول امگا ۳",
+      "روغن ماهی"
+    ],
+    "nameEn": "Omega-3 Fish Oil",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "کپسول",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 884,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 99.8,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "vitamin-d3",
+    "nameFa": "ویتامین D3",
+    "nameEn": "Vitamin D3",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "قرص",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "magnesium",
+    "nameFa": "منیزیم",
+    "nameEn": "Magnesium",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "قرص",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "bcaa",
+    "nameFa": "بی‌سی‌ای‌ای (BCAA)",
+    "aliases": [
+      "بی سی ای ای",
+      "bcaa"
+    ],
+    "nameEn": "BCAA",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 5
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 370,
+    "proteinPer100g": 92,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "caffeine-preworkout",
+    "nameFa": "کافئین / پیش‌تمرین",
+    "nameEn": "Caffeine / Pre-Workout",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 6
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 15,
+    "proteinPer100g": 0,
+    "carbsPer100g": 3.5,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "glutamine",
+    "nameFa": "گلوتامین",
+    "nameEn": "L-Glutamine",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 5
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 372,
+    "proteinPer100g": 93,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "vitamin-c",
+    "nameFa": "ویتامین C",
+    "nameEn": "Vitamin C",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "قرص",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "zinc",
+    "nameFa": "زینک (روی)",
+    "nameEn": "Zinc",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "قرص",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "zma",
+    "nameFa": "زد ام ای (ZMA)",
+    "nameEn": "ZMA",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "کپسول",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "beta-alanine",
+    "nameFa": "بتا-آلانین",
+    "nameEn": "Beta-Alanine",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 3
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 0,
+    "proteinPer100g": 0,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  },
+  {
+    "id": "collagen",
+    "nameFa": "کلاژن",
+    "nameEn": "Collagen",
+    "category": "supplement",
+    "servingUnits": [
+      {
+        "label": "پیمانه",
+        "grams": 10
+      },
+      {
+        "label": "گرم",
+        "grams": 1
+      }
+    ],
+    "caloriesPer100g": 370,
+    "proteinPer100g": 90,
+    "carbsPer100g": 0,
+    "fatPer100g": 0,
+    "fiberPer100g": 0
+  }
+]

@@ -1,0 +1,251 @@
+[
+  {
+    "kind": "branch",
+    "id": "strength",
+    "title": "بدنسازی و هایپرتروفی",
+    "icon": "🏋️‍♂️",
+    "children": [
+      {
+        "kind": "branch",
+        "id": "ppl",
+        "title": "Push / Pull / Legs (PPL)",
+        "icon": "🎯",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "push",
+            "title": "Push (سینه، سرشانه، پشت‌بازو)",
+            "icon": "💪",
+            "workoutId": "push"
+          },
+          {
+            "kind": "leaf",
+            "id": "pull",
+            "title": "Pull (پشتی/کمر، زیربغل، جلو‌بازو)",
+            "icon": "🔙",
+            "workoutId": "pull"
+          },
+          {
+            "kind": "leaf",
+            "id": "legs",
+            "title": "Legs (چهارسر، همسترینگ، ساق، سرینی)",
+            "icon": "🦵",
+            "workoutId": "legs"
+          }
+        ]
+      },
+      {
+        "kind": "branch",
+        "id": "upper-lower",
+        "title": "Upper / Lower (تفکیک بالاتنه و پایین‌تنه)",
+        "icon": "🔀",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "upper",
+            "title": "Upper (بالاتنه)",
+            "icon": "⬆️",
+            "workoutId": "upper"
+          },
+          {
+            "kind": "leaf",
+            "id": "lower",
+            "title": "Lower (پایین‌تنه)",
+            "icon": "⬇️",
+            "workoutId": "lower"
+          }
+        ]
+      },
+      {
+        "kind": "leaf",
+        "id": "full-body",
+        "title": "Full Body (برنامه جامع تمام بدن)",
+        "icon": "🧍",
+        "workoutId": "full_body"
+      },
+      {
+        "kind": "leaf",
+        "id": "bro-split",
+        "title": "Bro Split (تفکیک تک‌عضلانی روزانه)",
+        "icon": "🔁",
+        "workoutId": "bro-split"
+      }
+    ]
+  },
+  {
+    "kind": "branch",
+    "id": "fatloss",
+    "title": "چربی‌سوزی و استقامت",
+    "icon": "🔥",
+    "children": [
+      {
+        "kind": "leaf",
+        "id": "hiit",
+        "title": "HIIT (تمرینات متناوب با شدت بالا)",
+        "icon": "⚡",
+        "workoutId": "hiit"
+      },
+      {
+        "kind": "leaf",
+        "id": "circuit",
+        "title": "Circuit Training (تمرینات دوره‌ای و ایستگاهی)",
+        "icon": "🔄",
+        "workoutId": "circuit-training"
+      },
+      {
+        "kind": "leaf",
+        "id": "bodyweight",
+        "title": "Calisthenics / Bodyweight (قدرتی-هوازی با وزن بدن)",
+        "icon": "🤸",
+        "workoutId": "calisthenics-bodyweight"
+      },
+      {
+        "kind": "leaf",
+        "id": "cardio-stamina",
+        "title": "Cardio & Stamina (کاردیو و ارتقای ظرفیت تنفسی)",
+        "icon": "❤️",
+        "workoutId": "cardio-stamina"
+      }
+    ]
+  },
+  {
+    "kind": "branch",
+    "id": "mindbody",
+    "title": "ذهن، جسم و انعطاف",
+    "icon": "🧘‍♀️",
+    "children": [
+      {
+        "kind": "branch",
+        "id": "pilates",
+        "title": "Pilates (پیلاتس)",
+        "icon": "🧘‍♀️",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "core-stability",
+            "title": "Core Stability (ثبات و تقویت عضلات عمقی)",
+            "icon": "🎯",
+            "workoutId": "pilates-core-stability"
+          },
+          {
+            "kind": "leaf",
+            "id": "full-body-sculpt",
+            "title": "Full Body Sculpt (فرم‌دهی و کنترل بدن)",
+            "icon": "✨",
+            "workoutId": "pilates-full-body-sculpt"
+          }
+        ]
+      },
+      {
+        "kind": "branch",
+        "id": "yoga",
+        "title": "Yoga (یوگا)",
+        "icon": "🧘",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "vinyasa",
+            "title": "Vinyasa / Flow (یوگای پویا و تداومی)",
+            "icon": "🌊",
+            "workoutId": "yoga-vinyasa"
+          },
+          {
+            "kind": "leaf",
+            "id": "hatha",
+            "title": "Hatha / Restorative (یوگای آرامش و تمرکز)",
+            "icon": "🕯️",
+            "workoutId": "yoga-hatha"
+          }
+        ]
+      },
+      {
+        "kind": "leaf",
+        "id": "mobility",
+        "title": "Mobility & Stretching (تحرک مفاصل و کشش پویا)",
+        "icon": "🤲",
+        "workoutId": "mobility-stretching"
+      },
+      {
+        "kind": "leaf",
+        "id": "recovery",
+        "title": "Recovery & Active Rest (بازیابی فعال جهت حفظ Streak)",
+        "icon": "😌",
+        "workoutId": "recovery-active-rest"
+      }
+    ]
+  },
+  {
+    "kind": "branch",
+    "id": "core",
+    "title": "هسته بدن و اصلاحی",
+    "icon": "🩺",
+    "children": [
+      {
+        "kind": "leaf",
+        "id": "abs-focus",
+        "title": "Core & Abs Focus (تمرینات تخصصی شکم و پهلو)",
+        "icon": "🎯",
+        "workoutId": "core-abs-focus"
+      },
+      {
+        "kind": "leaf",
+        "id": "posture",
+        "title": "Posture & Back Health (اصلاح وضعیت گودی کمر و شانه‌ها)",
+        "icon": "🧍‍♂️",
+        "workoutId": "posture-back-health"
+      }
+    ]
+  },
+  {
+    "kind": "branch",
+    "id": "specialized",
+    "title": "برنامه‌های ویژه",
+    "icon": "⚡",
+    "children": [
+      {
+        "kind": "leaf",
+        "id": "home-workout",
+        "title": "Home Workout (تمرینات در خانه)",
+        "icon": "🏠",
+        "workoutId": "home-workout"
+      },
+      {
+        "kind": "leaf",
+        "id": "express-15",
+        "title": "Express 15-Min (تمرینات سریع و فشرده)",
+        "icon": "⏱️",
+        "workoutId": "express-15min"
+      }
+    ]
+  },
+  {
+    "kind": "branch",
+    "id": "warmup",
+    "title": "گرم کردن",
+    "icon": "🌡️",
+    "children": [
+      {
+        "kind": "leaf",
+        "id": "general",
+        "title": "گرم کردن عمومی",
+        "icon": "🔥",
+        "workoutId": "warmup"
+      },
+      {
+        "kind": "branch",
+        "id": "specialized-warmup",
+        "title": "گرم کردن تخصصی",
+        "icon": "🎯",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "strength",
+            "title": "گرم کردن بدنسازی و هایپرتروفی",
+            "icon": "🏋️‍♂️",
+            "workoutId": "push"
+          }
+        ]
+      }
+    ]
+  }
+]

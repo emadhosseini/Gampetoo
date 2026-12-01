@@ -24,3 +24,9 @@ dev-dist
 *.njsproj
 *.sln
 *.sw?
+
+# Native SwiftPM / Xcode build artifacts
+.build/
+native-ios/**/.swiftpm/
+native-ios/**/xcuserdata/
+DerivedData/
