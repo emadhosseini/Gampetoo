@@ -39,6 +39,21 @@ class GampetooViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(plugin)
         GampetooWatchSessionManager.shared.activate()
     }
+
+    override func viewWillTransition(
+        to size: CGSize,
+        with coordinator: UIViewControllerTransitionCoordinator
+    ) {
+        super.viewWillTransition(to: size, with: coordinator)
+        coordinator.animate(alongsideTransition: nil) { [weak self] _ in
+            self?.webView?.setNeedsLayout()
+            self?.webView?.layoutIfNeeded()
+            self?.webView?.evaluateJavaScript(
+                "window.dispatchEvent(new Event('resize'));",
+                completionHandler: nil
+            )
+        }
+    }
 }
 
 /// Native iOS bridge exposed to TypeScript as `GampetooNative`.
@@ -69,9 +84,31 @@ public class GampetooNativePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "getWatchStatus", returnType: CAPPluginReturnPromise),
     ]
 
+    private var liveActivityObserver: NSObjectProtocol?
+
     override public func load() {
         GampetooWatchSessionManager.shared.onWatchAction = { [weak self] payload in
             self?.notifyListeners("watchAction", data: payload, retainUntilConsumed: true)
+        }
+
+        liveActivityObserver = NotificationCenter.default.addObserver(
+            forName: .gampetooLiveActivityAction,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self = self, UIApplication.shared.applicationState == .active else {
+                return
+            }
+            let actions = GampetooLiveActivityBridge.drainPendingActions()
+            for action in actions {
+                self.notifyListeners("watchAction", data: action, retainUntilConsumed: true)
+            }
+        }
+    }
+
+    deinit {
+        if let observer = liveActivityObserver {
+            NotificationCenter.default.removeObserver(observer)
         }
     }
 
@@ -79,6 +116,7 @@ public class GampetooNativePlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func startRestTimerActivity(_ call: CAPPluginCall) {
         let workoutTitle = call.getString("workoutTitle") ?? "تمرین امروز"
+        let exerciseId = call.getString("exerciseId") ?? ""
         let exerciseName = call.getString("exerciseName") ?? "تمرین"
         let completedSets = call.getInt("completedSets") ?? 0
         let totalSets = call.getInt("totalSets") ?? 0
@@ -86,9 +124,15 @@ public class GampetooNativePlugin: CAPPlugin, CAPBridgedPlugin {
         let totalExercises = call.getInt("totalExercises") ?? 0
         let endAtUnix = call.getDouble("endAtUnixSeconds") ?? 0
         let totalSeconds = max(0, call.getInt("totalSeconds") ?? 0)
+        let defaultRestSeconds = call.getInt("defaultRestSeconds") ?? 0
         let notifyRestFinished = call.getBool("notifyRestFinished") ?? false
         let nowUnix = Date().timeIntervalSince1970
         let isResting = (call.getBool("isResting") ?? (endAtUnix > nowUnix)) && endAtUnix > nowUnix
+
+        GampetooLiveActivityBridge.saveMeta(
+            exerciseId: exerciseId,
+            defaultRestSeconds: defaultRestSeconds > 0 ? defaultRestSeconds : totalSeconds
+        )
 
         #if canImport(ActivityKit)
         if #available(iOS 16.2, *) {
@@ -372,6 +416,8 @@ public class GampetooNativePlugin: CAPPlugin, CAPBridgedPlugin {
             "restTotalSeconds": call.getInt("restTotalSeconds") ?? 0,
             "restExerciseName": call.getString("restExerciseName") ?? "",
             "updatedAt": call.getString("updatedAt") ?? "",
+            "updatedAtUnix": call.getDouble("updatedAtUnix") ?? Date().timeIntervalSince1970,
+            "lastWatchActionTs": call.getDouble("lastWatchActionTs") ?? 0,
         ]
 
         if let exercises = call.getArray("exercises") {

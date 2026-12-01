@@ -10,6 +10,8 @@ import WidgetKit
 
 private let gampetooWatchAppGroupId = "group.com.gampetoo.app"
 private let gampetooWatchStateKey = "gampetoo_watch_state_v2"
+private let gampetooWatchPendingMutationTsKey = "gampetoo_watch_pending_mutation_ts_v1"
+private let gampetooWatchLastAppliedCtxTsKey = "gampetoo_watch_last_applied_ctx_ts_v1"
 
 struct WatchSetEntry: Identifiable, Codable, Hashable {
     var id: String
@@ -104,13 +106,47 @@ final class GampetooWatchStore: NSObject, ObservableObject {
     private var lastWaterTapAt: Date = .distantPast
     private var lastWorkoutMutationAt: Date = .distantPast
     private var lastRestMutationAt: Date = .distantPast
+    private var pendingWorkoutMutationTs: Double = 0
+    private var lastAppliedContextTs: Double = 0
+    private var pendingSetUpdates: [String: [String: Any]] = [:]
+    private var setUpdateDebounceTimer: Timer?
 
     override init() {
         super.init()
         UNUserNotificationCenter.current().delegate = self
+        pendingWorkoutMutationTs = UserDefaults.standard.double(forKey: gampetooWatchPendingMutationTsKey)
+        lastAppliedContextTs = UserDefaults.standard.double(forKey: gampetooWatchLastAppliedCtxTsKey)
         loadCache()
         activateSession()
         requestNotificationAuthIfNeeded()
+    }
+
+    private func persistSyncMarkers() {
+        UserDefaults.standard.set(pendingWorkoutMutationTs, forKey: gampetooWatchPendingMutationTsKey)
+        UserDefaults.standard.set(lastAppliedContextTs, forKey: gampetooWatchLastAppliedCtxTsKey)
+    }
+
+    private func markLocalWorkoutMutation() -> Double {
+        let now = Date()
+        let ts = max(now.timeIntervalSince1970, pendingWorkoutMutationTs + 0.001)
+        lastWorkoutMutationAt = now
+        pendingWorkoutMutationTs = ts
+        persistSyncMarkers()
+        return ts
+    }
+
+    private func flushPendingSetUpdates(excludingKey: String? = nil) {
+        setUpdateDebounceTimer?.invalidate()
+        setUpdateDebounceTimer = nil
+        guard !pendingSetUpdates.isEmpty else { return }
+        let snapshot = pendingSetUpdates
+        pendingSetUpdates.removeAll()
+        for (key, payload) in snapshot {
+            if let excludingKey, key == excludingKey {
+                continue
+            }
+            sendAction(payload)
+        }
     }
 
     private func todayLocalDateString() -> String {
@@ -141,6 +177,8 @@ final class GampetooWatchStore: NSObject, ObservableObject {
                     tickRestTimer()
                 }
             }
+        } else {
+            flushPendingSetUpdates()
         }
     }
 
@@ -165,6 +203,9 @@ final class GampetooWatchStore: NSObject, ObservableObject {
                 decoded.waterGlasses = 0
                 decoded.caloriesConsumed = 0
                 decoded.proteinGrams = 0
+                pendingWorkoutMutationTs = 0
+                lastAppliedContextTs = 0
+                persistSyncMarkers()
             }
             state = decoded
         }
@@ -217,28 +258,40 @@ final class GampetooWatchStore: NSObject, ObservableObject {
 
         let safeWeight = max(0, weight)
         let safeReps = max(0, reps)
-        lastWorkoutMutationAt = Date()
+        let ts = markLocalWorkoutMutation()
         state.exercises[exIdx].entries[setIndex].weight = safeWeight
         state.exercises[exIdx].entries[setIndex].reps = safeReps
         let setId = state.exercises[exIdx].entries[setIndex].id
         saveCache()
 
-        sendAction([
+        // Debounce rapid +/- taps so a quick series of taps sends one final
+        // authoritative update instead of racing out-of-order messages.
+        let key = "\(exerciseId)#\(setIndex)"
+        pendingSetUpdates[key] = [
             "type": "updateSet",
             "exerciseId": exerciseId,
             "setId": setId,
             "setIndex": setIndex,
             "weight": safeWeight,
             "reps": safeReps,
-            "timestamp": Date().timeIntervalSince1970,
-        ])
+            "timestamp": ts,
+        ]
+        setUpdateDebounceTimer?.invalidate()
+        let timer = Timer(timeInterval: 0.45, repeats: false) { [weak self] _ in
+            self?.flushPendingSetUpdates()
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        setUpdateDebounceTimer = timer
     }
 
     func confirmSet(exerciseId: String, setIndex: Int) {
         guard let exIdx = state.exercises.firstIndex(where: { $0.id == exerciseId }) else { return }
 
+        let key = "\(exerciseId)#\(setIndex)"
+        flushPendingSetUpdates(excludingKey: key)
+
         WKInterfaceDevice.current().play(.success)
-        lastWorkoutMutationAt = Date()
+        let ts = markLocalWorkoutMutation()
 
         var setId = ""
         var weight: Double = 0
@@ -273,14 +326,15 @@ final class GampetooWatchStore: NSObject, ObservableObject {
             "reps": reps,
             "restEndAtUnix": endAt.timeIntervalSince1970,
             "restTotalSeconds": restDuration,
-            "timestamp": Date().timeIntervalSince1970,
+            "timestamp": ts,
         ])
     }
 
     func addSet(exerciseId: String) {
         guard let exIdx = state.exercises.firstIndex(where: { $0.id == exerciseId }) else { return }
+        flushPendingSetUpdates()
         WKInterfaceDevice.current().play(.click)
-        lastWorkoutMutationAt = Date()
+        let ts = markLocalWorkoutMutation()
 
         let last = state.exercises[exIdx].entries.last
         let newEntry = WatchSetEntry(
@@ -296,14 +350,15 @@ final class GampetooWatchStore: NSObject, ObservableObject {
         sendAction([
             "type": "addSet",
             "exerciseId": exerciseId,
-            "timestamp": Date().timeIntervalSince1970,
+            "timestamp": ts,
         ])
     }
 
     func toggleExerciseChecked(exerciseId: String) {
         guard let exIdx = state.exercises.firstIndex(where: { $0.id == exerciseId }) else { return }
+        flushPendingSetUpdates()
         WKInterfaceDevice.current().play(.click)
-        lastWorkoutMutationAt = Date()
+        let ts = markLocalWorkoutMutation()
 
         let nextChecked = !state.exercises[exIdx].checked
         state.exercises[exIdx].checked = nextChecked
@@ -323,20 +378,21 @@ final class GampetooWatchStore: NSObject, ObservableObject {
             "type": "toggleExercise",
             "exerciseId": exerciseId,
             "checked": nextChecked,
-            "timestamp": Date().timeIntervalSince1970,
+            "timestamp": ts,
         ])
     }
 
     func completeTodayWorkout() {
+        flushPendingSetUpdates()
         WKInterfaceDevice.current().play(.success)
-        lastWorkoutMutationAt = Date()
+        let ts = markLocalWorkoutMutation()
         state.workoutCompleted = true
         stopRestTimer(broadcastToPhone: false)
         UNUserNotificationCenter.current().removeAllDeliveredNotifications()
         saveCache()
         sendAction([
             "type": "completeWorkout",
-            "timestamp": Date().timeIntervalSince1970,
+            "timestamp": ts,
         ])
     }
 
@@ -569,12 +625,34 @@ final class GampetooWatchStore: NSObject, ObservableObject {
         }
     }
 
+    private func parseIncomingUpdatedAtUnix(_ dict: [String: Any]) -> Double {
+        if let d = dict["updatedAtUnix"] as? Double, d > 0 {
+            return d
+        }
+        if let n = dict["updatedAtUnix"] as? NSNumber, n.doubleValue > 0 {
+            return n.doubleValue
+        }
+        if let iso = dict["updatedAt"] as? String, !iso.isEmpty {
+            let formatter = ISO8601DateFormatter()
+            formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            if let date = formatter.date(from: iso) {
+                return date.timeIntervalSince1970
+            }
+            formatter.formatOptions = [.withInternetDateTime]
+            if let date = formatter.date(from: iso) {
+                return date.timeIntervalSince1970
+            }
+        }
+        return 0
+    }
+
     private func applyIncoming(_ dict: [String: Any]) {
         guard dict["workoutTitle"] != nil || dict["waterGlasses"] != nil || dict["restEndAtUnix"] != nil else { return }
 
         DispatchQueue.main.async {
             let today = self.todayLocalDateString()
-            if let incomingDate = dict["date"] as? String, !incomingDate.isEmpty {
+            let incomingDate = (dict["date"] as? String) ?? ""
+            if !incomingDate.isEmpty {
                 // Reject stale payloads from previous calendar days so an old
                 // applicationContext never overwrites today's workout.
                 if incomingDate < today {
@@ -582,6 +660,40 @@ final class GampetooWatchStore: NSObject, ObservableObject {
                 }
                 if !self.state.date.isEmpty && incomingDate < self.state.date {
                     return
+                }
+            }
+
+            let isNewerDay = !incomingDate.isEmpty && !self.state.date.isEmpty && incomingDate > self.state.date
+            if isNewerDay {
+                self.pendingWorkoutMutationTs = 0
+                self.lastAppliedContextTs = 0
+                self.persistSyncMarkers()
+            }
+
+            let incomingUpdatedAtUnix = self.parseIncomingUpdatedAtUnix(dict)
+            let ackTs = (dict["lastWatchActionTs"] as? Double)
+                ?? (dict["lastWatchActionTs"] as? NSNumber)?.doubleValue
+                ?? 0
+
+            let isFullSnapshot = dict["exercises"] != nil || dict["workoutCompleted"] != nil
+            if !isNewerDay,
+               isFullSnapshot,
+               incomingUpdatedAtUnix > 0,
+               self.lastAppliedContextTs > 0,
+               incomingUpdatedAtUnix <= self.lastAppliedContextTs {
+                // Ignore already-applied or older receivedApplicationContext replays
+                // (watchOS keeps the last applicationContext forever across wrist raises).
+                return
+            }
+
+            if self.pendingWorkoutMutationTs > 0 {
+                let ackedByPhone = ackTs > 0 && (ackTs + 0.0005 >= self.pendingWorkoutMutationTs)
+                let expiredWithNewerPhoneEdit =
+                    Date().timeIntervalSince1970 - self.pendingWorkoutMutationTs > 120
+                    && incomingUpdatedAtUnix > self.pendingWorkoutMutationTs + 2.0
+                if ackedByPhone || expiredWithNewerPhoneEdit {
+                    self.pendingWorkoutMutationTs = 0
+                    self.persistSyncMarkers()
                 }
             }
 
@@ -604,8 +716,15 @@ final class GampetooWatchStore: NSObject, ObservableObject {
             if let wg = dict["waterGoal"] as? Int { next.waterGoal = wg }
             if let rs = dict["restSeconds"] as? Int, rs > 0 { next.restSeconds = rs }
 
-            let skipWorkoutOverwrite = Date().timeIntervalSince(self.lastWorkoutMutationAt) < 3.5
-            if !skipWorkoutOverwrite {
+            // Protect local Watch workout edits (weights, reps, confirmed sets,
+            // checked exercises, completed workout) until the iPhone snapshot
+            // explicitly acknowledges our latest Watch mutation timestamp.
+            let hasPendingUnackedMutation = !isNewerDay && (
+                self.pendingWorkoutMutationTs > 0
+                || !self.pendingSetUpdates.isEmpty
+                || Date().timeIntervalSince(self.lastWorkoutMutationAt) < 2.5
+            )
+            if !hasPendingUnackedMutation {
                 if let completed = dict["workoutCompleted"] as? Bool { next.workoutCompleted = completed }
                 if let ce = dict["completedExercises"] as? Int { next.completedExercises = ce }
                 if let te = dict["totalExercises"] as? Int { next.totalExercises = te }
@@ -668,6 +787,11 @@ final class GampetooWatchStore: NSObject, ObservableObject {
                     next.totalExercises = next.exercises.count
                     next.completedExercises = next.exercises.filter { $0.checked }.count
                 }
+            }
+
+            if isFullSnapshot, !hasPendingUnackedMutation, incomingUpdatedAtUnix > self.lastAppliedContextTs {
+                self.lastAppliedContextTs = incomingUpdatedAtUnix
+                self.persistSyncMarkers()
             }
 
             self.state = next

@@ -41,8 +41,6 @@ import { getTodayLocalDate, isoToLocalDate } from "@/utils/dateFormat";
 type WebTab = "meal" | "activity";
 type IosTab = "meal" | "nutrition";
 
-const IOS_TAB_ORDER: readonly IosTab[] = ["meal", "nutrition"];
-
 const webTabs: PillTabBarItem<WebTab>[] = [
   { id: "meal", label: "وعده غذایی", icon: UtensilsCrossed },
   { id: "activity", label: "فعالیت", icon: Activity },
@@ -71,9 +69,14 @@ export default function DailyLogPage() {
           layoutId="daily-log-tab-selection"
         />
 
-        <SwipeableTabView tabs={IOS_TAB_ORDER} active={iosTab} onChange={setIosTab}>
-          {iosTab === "meal" ? <MealTabRoot /> : <NutritionPage />}
-        </SwipeableTabView>
+        <SwipeableTabView
+          active={iosTab}
+          onChange={setIosTab}
+          panels={[
+            { id: "meal", content: <MealTabRoot /> },
+            { id: "nutrition", content: <NutritionPage /> },
+          ]}
+        />
       </div>
     );
   }

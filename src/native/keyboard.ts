@@ -89,7 +89,8 @@ export function useKeyboardHeight(enabled = true): number {
         .catch(() => {});
     }
 
-    const vv = typeof window !== "undefined" ? window.visualViewport : null;
+    const vv =
+      !isNativeIos() && typeof window !== "undefined" ? window.visualViewport : null;
     function syncVisualViewport() {
       if (!vv || cancelled) return;
       const diff = Math.round(window.innerHeight - vv.height - vv.offsetTop);
@@ -97,7 +98,7 @@ export function useKeyboardHeight(enabled = true): number {
       // doesn't look like an open keyboard.
       setHeight((prev) => {
         if (diff > 100) return Math.max(prev, diff);
-        return isNativeIos() ? prev : 0;
+        return 0;
       });
     }
 

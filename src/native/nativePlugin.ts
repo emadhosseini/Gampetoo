@@ -41,6 +41,8 @@ export interface WatchContextPayload extends GampetooWidgetSnapshot {
   restEndAtUnix?: number;
   restTotalSeconds?: number;
   restExerciseName?: string;
+  updatedAtUnix?: number;
+  lastWatchActionTs?: number;
   exercises: WatchExercisePayload[];
 }
 
@@ -64,6 +66,7 @@ export interface WatchActionPayload {
   checked?: boolean;
   restEndAtUnix?: number;
   restTotalSeconds?: number;
+  dismissActivity?: boolean;
   timestamp?: number;
 }
 
@@ -85,6 +88,7 @@ export interface HealthKitTodaySummary {
 export interface GampetooNativePluginInterface {
   startRestTimerActivity(options: {
     workoutTitle?: string;
+    exerciseId?: string;
     exerciseName: string;
     completedSets?: number;
     totalSets?: number;
@@ -92,6 +96,7 @@ export interface GampetooNativePluginInterface {
     totalExercises?: number;
     isResting?: boolean;
     notifyRestFinished?: boolean;
+    defaultRestSeconds?: number;
     endAtUnixSeconds: number;
     totalSeconds: number;
   }): Promise<{ started: boolean; reason?: string }>;

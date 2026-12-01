@@ -200,15 +200,20 @@ export default function ModalOverlay({
       />
 
       <div
-        className={`${paddingTop} pointer-events-none fixed inset-0 ${zIndexClass} flex items-center justify-center px-6`}
-        style={
-          keyboardHeight > 0
+        className={`${paddingTop} pointer-events-none fixed inset-0 ${zIndexClass} flex items-center justify-center`}
+        style={{
+          paddingLeft: "calc(env(safe-area-inset-left) + 1.5rem)",
+          paddingRight: "calc(env(safe-area-inset-right) + 1.5rem)",
+          ...(keyboardHeight > 0
             ? {
                 paddingBottom: keyboardHeight + 12,
                 transition: "padding-bottom 220ms cubic-bezier(0.22, 1, 0.36, 1)",
               }
-            : { transition: "padding-bottom 200ms ease" }
-        }
+            : {
+                paddingBottom: "env(safe-area-inset-bottom)",
+                transition: "padding-bottom 200ms ease",
+              }),
+        }}
       >
         <div
           onClick={handleCardClick}
@@ -217,7 +222,12 @@ export default function ModalOverlay({
           style={{
             ...(keyboardHeight > 0
               ? { maxHeight: `calc(100dvh - ${keyboardHeight + 36}px)` }
-              : {}),
+              : nativeIos
+                ? {
+                    maxHeight:
+                      "calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px)",
+                  }
+                : {}),
             ...(nativeIos
               ? {
                   opacity: blurOn ? 1 : 0,

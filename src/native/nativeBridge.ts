@@ -7,6 +7,7 @@ import {
   getVariants,
   getWorkoutWithVariant,
 } from "@/store/workoutVariantStore";
+import { getAppSettings } from "@/utils/appSettingsEngine";
 import { getCalorieGoal, getEffectiveProteinTarget } from "@/utils/calorieEngine";
 import {
   getCalorieTarget,
@@ -186,6 +187,7 @@ export async function syncWorkoutLiveActivity(
 
     const result = await GampetooNative.startRestTimerActivity({
       workoutTitle: resolved.title,
+      exerciseId: targetExercise?.id ?? options.exerciseId ?? "",
       exerciseName,
       completedSets: completedSets ?? 0,
       totalSets: totalSets ?? 0,
@@ -193,6 +195,7 @@ export async function syncWorkoutLiveActivity(
       totalExercises,
       isResting,
       notifyRestFinished: options.notifyRestFinished === true,
+      defaultRestSeconds: getAppSettings().restSeconds || 90,
       endAtUnixSeconds: isResting ? activeEndAtMs / 1000 : 0,
       totalSeconds,
     });

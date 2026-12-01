@@ -62,8 +62,13 @@ function measureViewportHeight(): number {
   ];
 
   // Portrait-only because iOS reports screen.height as the portrait long
-  // edge regardless of rotation.
-  if (window.matchMedia("(orientation: portrait)").matches) {
+  // edge regardless of rotation. Also check innerHeight >= innerWidth so a
+  // lagging matchMedia during Portrait → Landscape rotation never injects
+  // the portrait long edge into landscape.
+  if (
+    window.innerHeight >= window.innerWidth &&
+    window.matchMedia("(orientation: portrait)").matches
+  ) {
     candidates.push(window.screen.height);
   }
 
@@ -74,21 +79,45 @@ function useViewportHeight() {
   const [height, setHeight] = useState(measureViewportHeight);
 
   useEffect(() => {
+    let rotationTimers: number[] = [];
+
     const measure = () => setHeight(measureViewportHeight());
+
+    const clearRotationTimers = () => {
+      rotationTimers.forEach((timer) => window.clearTimeout(timer));
+      rotationTimers = [];
+    };
+
+    const handleOrientationChange = () => {
+      measure();
+      clearRotationTimers();
+      rotationTimers = [50, 180, 400].map((delay) =>
+        window.setTimeout(measure, delay)
+      );
+    };
 
     const settleTimers = [100, 400, 1000, 2500].map((delay) =>
       window.setTimeout(measure, delay)
     );
 
     window.addEventListener("resize", measure);
-    window.addEventListener("orientationchange", measure);
+    window.addEventListener("orientationchange", handleOrientationChange);
+    window.screen?.orientation?.addEventListener?.(
+      "change",
+      handleOrientationChange
+    );
     window.addEventListener("pageshow", measure);
     window.visualViewport?.addEventListener("resize", measure);
 
     return () => {
       settleTimers.forEach((timer) => window.clearTimeout(timer));
+      clearRotationTimers();
       window.removeEventListener("resize", measure);
-      window.removeEventListener("orientationchange", measure);
+      window.removeEventListener("orientationchange", handleOrientationChange);
+      window.screen?.orientation?.removeEventListener?.(
+        "change",
+        handleOrientationChange
+      );
       window.removeEventListener("pageshow", measure);
       window.visualViewport?.removeEventListener("resize", measure);
     };

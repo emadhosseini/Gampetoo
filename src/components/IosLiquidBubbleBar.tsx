@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { animate, motion, useMotionValue } from "framer-motion";
 import {
   useEffect,
   useLayoutEffect,
@@ -31,15 +31,16 @@ interface SlotRect {
 }
 
 const DRAG_THRESHOLD_PX = 6;
+const LENS_SPRING = { type: "spring" as const, stiffness: 420, damping: 32, mass: 0.8 };
 
 /**
- * Apple iOS 26/27 Liquid Glass interactive bubble dock/tab bar.
+ * Apple iOS interactive dark Liquid Glass dock / segmented pill bar.
  *
- * - Tap any item: the refractive glass droplet launches with an elastic
- *   squash-and-stretch morph and bouncy spring settle.
- * - Press & drag across the bar: the glass droplet lifts, magnifies, and
- *   glides under your thumb with haptic ticks at each tab boundary, snapping
- *   into the hovered tab on release.
+ * - Tap any item: the translucent glass lens glides into place with a crisp
+ *   spring.
+ * - Press & drag across the bar: the lens tracks the thumb at 120fps via
+ *   motion values (zero React re-renders per pixel) with haptic ticks on each
+ *   tab boundary, snapping cleanly to the hovered tab on release.
  */
 export default function IosLiquidBubbleBar<T extends string>({
   items,
@@ -51,14 +52,17 @@ export default function IosLiquidBubbleBar<T extends string>({
 }: IosLiquidBubbleBarProps<T>) {
   const navRef = useRef<HTMLElement>(null);
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const slotsRef = useRef<Record<string, SlotRect>>({});
 
-  const [slots, setSlots] = useState<Record<string, SlotRect>>({});
+  const [measured, setMeasured] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [dragCenterX, setDragCenterX] = useState<number | null>(null);
   const [hoveredId, setHoveredId] = useState<T | null>(null);
-  const [pulseKey, setPulseKey] = useState(0);
 
-  const prevActiveRef = useRef(activeId);
+  const bubbleX = useMotionValue(0);
+  const bubbleW = useMotionValue(0);
+  const hasSnappedInitialRef = useRef(false);
+  const justDraggedRef = useRef(false);
+
   const dragStateRef = useRef<{
     pointerId: number;
     startX: number;
@@ -68,45 +72,76 @@ export default function IosLiquidBubbleBar<T extends string>({
     navWidth: number;
   } | null>(null);
 
-  useEffect(() => {
-    if (prevActiveRef.current !== activeId) {
-      prevActiveRef.current = activeId;
-      setPulseKey((k) => k + 1);
-    }
-  }, [activeId]);
+  // Stable key so inline `items.map(...)` arrays from callers never retrigger
+  // ResizeObserver teardown / synchronous layout reflow on every render.
+  const itemIdsKey = items.map((item) => item.id).join("|");
+  const activeIdRef = useRef(activeId);
+  activeIdRef.current = activeId;
 
   useLayoutEffect(() => {
     function measure() {
       const nav = navRef.current;
       if (!nav) return;
       const navRect = nav.getBoundingClientRect();
-      const next: Record<string, SlotRect> = {};
+      if (navRect.width <= 0) return;
 
-      for (const item of items) {
-        const el = itemRefs.current[item.id];
+      const next: Record<string, SlotRect> = {};
+      for (const id of itemIdsKey.split("|")) {
+        const el = itemRefs.current[id];
         if (!el) continue;
         const rect = el.getBoundingClientRect();
-        next[item.id] = {
+        next[id] = {
           left: rect.left - navRect.left,
           width: rect.width,
         };
       }
 
-      setSlots(next);
+      slotsRef.current = next;
+      const slot = next[activeIdRef.current];
+      if (slot && !dragStateRef.current?.isDragging) {
+        bubbleX.set(slot.left + 2);
+        bubbleW.set(Math.max(0, slot.width - 4));
+        hasSnappedInitialRef.current = true;
+      }
+      setMeasured(Boolean(slot && slot.width > 0));
     }
 
     measure();
     const observer = new ResizeObserver(measure);
     if (navRef.current) observer.observe(navRef.current);
     return () => observer.disconnect();
-  }, [items]);
+  }, [itemIdsKey, bubbleX, bubbleW]);
+
+  useEffect(() => {
+    if (dragging) return;
+    const slot = slotsRef.current[activeId];
+    if (!slot || slot.width <= 0) return;
+
+    const targetX = slot.left + 2;
+    const targetW = Math.max(0, slot.width - 4);
+
+    if (!hasSnappedInitialRef.current) {
+      bubbleX.set(targetX);
+      bubbleW.set(targetW);
+      hasSnappedInitialRef.current = true;
+      setMeasured(true);
+      return;
+    }
+
+    const animX = animate(bubbleX, targetX, LENS_SPRING);
+    const animW = animate(bubbleW, targetW, LENS_SPRING);
+    return () => {
+      animX.stop();
+      animW.stop();
+    };
+  }, [activeId, dragging, bubbleX, bubbleW]);
 
   function findItemAtX(localX: number): T {
     let bestId = activeId;
     let bestDist = Infinity;
 
     for (const item of items) {
-      const slot = slots[item.id];
+      const slot = slotsRef.current[item.id];
       if (!slot) continue;
       if (localX >= slot.left && localX <= slot.left + slot.width) {
         return item.id;
@@ -155,18 +190,20 @@ export default function IosLiquidBubbleBar<T extends string>({
 
     const localX = e.clientX - state.navLeft;
     const hitId = findItemAtX(localX);
-    const activeSlot = slots[hitId] ?? slots[activeId];
-    const halfW = (activeSlot?.width ?? 64) / 2;
-    const clampedCenter = Math.max(
-      halfW + 4,
-      Math.min(state.navWidth - halfW - 4, localX),
+    const activeSlot = slotsRef.current[hitId] ?? slotsRef.current[activeId];
+    const targetW = Math.max(0, (activeSlot?.width ?? 64) - 4);
+    const halfW = targetW / 2;
+    const clampedLeft = Math.max(
+      4,
+      Math.min(state.navWidth - targetW - 4, localX - halfW),
     );
 
-    setDragCenterX(clampedCenter);
-    setHoveredId(hitId);
+    bubbleX.set(clampedLeft);
+    bubbleW.set(targetW);
 
     if (hitId !== state.lastHoveredId) {
       state.lastHoveredId = hitId;
+      setHoveredId(hitId);
       hapticSelection();
     }
   }
@@ -178,28 +215,25 @@ export default function IosLiquidBubbleBar<T extends string>({
 
     if (!state.isDragging) return;
 
+    justDraggedRef.current = true;
+    window.setTimeout(() => {
+      justDraggedRef.current = false;
+    }, 60);
+
     const targetId = !cancelled ? state.lastHoveredId : null;
     setDragging(false);
-    setDragCenterX(null);
     setHoveredId(null);
 
     if (targetId && targetId !== activeId) {
       onSelect(targetId);
     } else {
-      setPulseKey((k) => k + 1);
+      const slot = slotsRef.current[activeId];
+      if (slot) {
+        animate(bubbleX, slot.left + 2, LENS_SPRING);
+        animate(bubbleW, Math.max(0, slot.width - 4), LENS_SPRING);
+      }
     }
   }
-
-  const visualId = dragging && hoveredId ? hoveredId : activeId;
-  const activeSlot = slots[visualId] ?? slots[activeId];
-
-  const bubbleWidth = activeSlot ? Math.max(0, activeSlot.width - 4) : 0;
-  const bubbleX =
-    dragging && dragCenterX !== null
-      ? dragCenterX - bubbleWidth / 2
-      : activeSlot
-        ? activeSlot.left + 2
-        : 0;
 
   return (
     <nav
@@ -210,40 +244,19 @@ export default function IosLiquidBubbleBar<T extends string>({
       onPointerMove={handlePointerMove}
       onPointerUp={(e) => finishDrag(e, false)}
       onPointerCancel={(e) => finishDrag(e, true)}
-      className={`ios-glass-dock relative flex ${heightClass} touch-none items-center justify-between rounded-full p-1 select-none ${className}`}
+      className={`ios-glass-dock relative flex ${heightClass} touch-none items-center justify-between overflow-hidden rounded-full p-1 select-none ${className}`}
     >
-      {/* Interactive Refractive Liquid Glass Droplet */}
-      {activeSlot && bubbleWidth > 0 && (
+      {/* Clean Refractive Glass Active Lens */}
+      {measured && (
         <motion.div
           aria-hidden="true"
-          animate={{
-            x: bubbleX,
-            width: bubbleWidth,
-            scale: dragging ? 1.08 : 1,
-            scaleY: dragging ? 1.12 : 1,
-          }}
-          transition={
-            dragging
-              ? { type: "spring", stiffness: 620, damping: 34, mass: 0.45 }
-              : { type: "spring", stiffness: 360, damping: 22, mass: 0.85 }
-          }
-          className={`pointer-events-none absolute inset-y-1 left-0 z-0 rounded-full transition-shadow duration-150 ${
+          style={{ x: bubbleX, width: bubbleW }}
+          animate={{ scale: dragging ? 1.02 : 1 }}
+          transition={{ type: "spring", stiffness: 460, damping: 30 }}
+          className={`pointer-events-none absolute inset-y-1 left-0 z-0 rounded-full transition-[background-color,box-shadow] duration-150 ${
             dragging ? "ios-glass-lens-dragging" : "ios-glass-lens"
           }`}
-        >
-          {/* Elastic bubble pop inner shimmer on tab switch */}
-          <motion.div
-            key={pulseKey}
-            initial={{ scaleX: 1.18, scaleY: 0.88, opacity: 0.9 }}
-            animate={{ scaleX: 1, scaleY: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 420, damping: 18, mass: 0.7 }}
-            className="h-full w-full rounded-full"
-            style={{
-              background:
-                "radial-gradient(90% 70% at 50% 10%, rgb(255 255 255 / 22%) 0%, transparent 70%)",
-            }}
-          />
-        </motion.div>
+        />
       )}
 
       {items.map((item) => {
@@ -261,24 +274,18 @@ export default function IosLiquidBubbleBar<T extends string>({
             aria-label={item.ariaLabel}
             aria-current={isActive ? "page" : undefined}
             onClick={() => {
-              if (dragging) return;
+              if (dragging || justDraggedRef.current) return;
               hapticSelection();
               if (item.id !== activeId) {
                 onSelect(item.id);
-              } else {
-                setPulseKey((k) => k + 1);
               }
             }}
             className="relative z-10 flex h-full flex-1 items-center justify-center [-webkit-tap-highlight-color:transparent]"
           >
             <motion.span
-              animate={
-                highlighted
-                  ? { scale: dragging ? 1.12 : 1.05, y: dragging ? -1.5 : 0 }
-                  : { scale: 1, y: 0 }
-              }
-              whileTap={{ scale: 0.92 }}
-              transition={{ type: "spring", stiffness: 460, damping: 22 }}
+              animate={highlighted ? { scale: 1.04 } : { scale: 1 }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: "spring", stiffness: 460, damping: 26 }}
               className="flex items-center justify-center"
             >
               {item.renderContent({ isActive: highlighted, isHovered })}

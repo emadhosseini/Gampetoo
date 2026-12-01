@@ -50,7 +50,34 @@ import { getActiveRestTimer, setActiveRestTimer } from "./restTimerStore";
 
 export const WATCH_UPDATED_EVENT = "gampetoo:watch-updated";
 
+const LAST_WATCH_ACTION_TS_KEY = "gampetoo-last-watch-action-ts";
+
 let watchListenerBound = false;
+const lastSetActionTsByKey = new Map<string, number>();
+
+function getLastWatchActionTs(): number {
+  if (typeof localStorage === "undefined") return 0;
+  const raw = Number(localStorage.getItem(LAST_WATCH_ACTION_TS_KEY) ?? "0");
+  return Number.isFinite(raw) && raw > 0 ? raw : 0;
+}
+
+function recordWatchActionTs(ts?: number): void {
+  if (typeof ts !== "number" || !Number.isFinite(ts) || ts <= 0) return;
+  // Watch sends Unix seconds; Live Activity intents send Unix milliseconds.
+  const seconds = ts > 1e12 ? ts / 1000 : ts;
+  if (seconds > getLastWatchActionTs() && typeof localStorage !== "undefined") {
+    try {
+      localStorage.setItem(LAST_WATCH_ACTION_TS_KEY, String(seconds));
+    } catch {
+      // Ignore storage quota errors.
+    }
+  }
+}
+
+function normalizeActionTimestampSeconds(ts?: number): number {
+  if (typeof ts !== "number" || !Number.isFinite(ts) || ts <= 0) return 0;
+  return ts > 1e12 ? ts / 1000 : ts;
+}
 
 function notifyWatchUiUpdated(): void {
   if (typeof window !== "undefined") {
@@ -154,6 +181,8 @@ function buildWatchContext(): WatchContextPayload | null {
     restExerciseName: restTimer ? restTimer.exerciseName : "",
     exercises,
     updatedAt: new Date().toISOString(),
+    updatedAtUnix: Date.now() / 1000,
+    lastWatchActionTs: getLastWatchActionTs(),
   };
 }
 
@@ -210,6 +239,9 @@ function applyWatchAction(
   if (!hasCurrentUsername()) return false;
 
   const deferSync = options?.deferSync === true;
+  if (action.type !== "requestRefresh") {
+    recordWatchActionTs(action.timestamp);
+  }
 
   switch (action.type) {
     case "logWater": {
@@ -231,6 +263,17 @@ function applyWatchAction(
         action.setIndex,
       );
       if (!target) return false;
+
+      const setKey = `${action.exerciseId}#${target.id}`;
+      const actionTs = normalizeActionTimestampSeconds(action.timestamp);
+      const prevTs = lastSetActionTsByKey.get(setKey) ?? 0;
+      if (actionTs > 0 && prevTs > 0 && actionTs < prevTs) {
+        // Ignore stale out-of-order Watch tap arriving after a newer edit/confirm.
+        return false;
+      }
+      if (actionTs > 0) {
+        lastSetActionTsByKey.set(setKey, actionTs);
+      }
 
       const patch: { weight?: number; reps?: number } = {};
       if (typeof action.weight === "number" && Number.isFinite(action.weight)) {
@@ -267,6 +310,15 @@ function applyWatchAction(
         action.setIndex,
       );
       if (!target) return false;
+
+      const setKey = `${action.exerciseId}#${target.id}`;
+      const actionTs = normalizeActionTimestampSeconds(action.timestamp);
+      if (actionTs > 0) {
+        lastSetActionTsByKey.set(
+          setKey,
+          Math.max(actionTs, lastSetActionTsByKey.get(setKey) ?? 0),
+        );
+      }
 
       if (
         typeof action.weight === "number" ||
@@ -348,6 +400,7 @@ function applyWatchAction(
 
       if (wantChecked !== isCurrentlyChecked) {
         if (wantChecked) {
+          ensureRealSetsForExercise(action.exerciseId);
           confirmAllSets(action.exerciseId);
         }
         toggleExerciseChecked(action.exerciseId);
@@ -390,7 +443,11 @@ function applyWatchAction(
       } else {
         setActiveRestTimer(null);
         void cancelRestFinishedNotification();
-        void syncWorkoutLiveActivity({ isResting: false });
+        if (action.dismissActivity) {
+          void endRestLiveActivity();
+        } else {
+          void syncWorkoutLiveActivity({ isResting: false });
+        }
       }
 
       if (!deferSync) {

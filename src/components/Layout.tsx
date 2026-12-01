@@ -28,11 +28,15 @@ function Layout() {
       <SideMenu>
         <main
           id="app-scroll-root"
-          className="h-full overflow-y-auto pb-36"
-          style={{
-            filter: quickAddOpen ? "blur(15px)" : "none",
-            transition: "filter 200ms ease",
-          }}
+          className="px-safe h-full overflow-y-auto overflow-x-hidden pb-36"
+          style={
+            quickAddOpen
+              ? {
+                  filter: "blur(15px)",
+                  transition: "filter 200ms ease",
+                }
+              : undefined
+          }
         >
           {nativeIos ? (
             <motion.div

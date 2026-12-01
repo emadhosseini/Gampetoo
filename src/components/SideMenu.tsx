@@ -302,6 +302,7 @@ export default function SideMenu({ children }: SideMenuProps) {
             style={{
               paddingTop: "calc(env(safe-area-inset-top) + 12px)",
               paddingBottom: "calc(env(safe-area-inset-bottom) + 16px)",
+              paddingRight: "calc(env(safe-area-inset-right) + 16px)",
             }}
           >
             <div className="flex-1 space-y-4">
@@ -610,17 +611,24 @@ export default function SideMenu({ children }: SideMenuProps) {
           regardless of this. */}
       {!open && isHomePage && (
         <div className="pointer-events-none fixed inset-x-0 top-0 z-50">
-          <div className="pointer-events-auto relative mx-auto max-w-md">
+          <div
+            className={`pointer-events-auto relative mx-auto ${
+              nativeIos ? "w-full" : "max-w-md"
+            }`}
+          >
             <button
               onClick={() => {
                 hapticLight();
                 snapTo(true);
               }}
               aria-label="باز کردن منو"
-              className={`absolute right-4 flex items-center justify-center rounded-full ${
+              className={`absolute flex items-center justify-center rounded-full ${
                 nativeIos ? "ios-glass-orb h-11 w-11" : "glass-chip h-10 w-10"
               }`}
-              style={{ top: "calc(env(safe-area-inset-top) + 0.75rem)" }}
+              style={{
+                top: "calc(env(safe-area-inset-top) + 0.75rem)",
+                right: "calc(env(safe-area-inset-right) + 1rem)",
+              }}
             >
               <Menu size={20} />
             </button>

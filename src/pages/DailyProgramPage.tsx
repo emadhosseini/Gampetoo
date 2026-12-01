@@ -12,8 +12,6 @@ import NutritionPage from "./NutritionPage";
 type WebTab = "workout" | "nutrition";
 type IosTab = "workout" | "activity";
 
-const IOS_TAB_ORDER: readonly IosTab[] = ["workout", "activity"];
-
 const webTabs: PillTabBarItem<WebTab>[] = [
   { id: "workout", label: "برنامه تمرینی", icon: Dumbbell },
   { id: "nutrition", label: "برنامه غذایی", icon: UtensilsCrossed },
@@ -39,9 +37,14 @@ export default function DailyProgramPage() {
           layoutId="daily-program-tab-selection"
         />
 
-        <SwipeableTabView tabs={IOS_TAB_ORDER} active={iosTab} onChange={setIosTab}>
-          {iosTab === "workout" ? <WorkoutPage /> : <ActivityTabRoot />}
-        </SwipeableTabView>
+        <SwipeableTabView
+          active={iosTab}
+          onChange={setIosTab}
+          panels={[
+            { id: "workout", content: <WorkoutPage /> },
+            { id: "activity", content: <ActivityTabRoot /> },
+          ]}
+        />
       </div>
     );
   }

@@ -221,7 +221,11 @@ export default function BottomNavigation({
            3. Floating Liquid Glass Quick-Add Popover springing upward from the orb */
         <div
           className="pointer-events-none fixed inset-x-0 z-40"
-          style={{ bottom: "calc(max(env(safe-area-inset-bottom), 14px) + 6px)" }}
+          style={{
+            bottom: "calc(max(env(safe-area-inset-bottom), 14px) + 6px)",
+            paddingLeft: "env(safe-area-inset-left)",
+            paddingRight: "env(safe-area-inset-right)",
+          }}
         >
           <div className="pointer-events-auto mx-auto max-w-md px-4">
             <div className="relative">
@@ -234,7 +238,7 @@ export default function BottomNavigation({
                     exit={{ opacity: 0, scale: 0.9, y: 12 }}
                     transition={{ type: "spring", stiffness: 440, damping: 32, mass: 0.85 }}
                     style={{ transformOrigin: "bottom left" }}
-                    className="ios-glass-popover mb-3 overflow-hidden rounded-[28px] p-3"
+                    className="ios-glass-popover mb-3 max-h-[calc(100dvh-110px)] overflow-y-auto rounded-[28px] p-3"
                   >
                     <div className="mb-2 flex items-center justify-between px-2 pt-0.5">
                       <span className="text-xs font-semibold text-white/60">ثبت سریع</span>
@@ -302,14 +306,14 @@ export default function BottomNavigation({
 
                 <motion.button
                   type="button"
-                  whileTap={{ scale: 0.86 }}
-                  transition={{ type: "spring", stiffness: 460, damping: 20 }}
+                  whileTap={{ scale: 0.92 }}
+                  transition={{ type: "spring", stiffness: 460, damping: 24 }}
                   onClick={() => {
                     hapticLight();
                     setDrawerOpen((open) => !open);
                   }}
                   aria-label={drawerOpen ? "بستن ثبت سریع" : "ثبت سریع"}
-                  className="ios-glass-orb flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full text-white [-webkit-tap-highlight-color:transparent] touch-manipulation"
+                  className="ios-glass-orb flex h-[60px] w-[60px] shrink-0 items-center justify-center overflow-hidden rounded-full text-white [-webkit-tap-highlight-color:transparent] touch-manipulation"
                 >
                   <motion.span
                     animate={{ rotate: drawerOpen ? 45 : 0, scale: drawerOpen ? 1.08 : 1 }}

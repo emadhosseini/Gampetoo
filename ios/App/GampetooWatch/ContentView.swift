@@ -254,6 +254,7 @@ private struct TodaySummaryWatchView: View {
                 .padding(.top, 2)
             }
             .padding(.horizontal, 4)
+            .padding(.bottom, 12)
         }
         .containerBackground(
             LinearGradient(colors: [GampetooColors.forestTop, GampetooColors.forestBottom], startPoint: .top, endPoint: .bottom),
@@ -335,6 +336,7 @@ private struct WorkoutWatchView: View {
                     }
                 }
                 .padding(.horizontal, 4)
+                .padding(.bottom, 12)
             }
             .containerBackground(
                 LinearGradient(colors: [GampetooColors.forestTop, GampetooColors.forestBottom], startPoint: .top, endPoint: .bottom),
@@ -345,7 +347,9 @@ private struct WorkoutWatchView: View {
                     .id(exerciseId)
             }
             .onAppear {
-                store.requestRefresh()
+                if store.state.exercises.isEmpty {
+                    store.requestRefresh()
+                }
             }
         }
     }
@@ -472,31 +476,32 @@ private struct ExerciseDetailWatchView: View {
             if let ex = exercise {
                 let safeIdx = min(max(0, selectedSetIndex), max(0, ex.entries.count - 1))
                 let activeSet = ex.entries.indices.contains(safeIdx) ? ex.entries[safeIdx] : nil
+                let isExerciseDone = ex.checked || (ex.totalSetsCount > 0 && ex.confirmedSetsCount >= ex.totalSetsCount)
 
-                VStack(spacing: 8) {
+                VStack(spacing: 6) {
                     WatchRestBannerView()
 
-                    // Exercise Header + Done Toggle
+                    // Compact Exercise Status Bar + Done Toggle
                     HStack(spacing: 6) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(ex.name)
-                                .font(.system(size: 13.5, weight: .bold))
-                                .foregroundStyle(.white)
-                                .lineLimit(2)
+                        VStack(alignment: .leading, spacing: 1.5) {
+                            HStack(spacing: 4) {
+                                Text(verbatim: "\(ex.confirmedSetsCount)/\(ex.totalSetsCount) ست")
+                                    .font(.system(size: 11, weight: .bold))
+                                    .monospacedDigit()
+                                    .foregroundStyle(isExerciseDone ? GampetooColors.lime : GampetooColors.yellow)
+
+                                if let badge = ex.supersetBadge, !badge.isEmpty {
+                                    Text("⚡ \(badge)")
+                                        .font(.system(size: 9.5, weight: .bold))
+                                        .foregroundStyle(GampetooColors.yellow)
+                                }
+                            }
                             if let note = ex.note, !note.isEmpty {
                                 Text(note)
-                                    .font(.system(size: 10, weight: .medium))
-                                    .foregroundStyle(GampetooColors.yellow.opacity(0.9))
+                                    .font(.system(size: 9.5, weight: .medium))
+                                    .foregroundStyle(.white.opacity(0.75))
                                     .lineLimit(2)
                             }
-                            if let badge = ex.supersetBadge, !badge.isEmpty {
-                                Text("⚡ \(badge)")
-                                    .font(.system(size: 9.5, weight: .bold))
-                                    .foregroundStyle(GampetooColors.yellow)
-                            }
-                            Text(verbatim: "\(ex.confirmedSetsCount) از \(ex.totalSetsCount) ست ثبت شده")
-                                .font(.system(size: 10))
-                                .foregroundStyle(.white.opacity(0.65))
                         }
 
                         Spacer(minLength: 4)
@@ -504,20 +509,20 @@ private struct ExerciseDetailWatchView: View {
                         Button {
                             store.toggleExerciseChecked(exerciseId: ex.id)
                         } label: {
-                            Image(systemName: ex.checked ? "checkmark.circle.fill" : "circle")
-                                .font(.system(size: 20))
-                                .foregroundStyle(ex.checked ? GampetooColors.lime : .white.opacity(0.45))
+                            Image(systemName: isExerciseDone ? "checkmark.circle.fill" : "circle")
+                                .font(.system(size: 19))
+                                .foregroundStyle(isExerciseDone ? GampetooColors.lime : .white.opacity(0.45))
                         }
                         .buttonStyle(.plain)
                     }
-                    .padding(.horizontal, 2)
+                    .padding(.horizontal, 4)
 
                     // Active Set Interactive Editor Card
                     if let currentSet = activeSet {
-                        VStack(spacing: 8) {
+                        VStack(spacing: 6) {
                             HStack {
                                 Text(verbatim: "ست \(safeIdx + 1)")
-                                    .font(.caption.bold())
+                                    .font(.system(size: 12, weight: .bold))
                                     .foregroundStyle(GampetooColors.yellow)
                                 Spacer()
                                 if currentSet.confirmed {
@@ -533,7 +538,7 @@ private struct ExerciseDetailWatchView: View {
                                     valueText: formatWeight(currentSet.weight),
                                     disabled: currentSet.confirmed,
                                     onDecrement: {
-                                        let step = currentSet.weight <= 10 ? 2.5 : 2.5
+                                        let step = 2.5
                                         store.updateSet(
                                             exerciseId: ex.id,
                                             setIndex: safeIdx,
@@ -583,15 +588,15 @@ private struct ExerciseDetailWatchView: View {
                                     }
                                 } label: {
                                     Label("تایید ست \(safeIdx + 1)", systemImage: "checkmark")
-                                        .font(.system(size: 13, weight: .bold))
+                                        .font(.system(size: 12.5, weight: .bold))
                                         .frame(maxWidth: .infinity)
                                 }
                                 .tint(GampetooColors.lime)
-                                .padding(.top, 2)
+                                .padding(.top, 1)
                             }
                         }
-                        .padding(10)
-                        .background(.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .padding(8)
+                        .background(.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
                     }
 
                     // All Sets List
@@ -647,11 +652,14 @@ private struct ExerciseDetailWatchView: View {
                     .tint(.white.opacity(0.16))
                 }
                 .padding(.horizontal, 4)
+                .padding(.bottom, 12)
                 .onAppear {
                     autoSelectNextUnconfirmed(in: ex)
                 }
             }
         }
+        .navigationTitle(exercise?.name ?? "تمرین")
+        .navigationBarTitleDisplayMode(.inline)
         .containerBackground(
             LinearGradient(colors: [GampetooColors.forestTop, GampetooColors.forestBottom], startPoint: .top, endPoint: .bottom),
             for: .navigation
@@ -667,25 +675,25 @@ private struct WatchStepperRow: View {
     let onIncrement: () -> Void
 
     var body: some View {
-        VStack(spacing: 3) {
+        VStack(spacing: 2) {
             Text(label)
-                .font(.system(size: 9.5))
-                .foregroundStyle(.white.opacity(0.6))
+                .font(.system(size: 9.5, weight: .medium))
+                .foregroundStyle(.white.opacity(0.62))
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            HStack(spacing: 6) {
+            HStack(spacing: 5) {
                 Button(action: onDecrement) {
                     Image(systemName: "minus")
-                        .font(.system(size: 12, weight: .bold))
-                        .frame(width: 30, height: 28)
-                        .background(.white.opacity(0.12), in: Circle())
+                        .font(.system(size: 11.5, weight: .bold))
+                        .frame(width: 28, height: 26)
+                        .background(.white.opacity(0.13), in: Circle())
                 }
                 .buttonStyle(.plain)
                 .disabled(disabled)
                 .opacity(disabled ? 0.35 : 1)
 
                 Text(verbatim: valueText)
-                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .font(.system(size: 14.5, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
@@ -694,9 +702,9 @@ private struct WatchStepperRow: View {
 
                 Button(action: onIncrement) {
                     Image(systemName: "plus")
-                        .font(.system(size: 12, weight: .bold))
-                        .frame(width: 30, height: 28)
-                        .background(.white.opacity(0.12), in: Circle())
+                        .font(.system(size: 11.5, weight: .bold))
+                        .frame(width: 28, height: 26)
+                        .background(.white.opacity(0.13), in: Circle())
                 }
                 .buttonStyle(.plain)
                 .disabled(disabled)

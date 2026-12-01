@@ -64,8 +64,16 @@ const RETRY_INTERVAL_MS = 5 * 60 * 1000;
 // can actually trigger.
 const FOREGROUND_PULL_MIN_INTERVAL_MS = 10 * 1000;
 
-const originalSetItem = localStorage.setItem.bind(localStorage);
-const originalRemoveItem = localStorage.removeItem.bind(localStorage);
+const originalProtoSetItem = Storage.prototype.setItem;
+const originalProtoRemoveItem = Storage.prototype.removeItem;
+
+function originalSetItem(key: string, value: string) {
+  originalProtoSetItem.call(localStorage, key, value);
+}
+
+function originalRemoveItem(key: string) {
+  originalProtoRemoveItem.call(localStorage, key);
+}
 
 let patched = false;
 let initialized = false;
@@ -568,7 +576,13 @@ async function writeRemote(
  *   a stale web tab can never overwrite a newer calendar from iOS.
  */
 async function syncWithServerOnce(username: string): Promise<boolean> {
-  if (!supabase || !cachedAuthUserId) return false;
+  if (!supabase) return false;
+
+  if (!cachedAuthUserId) {
+    const { data: sessionData } = await supabase.auth.getSession();
+    cachedAuthUserId = sessionData.session?.user.id ?? null;
+  }
+  if (!cachedAuthUserId) return false;
 
   const { data, error } = await supabase
     .from("user_data")
@@ -802,14 +816,36 @@ function patchLocalStorage() {
   if (patched) return;
   patched = true;
 
-  localStorage.setItem = (key: string, value: string) => {
-    originalSetItem(key, value);
-    onLocalWrite(key);
+  // Clean up stray keys left behind on WebKit/iOS where assigning directly to
+  // `localStorage.setItem = ...` invoked Storage's named property setter
+  // instead of overriding the method on Storage.prototype.
+  try {
+    for (const strayKey of ["setItem", "removeItem"]) {
+      const stray = localStorage.getItem(strayKey);
+      if (stray && (stray.includes("=>") || stray.startsWith("function"))) {
+        originalRemoveItem(strayKey);
+      }
+    }
+  } catch {
+    // Ignore storage access errors.
+  }
+
+  // Must patch Storage.prototype rather than assigning directly on `localStorage`:
+  // WebKit (Safari & iOS WKWebView) treats `localStorage.setItem = fn` as a
+  // Storage named-property write (`localStorage["setItem"] = String(fn)`),
+  // leaving Storage.prototype.setItem unpatched so `onLocalWrite` never fires.
+  Storage.prototype.setItem = function (key: string, value: string) {
+    originalProtoSetItem.call(this, key, value);
+    if (this === localStorage) {
+      onLocalWrite(String(key));
+    }
   };
 
-  localStorage.removeItem = (key: string) => {
-    originalRemoveItem(key);
-    onLocalWrite(key);
+  Storage.prototype.removeItem = function (key: string) {
+    originalProtoRemoveItem.call(this, key);
+    if (this === localStorage) {
+      onLocalWrite(String(key));
+    }
   };
 }
 
@@ -817,7 +853,10 @@ function retryPendingIfAny() {
   const username = getCurrentUsername();
   if (!username) return;
 
-  if (localStorage.getItem(pendingKey(username)) === "1") {
+  if (
+    localStorage.getItem(pendingKey(username)) === "1" ||
+    readDirtyKeys(username).size > 0
+  ) {
     void pushToServer(username);
   }
 }

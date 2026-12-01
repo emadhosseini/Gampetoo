@@ -124,9 +124,24 @@ function useChartResizeOnViewportSettle() {
   const barRef = useRef<ChartJS<"bar" | "line"> | null>(null);
 
   useEffect(() => {
+    let rotationTimers: number[] = [];
+
     const resize = () => {
       lineRef.current?.resize();
       barRef.current?.resize();
+    };
+
+    const clearRotationTimers = () => {
+      rotationTimers.forEach((timer) => window.clearTimeout(timer));
+      rotationTimers = [];
+    };
+
+    const handleOrientationChange = () => {
+      resize();
+      clearRotationTimers();
+      rotationTimers = [50, 200, 450].map((delay) =>
+        window.setTimeout(resize, delay)
+      );
     };
 
     const settleTimers = [100, 400, 1000, 2500].map((delay) =>
@@ -134,14 +149,23 @@ function useChartResizeOnViewportSettle() {
     );
 
     window.addEventListener("resize", resize);
-    window.addEventListener("orientationchange", resize);
+    window.addEventListener("orientationchange", handleOrientationChange);
+    window.screen?.orientation?.addEventListener?.(
+      "change",
+      handleOrientationChange
+    );
     window.addEventListener("pageshow", resize);
     window.visualViewport?.addEventListener("resize", resize);
 
     return () => {
       settleTimers.forEach((timer) => window.clearTimeout(timer));
+      clearRotationTimers();
       window.removeEventListener("resize", resize);
-      window.removeEventListener("orientationchange", resize);
+      window.removeEventListener("orientationchange", handleOrientationChange);
+      window.screen?.orientation?.removeEventListener?.(
+        "change",
+        handleOrientationChange
+      );
       window.removeEventListener("pageshow", resize);
       window.visualViewport?.removeEventListener("resize", resize);
     };
