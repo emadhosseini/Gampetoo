@@ -1,0 +1,16 @@
+// Base configuration for GampetooNative (iOS 17+)
+// Optional local secrets file (gitignored); run `node scripts/sync-ios-secrets.mjs`
+#include? "LocalSecrets.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = com.gampetoo.app.native
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+DEVELOPMENT_TEAM = YZ37YD3BVG
+CODE_SIGN_STYLE = Automatic
+SWIFT_VERSION = 5.0
+MARKETING_VERSION = 2.0.0
+CURRENT_PROJECT_VERSION = 1
+TARGETED_DEVICE_FAMILY = 1
+INFOPLIST_FILE = GampetooApp/Info.plist
+CODE_SIGN_ENTITLEMENTS = GampetooApp/GampetooNative.entitlements
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+GENERATE_INFOPLIST_FILE = NO

@@ -29,4 +29,5 @@ dev-dist
 .build/
 native-ios/**/.swiftpm/
 native-ios/**/xcuserdata/
+native-ios/Config/LocalSecrets.xcconfig
 DerivedData/
