@@ -36,6 +36,25 @@ public final class WorkoutEngine: @unchecked Sendable {
         getLibrary(username: username).first { $0.id == id }
     }
 
+    public func updateExerciseOverride(
+        workoutId: String,
+        groupId: String,
+        exerciseId: String,
+        sets: Int? = nil,
+        reps: Int? = nil,
+        enabled: Bool? = nil,
+        username: String
+    ) {
+        var overrides = readJSON([String: ExerciseOverride].self, baseKey: SyncKeys.workoutLibraryOverrides, username: username) ?? [:]
+        let key = "\(workoutId):\(groupId):\(exerciseId)"
+        var current = overrides[key] ?? ExerciseOverride()
+        if let sets { current.sets = max(1, sets) }
+        if let reps { current.reps = max(1, reps) }
+        if let enabled { current.enabled = enabled }
+        overrides[key] = current
+        writeJSON(overrides, baseKey: SyncKeys.workoutLibraryOverrides, username: username)
+    }
+
     public func getVariants(for workoutType: String, username: String) -> [WorkoutVariant] {
         let all = readJSON([WorkoutVariant].self, baseKey: SyncKeys.workoutVariants, username: username) ?? []
         return all.filter { $0.workoutType == workoutType }

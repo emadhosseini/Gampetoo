@@ -63,6 +63,30 @@ public final class NutritionEngine: @unchecked Sendable {
         readJSON(AppSettings.self, baseKey: SyncKeys.appSettings, username: username) ?? .default
     }
 
+    public func saveAppSettings(_ settings: AppSettings, username: String) {
+        writeJSON(settings, baseKey: SyncKeys.appSettings, username: username)
+    }
+
+    public func getCalendarPreference(username: String) -> CalendarPreference {
+        let raw = store.get(SyncKeys.scoped(SyncKeys.calendarPreference, username: username))
+        return raw == "gregorian" ? .gregorian : .jalali
+    }
+
+    public func setCalendarPreference(_ pref: CalendarPreference, username: String) {
+        store.set(SyncKeys.scoped(SyncKeys.calendarPreference, username: username), value: pref.rawValue)
+        onUserMutation(username, SyncKeys.calendarPreference)
+    }
+
+    public func getCalorieTrackingMode(username: String) -> CalorieTrackingMode {
+        let raw = store.get(SyncKeys.scoped(SyncKeys.calorieMode, username: username))
+        return raw == "daily" ? .daily : .perMeal
+    }
+
+    public func setCalorieTrackingMode(_ mode: CalorieTrackingMode, username: String) {
+        store.set(SyncKeys.scoped(SyncKeys.calorieMode, username: username), value: mode.rawValue)
+        onUserMutation(username, SyncKeys.calorieMode)
+    }
+
     public func isWorkoutDay(username: String, date: Date = Date(), todayISO: String? = nil) -> Bool {
         programEngine.hasProgramStarted(username: username, date: date)
             && programEngine.programDay(username: username, date: date, todayISO: todayISO).activity == .workout

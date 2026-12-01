@@ -360,40 +360,39 @@ public struct AddFoodSheetView: View {
     private var username: String { store.currentUsername ?? "" }
 
     public var body: some View {
-        ZStack {
-            GampetooMeshBackground()
-            VStack(spacing: 14) {
-                HStack {
-                    Text("افزودن به \(mealSlot.title)")
-                        .font(GampetooFont.font(size: 18, weight: .bold))
-                        .foregroundStyle(.white)
-                    Spacer()
-                    Button("بستن") { dismiss() }
-                        .font(GampetooFont.font(size: 14, weight: .semibold))
-                        .foregroundStyle(GampetooColors.avocadoYellow)
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 18)
-
-                Picker("روش", selection: $mode) {
-                    Text("جستجو").tag(0)
-                    Text("هوش مصنوعی ✨").tag(1)
-                    Text("دستی").tag(2)
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal, 20)
-
-                if mode == 0 {
-                    searchBody
-                } else if mode == 1 {
-                    aiBody
-                } else {
-                    manualBody
-                }
-
+        VStack(spacing: 14) {
+            HStack {
+                Text("افزودن به \(mealSlot.title)")
+                    .font(GampetooFont.font(size: 18, weight: .bold))
+                    .foregroundStyle(.white)
                 Spacer()
+                Button("بستن") { dismiss() }
+                    .font(GampetooFont.font(size: 14, weight: .semibold))
+                    .foregroundStyle(GampetooColors.avocadoYellow)
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 18)
+
+            Picker("روش", selection: $mode) {
+                Text("جستجو").tag(0)
+                Text("هوش مصنوعی ✨").tag(1)
+                Text("دستی").tag(2)
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal, 20)
+
+            if mode == 0 {
+                searchBody
+            } else if mode == 1 {
+                aiBody
+            } else {
+                manualBody
+            }
+
+            Spacer()
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(GampetooMeshBackground())
         .environment(\.layoutDirection, .rightToLeft)
         .preferredColorScheme(.dark)
     }

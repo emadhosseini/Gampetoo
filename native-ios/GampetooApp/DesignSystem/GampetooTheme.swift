@@ -132,12 +132,18 @@ public struct GampetooMeshBackground: View {
     public init() {}
 
     public var body: some View {
-        ZStack {
-            GampetooColors.forest800
-            BundleAssetImage("BG", ext: "webp")
-                .scaledToFill()
+        GeometryReader { geo in
+            ZStack {
+                GampetooColors.forest800
+                BundleAssetImage("BG", ext: "webp")
+                    .scaledToFill()
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
         }
         .ignoresSafeArea()
+        .allowsHitTesting(false)
     }
 }
 

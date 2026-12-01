@@ -9,11 +9,11 @@ public enum MainTab: String, Hashable {
     case progress
 }
 
-/// Top-level native iOS shell mirroring `Layout.tsx` + `BottomNavigation.tsx`:
-/// - Forest Mesh Background
+/// Top-level native iOS shell mirroring `Layout.tsx` + `SideMenu.tsx` + `BottomNavigation.tsx`:
+/// - Edge-to-edge Forest Mesh Background (via `.background` so layout stays locked to safe areas)
+/// - Interactive right-edge swipeable Liquid Glass SideMenu
 /// - 4 Native iOS tabs (خانه / تمرین / تغذیه / پیشرفت)
-/// - iOS 26/27 Two-Piece Floating Liquid Glass Dock + detached (+) orb
-/// - Floating Quick-Add Popover with content blur
+/// - iOS 26/27 Two-Piece Floating Liquid Glass Dock + detached (+) orb + Quick-Add Popover
 public struct RootShellView: View {
     @Environment(GampetooStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
@@ -21,6 +21,7 @@ public struct RootShellView: View {
     @State private var activeTab: MainTab = .home
     @State private var quickAddOpen = false
     @State private var menuOpen = false
+    @State private var activeMenuDestination: SideMenuDestination?
     @State private var quickMealSlot: MealSlot?
 
     private let mainTabs: [LiquidTabItem<MainTab>] = [
@@ -31,15 +32,23 @@ public struct RootShellView: View {
     ]
 
     public var body: some View {
-        ZStack {
-            GampetooMeshBackground()
-
+        Group {
             if !store.isSignedIn {
                 AuthSetupView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                signedInShell
+                RightEdgeSideMenuContainer(
+                    isOpen: $menuOpen,
+                    onSelectDestination: { dest in
+                        activeMenuDestination = dest
+                    }
+                ) {
+                    signedInShell
+                }
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(GampetooMeshBackground())
         .preferredColorScheme(.dark)
         .environment(\.layoutDirection, .rightToLeft)
         .onChange(of: scenePhase) { _, phase in
@@ -55,6 +64,26 @@ public struct RootShellView: View {
         .onChange(of: store.revision) { _, _ in
             pushWidgetSnapshot()
         }
+        .sheet(item: $activeMenuDestination) { dest in
+            switch dest {
+            case .workoutLibrary:
+                WorkoutLibraryView()
+                    .environment(store)
+            case .programBuilder:
+                ProgramBuilderView()
+                    .environment(store)
+            case .nutritionEditor:
+                NutritionPlanEditorView()
+                    .environment(store)
+            case .settings:
+                SettingsModalView()
+                    .environment(store)
+            }
+        }
+        .sheet(item: $quickMealSlot) { slot in
+            AddFoodSheetView(mealSlot: slot, dateISO: DateUtility.todayLocalISO())
+                .environment(store)
+        }
     }
 
     private var signedInShell: some View {
@@ -64,7 +93,11 @@ public struct RootShellView: View {
                 case .home:
                     HomeView(
                         onOpenWorkout: { activeTab = .training },
-                        onOpenMenu: { menuOpen = true }
+                        onOpenMenu: {
+                            withAnimation(.spring(response: 0.30, dampingFraction: 0.84)) {
+                                menuOpen = true
+                            }
+                        }
                     )
                 case .training:
                     TrainingTabView()
@@ -74,6 +107,7 @@ public struct RootShellView: View {
                     ProgressTabView()
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .blur(radius: quickAddOpen ? 8 : 0)
             .animation(.easeOut(duration: 0.2), value: quickAddOpen)
 
@@ -99,13 +133,13 @@ public struct RootShellView: View {
                             store.logWater(1)
                             GampetooHaptics.success()
                         },
-                        .init(title: "برنامه تمرین", emoji: "🏋️") {
+                        .init(title: "تقویم تمرینی", emoji: "🗓️") {
                             quickAddOpen = false
-                            activeTab = .training
+                            activeMenuDestination = .programBuilder
                         },
-                        .init(title: "پیشرفت", emoji: "📈") {
+                        .init(title: "تنظیمات", emoji: "⚙️") {
                             quickAddOpen = false
-                            activeTab = .progress
+                            activeMenuDestination = .settings
                         },
                     ])
                     .transition(.scale(scale: 0.88, anchor: .bottomLeading).combined(with: .opacity))
@@ -132,20 +166,10 @@ public struct RootShellView: View {
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.bottom, 10)
-        }
-        .sheet(isPresented: $menuOpen) {
-            SideMenuSheet()
-                .environment(store)
-        }
-        .sheet(item: $quickMealSlot) { slot in
-            AddFoodSheetView(mealSlot: slot, dateISO: DateUtility.todayLocalISO())
-                .environment(store)
+            .padding(.bottom, 8)
         }
     }
 
-    /// Writes the exact same `gampetoo_widget_snapshot_v1` JSON to `group.com.gampetoo.app`
-    /// so the existing WidgetKit & Watch extensions stay 100% live in sync.
     private func pushWidgetSnapshot() {
         guard store.isSignedIn, let resolved = store.todaysWorkout else { return }
         let payload: [String: Any] = [

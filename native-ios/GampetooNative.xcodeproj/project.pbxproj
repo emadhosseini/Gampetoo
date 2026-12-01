@@ -12,7 +12,7 @@
 
 /* Begin PBXFileReference section */
 		A30000010000000000000001 /* GampetooNative.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GampetooNative.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A30000020000000000000001 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
+		A30000020000000000000001 /* Config/Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -20,7 +20,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
-				GampetooNative.entitlements,
 			);
 			target = A70000010000000000000001 /* GampetooNative */;
 		};
@@ -53,7 +52,7 @@
 			isa = PBXGroup;
 			children = (
 				A50000010000000000000001 /* GampetooApp */,
-				A30000020000000000000001 /* Base.xcconfig */,
+				A30000020000000000000001 /* Config/Base.xcconfig */,
 				A60000030000000000000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -148,7 +147,7 @@
 /* Begin XCBuildConfiguration section */
 		AC0000010000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A30000020000000000000001 /* Base.xcconfig */;
+			baseConfigurationReference = A30000020000000000000001 /* Config/Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -167,7 +166,7 @@
 		};
 		AC0000020000000000000001 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A30000020000000000000001 /* Base.xcconfig */;
+			baseConfigurationReference = A30000020000000000000001 /* Config/Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -183,8 +182,9 @@
 		};
 		AC0000030000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A30000020000000000000001 /* Base.xcconfig */;
+			baseConfigurationReference = A30000020000000000000001 /* Config/Base.xcconfig */;
 			buildSettings = {
+				DEVELOPMENT_TEAM = YZ37YD3BVG;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -196,8 +196,9 @@
 		};
 		AC0000040000000000000001 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A30000020000000000000001 /* Base.xcconfig */;
+			baseConfigurationReference = A30000020000000000000001 /* Config/Base.xcconfig */;
 			buildSettings = {
+				DEVELOPMENT_TEAM = YZ37YD3BVG;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
