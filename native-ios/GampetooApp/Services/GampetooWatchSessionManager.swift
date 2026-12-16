@@ -333,6 +333,16 @@ final class GampetooWatchSessionManager: NSObject {
         }
     }
 
+    /// Merges only the rest-timer fields (`restEndAtUnix`, `restTotalSeconds`, `restExerciseName`)
+    /// into the last known Watch context and pushes it. Pass `nil` to clear. Used by `RestTimerController`.
+    func updateRestTimer(endAtUnix: Double?, totalSeconds: Int, exerciseName: String) {
+        var ctx = lastContext
+        ctx["restEndAtUnix"] = endAtUnix ?? 0
+        ctx["restTotalSeconds"] = endAtUnix == nil ? 0 : totalSeconds
+        ctx["restExerciseName"] = endAtUnix == nil ? "" : exerciseName
+        pushContext(ctx)
+    }
+
     func enqueueAction(_ action: [String: Any]) {
         var queue = loadPendingActions()
         queue.append(action)

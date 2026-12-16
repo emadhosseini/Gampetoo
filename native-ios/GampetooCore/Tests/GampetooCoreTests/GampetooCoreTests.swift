@@ -235,4 +235,31 @@ final class GampetooCoreTests: XCTestCase {
         )
         XCTAssertEqual(res.values[SyncKeys.session], todayRemote)
     }
+
+    func testWaterEngineMatchesWeb() {
+        let kv = InMemoryKeyValueStore()
+        let programEngine = ProgramEngine(store: kv)
+        let engine = NutritionEngine(store: kv, programEngine: programEngine)
+        let user = "water-user"
+        XCTAssertEqual(engine.getWaterGoal(username: user), 8)
+        engine.setWaterGoal(2, username: user)
+        XCTAssertEqual(engine.getWaterGoal(username: user), 4)
+        engine.setWaterGoal(99, username: user)
+        XCTAssertEqual(engine.getWaterGoal(username: user), 16)
+        XCTAssertEqual(kv.get(SyncKeys.scoped(SyncKeys.waterGoal, username: user)), "16")
+        kv.set(SyncKeys.scoped(SyncKeys.waterGoal, username: user), value: "30")
+        XCTAssertEqual(engine.getWaterGoal(username: user), 16)
+
+        engine.logGlasses(2, dateISO: "2026-11-01", username: user)
+        engine.logGlasses(3, dateISO: "2026-11-01", username: user)
+        engine.logGlasses(-4, dateISO: "2026-11-01", username: user)
+        XCTAssertEqual(engine.getWaterGlasses(dateISO: "2026-11-01", username: user), 5)
+        engine.setGlasses(1, dateISO: "2026-11-01", username: user)
+        XCTAssertEqual(engine.getWaterGlasses(dateISO: "2026-11-01", username: user), 1)
+        engine.setGlasses(-3, dateISO: "2026-11-01", username: user)
+        XCTAssertEqual(engine.getWaterGlasses(dateISO: "2026-11-01", username: user), 0)
+        let raw = kv.get(SyncKeys.scoped(SyncKeys.waterLog, username: user)) ?? ""
+        XCTAssertTrue(raw.contains("\"date\":\"2026-11-01\""))
+        XCTAssertTrue(raw.contains("\"at\""))
+    }
 }

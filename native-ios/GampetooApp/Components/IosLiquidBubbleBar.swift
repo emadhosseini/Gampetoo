@@ -21,6 +21,8 @@ public struct IosLiquidBubbleBar<ID: Hashable>: View {
     @Binding public var selection: ID
     public var height: CGFloat
     public var compactHorizontal: Bool
+    /// Called when the already-selected item is tapped (e.g. to leave a sub-page of that tab).
+    public var onReselect: ((ID) -> Void)?
 
     @Namespace private var lensNamespace
     @State private var isDragging = false
@@ -30,8 +32,10 @@ public struct IosLiquidBubbleBar<ID: Hashable>: View {
         items: [LiquidTabItem<ID>],
         selection: Binding<ID>,
         height: CGFloat = 62,
-        compactHorizontal: Bool = false
+        compactHorizontal: Bool = false,
+        onReselect: ((ID) -> Void)? = nil
     ) {
+        self.onReselect = onReselect
         self.items = items
         self._selection = selection
         self.height = height
@@ -56,28 +60,23 @@ public struct IosLiquidBubbleBar<ID: Hashable>: View {
                             withAnimation(.spring(response: 0.30, dampingFraction: 0.78)) {
                                 selection = item.id
                             }
+                        } else {
+                            onReselect?(item.id)
                         }
                     } label: {
                         ZStack {
                             if isActive {
                                 Capsule(style: .continuous)
                                     .fill(Color.white.opacity(isDragging ? 0.11 : 0.07))
+                                    .overlay(Capsule(style: .continuous).strokeBorder(Color.white.opacity(isDragging ? 0.18 : 0.12), lineWidth: 0.5))
                                     .overlay(
-                                        Capsule(style: .continuous)
-                                            .strokeBorder(
-                                                LinearGradient(
-                                                    colors: [
-                                                        Color.white.opacity(isDragging ? 0.34 : 0.24),
-                                                        Color.white.opacity(isDragging ? 0.14 : 0.08),
-                                                    ],
-                                                    startPoint: .top,
-                                                    endPoint: .bottom
-                                                ),
-                                                lineWidth: 0.75
-                                            )
+                                        Capsule(style: .continuous).strokeBorder(
+                                            LinearGradient(stops: [.init(color: .white.opacity(isDragging ? 0.34 : 0.24), location: 0), .init(color: .clear, location: 0.35)], startPoint: .top, endPoint: .bottom),
+                                            lineWidth: 0.75)
                                     )
-                                    .shadow(color: Color.black.opacity(0.26), radius: 5, x: 0, y: 2)
-                                    .padding(4)
+                                    .shadow(color: Color.black.opacity(isDragging ? 0.32 : 0.26), radius: 4, x: 0, y: 2)
+                                    .padding(.vertical, 4)
+                                    .padding(.horizontal, 2)
                                     .matchedGeometryEffect(id: "liquid-lens", in: lensNamespace)
                             }
 
@@ -138,31 +137,9 @@ public struct IosLiquidBubbleBar<ID: Hashable>: View {
                     }
             )
         }
-        .frame(height: height)
-        .background(
-            Capsule(style: .continuous)
-                .fill(.ultraThinMaterial)
-                .overlay(
-                    Capsule(style: .continuous)
-                        .fill(GampetooColors.glassDockTint)
-                )
-                .overlay(
-                    Capsule(style: .continuous)
-                        .strokeBorder(
-                            LinearGradient(
-                                colors: [
-                                    Color.white.opacity(0.26),
-                                    Color.white.opacity(0.14),
-                                    Color.white.opacity(0.09),
-                                ],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            ),
-                            lineWidth: 0.75
-                        )
-                )
-                .shadow(color: Color.black.opacity(0.60), radius: 22, x: 0, y: 12)
-        )
+        .frame(height: height - 8)
+        .padding(4)
+        .gampetooNavGlass(.dock, shape: Capsule(style: .continuous))
     }
 }
 
@@ -181,24 +158,8 @@ public struct IosLiquidGlassOrbButton: View {
                 .foregroundStyle(isOpen ? GampetooColors.avocadoYellow : Color.white)
                 .rotationEffect(.degrees(isOpen ? 45 : 0))
                 .animation(.spring(response: 0.28, dampingFraction: 0.74), value: isOpen)
-                .frame(width: 62, height: 62)
-                .background(
-                    Circle()
-                        .fill(.ultraThinMaterial)
-                        .overlay(Circle().fill(GampetooColors.glassOrbTint))
-                        .overlay(
-                            Circle()
-                                .strokeBorder(
-                                    LinearGradient(
-                                        colors: [Color.white.opacity(0.32), Color.white.opacity(0.12)],
-                                        startPoint: .top,
-                                        endPoint: .bottom
-                                    ),
-                                    lineWidth: 0.75
-                                )
-                        )
-                        .shadow(color: Color.black.opacity(0.60), radius: 20, x: 0, y: 12)
-                )
+                .frame(width: 60, height: 60)
+                .gampetooNavGlass(.orb, shape: Circle())
         }
         .buttonStyle(.plain)
     }
@@ -210,6 +171,7 @@ public struct IosQuickAddPopover: View {
         public let id = UUID()
         public let title: String
         public let emoji: String
+        public var customIcon: AnyView? = nil
         public let action: () -> Void
     }
 
@@ -240,8 +202,9 @@ public struct IosQuickAddPopover: View {
                         item.action()
                     } label: {
                         VStack(spacing: 8) {
-                            Text(item.emoji)
-                                .font(.system(size: 24))
+                            Group {
+                                if let icon = item.customIcon { icon } else { Text(item.emoji).font(.system(size: 24)) }
+                            }
                                 .frame(width: 44, height: 44)
                                 .background(Circle().fill(Color.white.opacity(0.08)))
                             Text(item.title)
@@ -252,30 +215,27 @@ public struct IosQuickAddPopover: View {
                         .padding(.vertical, 14)
                         .gampetooGlassChip(cornerRadius: 20)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(GampetooPressScaleStyle(scale: 0.955))
                 }
             }
         }
-        .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .fill(.ultraThinMaterial)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 28, style: .continuous)
-                        .fill(GampetooColors.glassPopoverTint)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 28, style: .continuous)
-                        .strokeBorder(
-                            LinearGradient(
-                                colors: [Color.white.opacity(0.26), Color.white.opacity(0.10)],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            ),
-                            lineWidth: 0.75
-                        )
-                )
-                .shadow(color: Color.black.opacity(0.70), radius: 28, x: 0, y: 16)
-        )
+        .padding(12)
+        .gampetooNavGlass(.popover, shape: RoundedRectangle(cornerRadius: 28, style: .continuous))
+    }
+}
+
+/// The flat bathroom-scale pictogram used for "ثبت وزن" (ScaleIcon in BottomNavigation.tsx).
+public struct QuickAddScaleIcon: View {
+    public init() {}
+    public var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 10 * 28 / 36, style: .continuous)
+                .fill(Color(red: 0xE4 / 255, green: 0xE4 / 255, blue: 0xE7 / 255))
+            RoundedRectangle(cornerRadius: 2.5 * 28 / 36, style: .continuous)
+                .fill(Color(red: 0x18 / 255, green: 0x18 / 255, blue: 0x1B / 255))
+                .frame(width: 14 * 28 / 36, height: 7 * 28 / 36)
+                .offset(y: (12.5 - 18) * 28 / 36 + 0)
+        }
+        .frame(width: 28, height: 28)
     }
 }

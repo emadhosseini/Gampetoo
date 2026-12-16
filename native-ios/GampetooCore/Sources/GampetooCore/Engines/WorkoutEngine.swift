@@ -111,6 +111,14 @@ public final class WorkoutEngine: @unchecked Sendable {
         return ordered
     }
 
+    /// Port of `setExerciseOrder(orderKey, ids)` (`workoutOrderStore.ts`): persists the user's manual order for
+    /// `"workoutType:variantId"` under `emad-workout-exercise-order`.
+    public func setExerciseOrder(_ ids: [String], orderKey: String, username: String) {
+        var orderMap = readJSON([String: [String]].self, baseKey: SyncKeys.workoutExerciseOrder, username: username) ?? [:]
+        orderMap[orderKey] = ids
+        writeJSON(orderMap, baseKey: SyncKeys.workoutExerciseOrder, username: username)
+    }
+
     // MARK: - Session & Completion
 
     public func getSession(username: String, todayISO: String = DateUtility.todayLocalISO()) -> SessionState {
@@ -304,6 +312,13 @@ public final class WorkoutEngine: @unchecked Sendable {
             }
         }
 
+        // `{ ...canonical.get(getBaseExerciseId(id)), id }`: duplicated ids resolve to their base exercise.
+        func template(_ id: String) -> Exercise? {
+            guard var ex = canonical[SupersetEngine.baseExerciseId(id)] else { return nil }
+            ex.id = id
+            return ex
+        }
+
         let extraGroupTitles: [String: String] = [
             "chest": "سینه", "back": "پشت", "shoulders": "سرشانه",
             "biceps": "جلو بازو", "triceps": "پشت بازو", "forearms": "ساعد",
@@ -318,7 +333,7 @@ public final class WorkoutEngine: @unchecked Sendable {
                 let added = extras["\(prefix)\(group.id)"] ?? []
                 guard !added.isEmpty else { return group }
                 let present = Set(group.exercises.map(\.id))
-                let resolved = added.filter { !present.contains($0) }.compactMap { canonical[$0] }
+                let resolved = added.filter { !present.contains($0) }.compactMap(template)
                 return ExerciseGroup(id: group.id, title: group.title, exercises: group.exercises + resolved)
             }
 
@@ -328,7 +343,7 @@ public final class WorkoutEngine: @unchecked Sendable {
             for (key, addedIds) in extras where key.hasPrefix(prefix) && !addedIds.isEmpty {
                 let groupId = String(key.dropFirst(prefix.count))
                 guard !existingGroupIds.contains(groupId) else { continue }
-                let resolved = addedIds.filter { !allPresentIds.contains($0) }.compactMap { canonical[$0] }
+                let resolved = addedIds.filter { !allPresentIds.contains($0) }.compactMap(template)
                 guard !resolved.isEmpty else { continue }
                 for ex in resolved { allPresentIds.insert(ex.id) }
                 extraGroups.append(ExerciseGroup(
@@ -353,6 +368,7 @@ public final class WorkoutEngine: @unchecked Sendable {
                     if let reps = ov.reps { copy.reps = reps }
                     if let enabled = ov.enabled { copy.enabled = enabled }
                     if let rps = ov.repsPerSet { copy.repsPerSet = rps }
+                    if let ss = ov.supersetGroupId { copy.supersetGroupId = ss }
                     return copy
                 }
                 return ExerciseGroup(id: group.id, title: group.title, exercises: exercises)

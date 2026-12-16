@@ -57,6 +57,15 @@ public final class NutritionEngine: @unchecked Sendable {
         return matches
     }
 
+    // Quick-add helpers (see QuickAddSupport.swift)
+    var seedLoaderFoods: [CatalogFoodItem] { seedLoader.foodCatalog }
+
+    func regularFoods(username: String) -> [CatalogFoodItem] {
+        let learned = readJSON([CatalogFoodItem].self, baseKey: SyncKeys.learnedFoods, username: username) ?? []
+        var seen = Set<String>()
+        return (seedLoader.foodCatalog + learned).filter { $0.category != .supplement && seen.insert($0.id).inserted }
+    }
+
     // MARK: - Meal Visibility
 
     public func getAppSettings(username: String) -> AppSettings {
@@ -171,7 +180,7 @@ public final class NutritionEngine: @unchecked Sendable {
 
     public func getCalorieTarget(username: String, date: Date = Date(), todayISO: String? = nil) -> Double? {
         let mode = store.get(SyncKeys.scoped(SyncKeys.dailyCalorieTargetMode, username: username))
-        if mode == "split" {
+        if mode == "split" || mode == "dual" {
             let key = isWorkoutDay(username: username, date: date, todayISO: todayISO)
                 ? SyncKeys.dailyCalorieTargetTraining
                 : SyncKeys.dailyCalorieTargetRest
@@ -193,22 +202,50 @@ public final class NutritionEngine: @unchecked Sendable {
         return Int(log.first(where: { $0.date == dateISO })?.value ?? 0)
     }
 
+    public static let defaultWaterGoal = 8
+    public static let minWaterGoal = 4
+    public static let maxWaterGoal = 16
+
+    /// Port of `getWaterGoal`: unset/invalid -> 8, otherwise clamped to 4...16.
     public func getWaterGoal(username: String) -> Int {
-        if let raw = store.get(SyncKeys.scoped(SyncKeys.waterGoal, username: username)),
-           let val = Int(raw), val > 0 {
-            return val
+        guard let raw = store.get(SyncKeys.scoped(SyncKeys.waterGoal, username: username)),
+              let val = Double(raw), val.isFinite, val > 0 else {
+            return Self.defaultWaterGoal
         }
-        return 8
+        return min(Self.maxWaterGoal, max(Self.minWaterGoal, Int(val.rounded())))
     }
 
+    /// Port of `setWaterGoal`: rounds and clamps to 4...16, stored as a number string.
+    public func setWaterGoal(_ goal: Int, username: String) {
+        let clamped = min(Self.maxWaterGoal, max(Self.minWaterGoal, goal))
+        store.set(SyncKeys.scoped(SyncKeys.waterGoal, username: username), value: String(clamped))
+        onUserMutation(username, SyncKeys.waterGoal)
+    }
+
+    /// Port of `logGlasses(count)`: adds `max(0, round(count))` to the day's total.
+    public func logGlasses(_ count: Int, dateISO: String = DateUtility.todayLocalISO(), username: String) {
+        let added = max(0, count)
+        setWaterEntry(dateISO: dateISO, value: Double(getWaterGlasses(dateISO: dateISO, username: username) + added), username: username)
+    }
+
+    /// Port of `setTodayGlasses(count)`: sets the day's total outright (never negative).
+    public func setGlasses(_ count: Int, dateISO: String = DateUtility.todayLocalISO(), username: String) {
+        setWaterEntry(dateISO: dateISO, value: Double(max(0, count)), username: username)
+    }
+
+    /// Relative adjust (negative allowed, floored at 0); web equivalent is `setTodayGlasses`.
     public func logWater(deltaGlasses: Int, dateISO: String = DateUtility.todayLocalISO(), username: String) {
+        let current = getWaterGlasses(dateISO: dateISO, username: username)
+        setWaterEntry(dateISO: dateISO, value: Double(max(0, current + deltaGlasses)), username: username)
+    }
+
+    private func setWaterEntry(dateISO: String, value: Double, username: String) {
         var log = readJSON([DailyMetricEntry].self, baseKey: SyncKeys.waterLog, username: username) ?? []
-        let now = DateUtility.nowUTCISO8601()
+        let entry = DailyMetricEntry(date: dateISO, value: value, at: DateUtility.nowUTCISO8601())
         if let idx = log.firstIndex(where: { $0.date == dateISO }) {
-            let nextVal = max(0, log[idx].value + Double(deltaGlasses))
-            log[idx] = DailyMetricEntry(date: dateISO, value: nextVal, at: now)
+            log[idx] = entry
         } else {
-            log.append(DailyMetricEntry(date: dateISO, value: Double(max(0, deltaGlasses)), at: now))
+            log.append(entry)
         }
         writeJSON(log, baseKey: SyncKeys.waterLog, username: username)
     }

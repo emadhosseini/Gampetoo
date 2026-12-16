@@ -302,6 +302,52 @@ public final class SupabaseService: @unchecked Sendable {
         signOut()
     }
 
+    // MARK: - Push tokens (`public.device_push_tokens`, see supabase/push_notifications.sql)
+
+    /// Port of `syncPushTokenToSupabase`: upserts `(user_id, token, platform: "ios", updated_at)` on `user_id,token`.
+    /// Silently returns when not signed in; throws on transport/HTTP failure (callers ignore, like the web).
+    public func upsertPushToken(_ token: String) async throws {
+        guard let config else { throw SupabaseError.notConfigured }
+        let session = try await validAccessToken()
+        var comps = URLComponents(url: config.url.appendingPathComponent("rest/v1/device_push_tokens"), resolvingAgainstBaseURL: false)!
+        comps.queryItems = [URLQueryItem(name: "on_conflict", value: "user_id,token")]
+        let row: [String: Any] = [
+            "user_id": session.userId,
+            "token": token,
+            "platform": "ios",
+            "updated_at": DateUtility.nowUTCISO8601(),
+        ]
+        let (_, response) = try await performJSONRequest(
+            url: comps.url!, method: "POST", body: row, token: session.accessToken,
+            extraHeaders: ["Prefer": "resolution=merge-duplicates,return=minimal"]
+        )
+        guard (200...299).contains(response.statusCode) else {
+            throw SupabaseError.server("ثبت توکن پوش انجام نشد (\(response.statusCode)).")
+        }
+    }
+
+    /// Port of `sendTestPushNotification`'s edge-function call (`send-push` with `{ selfTest: true }`).
+    public func sendTestPush() async -> (ok: Bool, message: String) {
+        guard let config else { return (false, "اتصال به سرور فعال نیست.") }
+        guard let session = try? await validAccessToken() else { return (false, "اتصال به سرور فعال نیست.") }
+        let url = config.url.appendingPathComponent("functions/v1/send-push")
+        guard let (data, response) = try? await performJSONRequest(
+            url: url, method: "POST", body: ["selfTest": true], token: session.accessToken
+        ) else {
+            return (false, "تابع send-push روی Supabase دیپلوی نشده یا تنظیمات APNs کامل نیست.")
+        }
+        let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+        guard (200...299).contains(response.statusCode) else {
+            if let msg = obj?["error"] as? String { return (false, msg) }
+            return (false, "تابع send-push روی Supabase دیپلوی نشده یا تنظیمات APNs کامل نیست.")
+        }
+        if let msg = obj?["error"] as? String { return (false, msg) }
+        if let sent = (obj?["sent"] as? NSNumber)?.intValue, sent > 0 {
+            return (true, "پوش تستی با موفقیت ارسال شد ✅")
+        }
+        return (false, "ارسال پوش توسط APNs پذیرفته نشد.")
+    }
+
     // MARK: - HTTP Helpers
 
     private func performJSONRequest(

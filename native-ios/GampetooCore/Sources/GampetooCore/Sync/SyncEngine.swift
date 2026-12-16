@@ -28,6 +28,16 @@ public actor SyncEngine {
     private func lastSyncedKey(_ u: String) -> String { "gampetoo-last-synced-at:\(u)" }
     private func pendingKey(_ u: String) -> String { "gampetoo-sync-pending:\(u)" }
 
+    /// Port of `resetSyncMarkers`: drops the pending push and every per-user sync bookkeeping key.
+    public func resetSyncMarkers(username: String) {
+        pushTask?.cancel()
+        pushTask = nil
+        store.remove(keyTimesKey(username))
+        store.remove(dirtyKeysKey(username))
+        store.remove(lastSyncedKey(username))
+        store.remove(pendingKey(username))
+    }
+
     public func markLocalChange(username: String, baseKey: String, nowUTC: String = DateUtility.nowUTCISO8601()) {
         var times = readKeyTimes(username)
         times[baseKey] = nowUTC

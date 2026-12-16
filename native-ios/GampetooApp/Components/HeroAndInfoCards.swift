@@ -1,55 +1,31 @@
 import SwiftUI
 import GampetooCore
 
-/// Exact match to `src/components/Header.tsx` + SideMenu avatar trigger.
+/// Port of `src/components/Header.tsx`:
+/// `px-6 pt-8 pb-10 text-center` — "سلام {name}" (text-sm) over an h1 (text-3xl bold, mt-2).
 public struct GampetooHeader: View {
     public let userName: String
-    public let gender: Gender?
-    public let isSyncing: Bool
-    public let onMenuTap: () -> Void
 
     public var body: some View {
-        ZStack(alignment: .topLeading) {
-            VStack(spacing: 8) {
-                Text(userName.isEmpty ? "سلام" : "سلام \(userName)")
-                    .font(GampetooFont.font(size: 14, weight: .regular))
-                    .foregroundStyle(Color.white.opacity(0.92))
+        VStack(spacing: 8) {
+            Text("سلام \(userName)")
+                .font(GampetooFont.font(size: 14))
+                .foregroundStyle(.white)
 
-                Text("امروز چه برنامه‌ای داری؟")
-                    .font(GampetooFont.font(size: 28, weight: .bold))
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.top, 24)
-            .padding(.bottom, 28)
-
-            Button {
-                GampetooHaptics.light()
-                onMenuTap()
-            } label: {
-                ZStack {
-                    BundleAssetImage(CharacterIcons.avatarIconName(gender: gender), ext: "webp")
-                        .scaledToFit()
-                        .frame(width: 34, height: 34)
-                        .clipShape(Circle())
-                    if isSyncing {
-                        ProgressView()
-                            .tint(GampetooColors.avocadoYellow)
-                            .scaleEffect(0.7)
-                    }
-                }
-                .frame(width: 42, height: 42)
-                .gampetooGlassChip(cornerRadius: 21)
-            }
-            .buttonStyle(.plain)
-            .padding(.top, 12)
+            Text("امروز چه برنامه‌ای داری؟")
+                .font(GampetooFont.font(size: 30, weight: .bold))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
         }
-        .padding(.horizontal, 20)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 24)
+        .padding(.top, 32)
+        .padding(.bottom, 40)
     }
 }
 
-/// Exact match to `src/components/HeroCard.tsx`.
+/// Port of `src/components/HeroCard.tsx`:
+/// `glass-panel rounded-[32px] p-8 text-center`; icon 128pt at mt-6, h2 text-3xl bold mt-5, description text-sm leading-7 mt-4.
 public struct GampetooHeroCard: View {
     public let title: String?
     public let emoji: String
@@ -68,45 +44,47 @@ public struct GampetooHeroCard: View {
             VStack(spacing: 0) {
                 if let title, !title.isEmpty {
                     Text(title)
-                        .font(GampetooFont.font(size: 14, weight: .medium))
-                        .foregroundStyle(Color.white.opacity(0.92))
+                        .font(GampetooFont.font(size: 14))
+                        .foregroundStyle(.white)
                 }
 
                 if let iconName {
                     BundleAssetImage(iconName, ext: "webp")
                         .scaledToFit()
                         .frame(width: 128, height: 128)
-                        .padding(.top, 22)
+                        .padding(.top, 24)
                 } else {
                     Text(emoji)
-                        .font(.system(size: 56))
-                        .padding(.top, 22)
+                        .font(.system(size: 60))
+                        .padding(.top, 24)
                 }
 
                 Text(status)
-                    .font(GampetooFont.font(size: 28, weight: .bold))
+                    .font(GampetooFont.font(size: 30, weight: .bold))
                     .foregroundStyle(.white)
-                    .padding(.top, 18)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 20)
 
                 if let description, !description.isEmpty {
                     Text(description)
-                        .font(GampetooFont.font(size: 14, weight: .regular))
-                        .foregroundStyle(Color.white.opacity(0.88))
+                        .font(GampetooFont.font(size: 14))
+                        .lineSpacing(10)
+                        .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
-                        .padding(.top, 12)
+                        .padding(.top, 16)
                 }
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 30)
-            .padding(.horizontal, 24)
+            .padding(32)
             .gampetooGlassPanel(cornerRadius: 32)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GampetooPressScaleStyle())
         .disabled(onTap == nil)
     }
 }
 
-/// Exact match to `src/components/InfoCard.tsx`.
+/// Port of `src/components/InfoCard.tsx`:
+/// `glass-panel rounded-3xl p-6 text-center`; icon text-3xl mb-4, title text-sm, value text-xl semibold mt-2.
 public struct GampetooInfoCard: View {
     public let systemImage: String
     public let title: String
@@ -116,23 +94,24 @@ public struct GampetooInfoCard: View {
     public var body: some View {
         VStack(spacing: 0) {
             Image(systemName: systemImage)
-                .font(.system(size: 26, weight: .medium))
+                .font(.system(size: 28, weight: .regular))
                 .foregroundStyle(accentColor)
-                .padding(.bottom, 14)
+                .frame(height: 36)
+                .padding(.bottom, 16)
 
             Text(title)
-                .font(GampetooFont.font(size: 13.5, weight: .regular))
-                .foregroundStyle(Color.white.opacity(0.88))
+                .font(GampetooFont.font(size: 14))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
 
             Text(value)
-                .font(GampetooFont.font(size: 18, weight: .semibold))
+                .font(GampetooFont.font(size: 20, weight: .semibold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
                 .padding(.top, 8)
         }
-        .frame(maxWidth: .infinity, minHeight: 140)
-        .padding(.vertical, 20)
-        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity)
+        .padding(24)
         .gampetooGlassPanel(cornerRadius: 24)
     }
 }

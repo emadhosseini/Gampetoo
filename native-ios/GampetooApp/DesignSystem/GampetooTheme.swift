@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import CoreText
 import GampetooCore
 
 // MARK: - Brand Color Palette (exact match to src/index.css @theme)
@@ -28,20 +29,28 @@ public enum GampetooColors {
 // MARK: - Typography Helper (Vazirmatn if bundled, graceful SF Arabic fallback)
 
 public enum GampetooFont {
+    private static let registered: Bool = {
+        for name in ["Vazirmatn-Regular", "Vazirmatn-Medium", "Vazirmatn-Bold"] {
+            let url = Bundle.main.url(forResource: name, withExtension: "ttf", subdirectory: "Fonts")
+                ?? Bundle.main.url(forResource: name, withExtension: "ttf")
+            if let url { CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil) }
+        }
+        return true
+    }()
+
+    /// Call once at launch so the first frame already renders Vazirmatn.
+    public static func registerBundledFonts() { _ = registered }
+
+    /// The web only loads Vazirmatn 400/500/700, so CSS maps semibold (600) to 700.
     public static func font(size: CGFloat, weight: Font.Weight = .regular) -> Font {
+        _ = registered
         let name: String
         switch weight {
-        case .bold, .heavy, .black:
-            name = "Vazirmatn-Bold"
-        case .semibold, .medium:
-            name = "Vazirmatn-Medium"
-        default:
-            name = "Vazirmatn-Regular"
+        case .bold, .heavy, .black, .semibold: name = "Vazirmatn-Bold"
+        case .medium: name = "Vazirmatn-Medium"
+        default: name = "Vazirmatn-Regular"
         }
-        if UIFont(name: name, size: size) != nil {
-            return .custom(name, size: size)
-        }
-        return .system(size: size, weight: weight, design: .rounded)
+        return .custom(name, size: size)
     }
 }
 
@@ -149,34 +158,49 @@ public struct GampetooMeshBackground: View {
 
 // MARK: - iOS Dark Liquid Glass View Modifiers (exact match to src/index.css)
 
+// MARK: - Glass recipes — exact ports of `[data-platform="ios"]` rules in src/index.css.
+
+/// An inset hairline along the top edge (CSS `inset 0 0.75px 0 0 rgb(255 255 255 / a)`).
+private struct TopSpecular: View {
+    let radius: CGFloat
+    let alpha: Double
+    let width: CGFloat
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: radius, style: .continuous)
+            .strokeBorder(
+                LinearGradient(
+                    stops: [
+                        .init(color: Color.white.opacity(alpha), location: 0),
+                        .init(color: Color.white.opacity(alpha * 0.0), location: 0.28),
+                    ],
+                    startPoint: .top, endPoint: .bottom
+                ),
+                lineWidth: width
+            )
+    }
+}
+
+/// `.glass-panel` (iOS): 16% black, 0.5pt rim white 14%, top specular 24%, `0 12px 32px -14px` shadow.
 public struct GampetooGlassPanelModifier: ViewModifier {
     let cornerRadius: CGFloat
 
     public func body(content: Content) -> some View {
         content
             .background(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(Color.black.opacity(0.14))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                            .strokeBorder(
-                                LinearGradient(
-                                    colors: [
-                                        Color(white: 219 / 255.0).opacity(0.35),
-                                        Color(white: 219 / 255.0).opacity(0.22),
-                                        Color(white: 219 / 255.0).opacity(0.12),
-                                    ],
-                                    startPoint: .top,
-                                    endPoint: .bottom
-                                ),
-                                lineWidth: 0.75
-                            )
-                    )
-                    .shadow(color: Color.black.opacity(0.45), radius: 16, x: 0, y: 10)
+                ZStack {
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .fill(Color.black.opacity(0.16))
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.14), lineWidth: 0.5)
+                    TopSpecular(radius: cornerRadius, alpha: 0.24, width: 0.75)
+                }
+                .shadow(color: Color.black.opacity(0.52), radius: 16, x: 0, y: 8)
             )
     }
 }
 
+/// `.glass-chip` (iOS): 18% black, rim white 12%, top specular 18%; optional status ring (protein tile).
 public struct GampetooGlassChipModifier: ViewModifier {
     let cornerRadius: CGFloat
     let ringColor: Color?
@@ -184,41 +208,113 @@ public struct GampetooGlassChipModifier: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .background(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(Color.black.opacity(0.10))
-                    .overlay(
+                ZStack {
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .fill(Color.black.opacity(0.18))
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.12), lineWidth: 0.5)
+                    TopSpecular(radius: cornerRadius, alpha: 0.18, width: 0.5)
+                    if let ringColor {
                         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                            .strokeBorder(
-                                ringColor?.opacity(0.82) ?? Color(white: 219 / 255.0).opacity(0.20),
-                                lineWidth: ringColor != nil ? 1.5 : 0.5
-                            )
-                    )
-                    .shadow(color: ringColor?.opacity(0.32) ?? .clear, radius: ringColor != nil ? 8 : 0)
+                            .strokeBorder(ringColor.opacity(0.70), lineWidth: 2)
+                    }
+                }
             )
     }
 }
 
+/// `.glass-action` (iOS): white 11%, rim white 22%, top specular 36%.
 public struct GampetooGlassActionModifier: ViewModifier {
     let cornerRadius: CGFloat
 
     public func body(content: Content) -> some View {
         content
             .background(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(Color.white.opacity(0.11))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                            .strokeBorder(
-                                LinearGradient(
-                                    colors: [Color.white.opacity(0.36), Color.white.opacity(0.14)],
-                                    startPoint: .top,
-                                    endPoint: .bottom
-                                ),
-                                lineWidth: 0.75
-                            )
-                    )
-                    .shadow(color: Color.black.opacity(0.48), radius: 12, x: 0, y: 8)
+                ZStack {
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .fill(Color.white.opacity(0.11))
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.22), lineWidth: 0.5)
+                    TopSpecular(radius: cornerRadius, alpha: 0.36, width: 0.75)
+                }
+                .shadow(color: Color.black.opacity(0.58), radius: 12, x: 0, y: 6)
             )
+    }
+}
+
+/// `.selector-pill` (iOS): 22% black, rim white 14%.
+public struct GampetooSelectorPillModifier: ViewModifier {
+    let cornerRadius: CGFloat
+    public func body(content: Content) -> some View {
+        content.background(
+            ZStack {
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous).fill(Color.black.opacity(0.22))
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous).strokeBorder(Color.white.opacity(0.14), lineWidth: 0.5)
+                TopSpecular(radius: cornerRadius, alpha: 0.20, width: 0.5)
+            }
+        )
+    }
+}
+
+/// `.ios-inset-group`: 26% black, rim white 11%.
+public struct GampetooInsetGroupModifier: ViewModifier {
+    let cornerRadius: CGFloat
+    public func body(content: Content) -> some View {
+        content.background(
+            ZStack {
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous).fill(Color.black.opacity(0.26))
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous).strokeBorder(Color.white.opacity(0.11), lineWidth: 0.5)
+            }
+        )
+    }
+}
+
+/// Refractive navigation-layer glass: `.ios-glass-dock/orb/popover/sidebar` (blur + tint + specular rim).
+public struct GampetooNavGlassModifier: ViewModifier {
+    public enum Kind { case dock, orb, popover, sidebar }
+    let kind: Kind
+    let shape: AnyShape
+
+    private var tint: Color {
+        switch kind {
+        case .dock: return Color(red: 8/255, green: 20/255, blue: 11/255).opacity(0.56)
+        case .orb: return Color(red: 10/255, green: 26/255, blue: 14/255).opacity(0.58)
+        case .popover: return Color(red: 10/255, green: 24/255, blue: 13/255).opacity(0.76)
+        case .sidebar: return Color(red: 9/255, green: 22/255, blue: 12/255).opacity(0.72)
+        }
+    }
+    private var specular: Double { kind == .orb ? 0.32 : 0.26 }
+    private var rim: Double { kind == .sidebar ? 0.20 : (kind == .orb ? 0.22 : 0.18) }
+    private var shadowAlpha: Double { kind == .popover ? 0.74 : (kind == .sidebar ? 0.65 : 0.64) }
+    private var shadowRadius: CGFloat { kind == .popover ? 28 : 17 }
+
+    public func body(content: Content) -> some View {
+        content.background(
+            ZStack {
+                shape.fill(.ultraThinMaterial)
+                shape.fill(tint)
+                shape.stroke(Color.white.opacity(rim), lineWidth: 0.5)
+                shape.stroke(
+                    LinearGradient(
+                        stops: [.init(color: .white.opacity(specular), location: 0),
+                                .init(color: .white.opacity(0), location: 0.3)],
+                        startPoint: .top, endPoint: .bottom),
+                    lineWidth: 1)
+            }
+            .shadow(color: .black.opacity(shadowAlpha), radius: shadowRadius, x: 0, y: kind == .popover ? 14 : 8)
+        )
+    }
+}
+
+/// `.glass-tap` / `:active` — scale(0.965) with the web's springy easing.
+public struct GampetooPressScaleStyle: ButtonStyle {
+    public var scale: CGFloat
+    public init(scale: CGFloat = 0.965) { self.scale = scale }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? scale : 1)
+            .animation(.spring(response: 0.26, dampingFraction: 0.6), value: configuration.isPressed)
     }
 }
 
@@ -233,5 +329,17 @@ public extension View {
 
     func gampetooGlassAction(cornerRadius: CGFloat = 20) -> some View {
         modifier(GampetooGlassActionModifier(cornerRadius: cornerRadius))
+    }
+
+    func gampetooSelectorPill(cornerRadius: CGFloat = 16) -> some View {
+        modifier(GampetooSelectorPillModifier(cornerRadius: cornerRadius))
+    }
+
+    func gampetooInsetGroup(cornerRadius: CGFloat = 20) -> some View {
+        modifier(GampetooInsetGroupModifier(cornerRadius: cornerRadius))
+    }
+
+    func gampetooNavGlass(_ kind: GampetooNavGlassModifier.Kind, shape: some Shape) -> some View {
+        modifier(GampetooNavGlassModifier(kind: kind, shape: AnyShape(shape)))
     }
 }

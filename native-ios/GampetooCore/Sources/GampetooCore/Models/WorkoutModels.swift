@@ -95,12 +95,14 @@ public struct ExerciseOverride: Codable, Sendable, Equatable {
     public var reps: Int?
     public var enabled: Bool?
     public var repsPerSet: [Int]?
+    public var supersetGroupId: String?
 
-    public init(sets: Int? = nil, reps: Int? = nil, enabled: Bool? = nil, repsPerSet: [Int]? = nil) {
+    public init(sets: Int? = nil, reps: Int? = nil, enabled: Bool? = nil, repsPerSet: [Int]? = nil, supersetGroupId: String? = nil) {
         self.sets = sets
         self.reps = reps
         self.enabled = enabled
         self.repsPerSet = repsPerSet
+        self.supersetGroupId = supersetGroupId
     }
 }
 

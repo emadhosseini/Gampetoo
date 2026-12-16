@@ -19,10 +19,16 @@ public struct RootShellView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var activeTab: MainTab = .home
+    /// Sub-pages (progress details, profile) stacked over the active tab.
+    @State private var router = GampetooRouter()
     @State private var quickAddOpen = false
     @State private var menuOpen = false
-    @State private var activeMenuDestination: SideMenuDestination?
-    @State private var quickMealSlot: MealSlot?
+    @State private var settingsOpen = false
+    @State private var setupPending = false
+    @State private var quickFoodOpen = false
+    @State private var weightOpen = false
+    @State private var waterOpen = false
+    @State private var activityOpen = false
 
     private let mainTabs: [LiquidTabItem<MainTab>] = [
         LiquidTabItem(id: .home, title: "خانه", systemImage: "house.fill"),
@@ -33,26 +39,38 @@ public struct RootShellView: View {
 
     public var body: some View {
         Group {
-            if !store.isSignedIn {
-                AuthSetupView()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                RightEdgeSideMenuContainer(
-                    isOpen: $menuOpen,
-                    onSelectDestination: { dest in
-                        activeMenuDestination = dest
+            // `setupPending` keeps the setup page mounted after `currentUsername` is set, until the post-login
+            // sync has finished and it calls `onAuthenticated`.
+            if !store.isSignedIn || setupPending {
+                SetupProgramPageView(onAuthenticated: { setupPending = false })
+                    .onAppear {
+                        setupPending = true
+                        resetNavigation()
                     }
-                ) {
-                    signedInShell
-                }
+            } else {
+                signedInRoot
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(GampetooMeshBackground())
         .preferredColorScheme(.dark)
         .environment(\.layoutDirection, .rightToLeft)
+        .task {
+            let notifications = GampetooNotifications.shared
+            notifications.applySavedPrefs(store: store)
+            notifications.clearDelivered()
+            syncHealthIfEnabled()
+            let prefs = notifications.prefs(store: store)
+            _ = await notifications.syncDailyReminders(prefs)
+            if prefs.pushEnabled { _ = await notifications.registerForPush() }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
+                GampetooNotifications.shared.clearDelivered()
+                syncHealthIfEnabled()
+                Task {
+                    await GampetooNotifications.shared.syncPushToken(store: store)
+                }
                 Task {
                     await store.syncNow()
                     pushWidgetSnapshot()
@@ -64,47 +82,83 @@ public struct RootShellView: View {
         .onChange(of: store.revision) { _, _ in
             pushWidgetSnapshot()
         }
-        .sheet(item: $activeMenuDestination) { dest in
-            switch dest {
-            case .workoutLibrary:
-                WorkoutLibraryView()
-                    .environment(store)
-            case .programBuilder:
-                ProgramBuilderView()
-                    .environment(store)
-            case .nutritionEditor:
-                NutritionPlanEditorView()
-                    .environment(store)
-            case .settings:
-                SettingsModalView()
-                    .environment(store)
-            }
+    }
+
+    private var signedInRoot: some View {
+        GampetooSideMenuContainer(
+            isOpen: $menuOpen,
+            onNavigate: { route in
+                quickAddOpen = false
+                switch route {
+                case .workoutLibrary: router.push(.workoutLibrary(nil))
+                case .programBuilder: router.push(.programBuilder)
+                case .nutritionPlans: router.push(.nutritionPlans)
+                case .profile: router.push(.profile)
+                }
+            },
+            onOpenSettings: {
+                menuOpen = false
+                settingsOpen = true
+            },
+            showsMenuButton: router.current == nil && activeTab == .home,
+            currentRoute: router.current?.menuRoute
+        ) {
+            // One host around pages + dock, so page modals render above the dock.
+            signedInShell
+                .gampetooModalHost()
         }
-        .sheet(item: $quickMealSlot) { slot in
-            AddFoodSheetView(mealSlot: slot, dateISO: DateUtility.todayLocalISO())
-                .environment(store)
+        .quickAddMealFlow(trigger: $quickFoodOpen)
+        .overlay { WeightLogSheet(isPresented: $weightOpen, onSaved: { router.push(.weight) }) }
+        .overlay {
+            WaterLogSheet(isPresented: $waterOpen, onLogged: {
+                router.popToRoot()
+                activeTab = .progress
+            })
         }
+        .overlay { ActivityLogSheet(isPresented: $activityOpen, onLogged: { router.push(.activity) }) }
+        .gampetooModal(isPresented: $settingsOpen) {
+            GampetooSettingsPopup(onReset: resetNavigation) { settingsOpen = false }
+        }
+        .whatsNewNotifier()
+    }
+
+    private func resetNavigation() {
+        router.popToRoot()
+        activeTab = .home
+        menuOpen = false
+        settingsOpen = false
+        quickAddOpen = false
+    }
+
+    private func syncHealthIfEnabled() {
+        guard GampetooHealthManager.shared.isHealthKitEnabled(store: store) else { return }
+        Task { _ = await GampetooHealthManager.shared.syncFromAppleHealth(store: store) }
     }
 
     private var signedInShell: some View {
         ZStack(alignment: .bottom) {
             Group {
+                if let route = router.current {
+                    GampetooRouteView(route: route, router: router, onGoHome: {
+                        router.popToRoot()
+                        activeTab = .home
+                    })
+                } else {
                 switch activeTab {
                 case .home:
-                    HomeView(
-                        onOpenWorkout: { activeTab = .training },
-                        onOpenMenu: {
-                            withAnimation(.spring(response: 0.30, dampingFraction: 0.84)) {
-                                menuOpen = true
-                            }
-                        }
-                    )
+                    HomeView(onOpenProgram: { router.push(.programBuilder) })
                 case .training:
-                    TrainingTabView()
+                    TrainingTabView(onOpenWorkoutLibrary: { type in
+                        router.push(.workoutLibrary(type))
+                    })
                 case .nutrition:
-                    NutritionTabView()
+                    NutritionTabView(
+                        onEditPlan: { router.push(.nutritionPlan($0, startWithImport: false)) },
+                        onOpenNutritionSettings: { router.push(.nutritionPlans) },
+                        onImportText: { router.push(.nutritionPlan($0, startWithImport: true)) })
                 case .progress:
-                    ProgressTabView()
+                    ProgressTabView(router: router)
+                }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -124,23 +178,18 @@ public struct RootShellView: View {
             VStack(spacing: 12) {
                 if quickAddOpen {
                     IosQuickAddPopover(actions: [
-                        .init(title: "ثبت وعده", emoji: "🍽️") {
-                            quickAddOpen = false
-                            quickMealSlot = SeedDataLoader.shared.mealSlots.first ?? MealSlot.dailyModeSlot
-                        },
-                        .init(title: "ثبت آب (+۱)", emoji: "💧") {
-                            quickAddOpen = false
-                            store.logWater(1)
-                            GampetooHaptics.success()
-                        },
-                        .init(title: "تقویم تمرینی", emoji: "🗓️") {
-                            quickAddOpen = false
-                            activeMenuDestination = .programBuilder
-                        },
-                        .init(title: "تنظیمات", emoji: "⚙️") {
-                            quickAddOpen = false
-                            activeMenuDestination = .settings
-                        },
+                        .init(title: "افزودن غذا", emoji: "🍽️", action: {
+                            closeQuickAdd(); quickFoodOpen = true
+                        }),
+                        .init(title: "ثبت وزن", emoji: "", customIcon: AnyView(QuickAddScaleIcon()), action: {
+                            closeQuickAdd(); weightOpen = true
+                        }),
+                        .init(title: "ثبت آب", emoji: "💧", action: {
+                            closeQuickAdd(); waterOpen = true
+                        }),
+                        .init(title: "ثبت فعالیت", emoji: "🔥", action: {
+                            closeQuickAdd(); activityOpen = true
+                        }),
                     ])
                     .transition(.scale(scale: 0.88, anchor: .bottomLeading).combined(with: .opacity))
                 }
@@ -149,13 +198,18 @@ public struct RootShellView: View {
                     IosLiquidBubbleBar(
                         items: mainTabs,
                         selection: Binding(
-                            get: { activeTab },
+                            get: { router.current?.tab ?? activeTab },
                             set: { next in
                                 quickAddOpen = false
+                                router.popToRoot()
                                 activeTab = next
                             }
                         ),
-                        height: 62
+                        height: 62,
+                        onReselect: { _ in
+                            quickAddOpen = false
+                            router.popToRoot()
+                        }
                     )
 
                     IosLiquidGlassOrbButton(isOpen: quickAddOpen) {
@@ -170,26 +224,11 @@ public struct RootShellView: View {
         }
     }
 
+    private func closeQuickAdd() {
+        withAnimation(.spring(response: 0.28, dampingFraction: 0.80)) { quickAddOpen = false }
+    }
+
     private func pushWidgetSnapshot() {
-        guard store.isSignedIn, let resolved = store.todaysWorkout else { return }
-        let payload: [String: Any] = [
-            "date": DateUtility.todayLocalISO(),
-            "workoutTitle": resolved.title,
-            "workoutActivity": resolved.activity,
-            "workoutCompleted": resolved.completed,
-            "completedExercises": resolved.exercises.filter { resolved.checkedIds.contains($0.id) }.count,
-            "totalExercises": resolved.exercises.count,
-            "caloriesConsumed": store.todaysCalories,
-            "caloriesTarget": store.calorieTarget ?? 0,
-            "proteinGrams": store.todaysProtein,
-            "proteinTarget": 150,
-            "waterGlasses": store.todaysWaterGlasses,
-            "waterGoal": store.waterGoal,
-        ]
-        if let data = try? JSONSerialization.data(withJSONObject: payload),
-           let defaults = UserDefaults(suiteName: "group.com.gampetoo.app") {
-            defaults.set(data, forKey: "gampetoo_widget_snapshot_v1")
-            WidgetCenter.shared.reloadAllTimelines()
-        }
+        GampetooWidgetSnapshot.push(store: store)
     }
 }

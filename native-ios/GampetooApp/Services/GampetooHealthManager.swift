@@ -1,4 +1,5 @@
 import Foundation
+import GampetooCore
 
 #if canImport(HealthKit)
 import HealthKit
@@ -265,4 +266,98 @@ final class GampetooHealthManager {
         completion(false)
     }
     #endif
+}
+
+// MARK: - Port of src/native/healthkit.ts (enabled flag, sync into activity log, write-backs)
+
+extension GampetooHealthManager {
+    /// `isHealthKitEnabled()` — flag stored under `gampetoo-ios-healthkit-enabled` in the device KV store.
+    @MainActor
+    func isHealthKitEnabled(store: GampetooStore) -> Bool {
+        isAvailable && syncEngine(store).isEnabled()
+    }
+
+    /// `setHealthKitEnabled(_)`.
+    @MainActor
+    func setHealthKitEnabled(_ enabled: Bool, store: GampetooStore) {
+        syncEngine(store).setEnabled(enabled)
+    }
+
+    /// Today's cached summary (`getCachedHealthSummary`).
+    @MainActor
+    func cachedSummary(store: GampetooStore) -> CachedHealthSummary? {
+        syncEngine(store).cachedSummary()
+    }
+
+    /// `enableHealthKit()` — request auth, flag on, first sync.
+    @MainActor
+    func enableHealthKit(store: GampetooStore) async -> (ok: Bool, summary: CachedHealthSummary?, error: String?) {
+        guard isAvailable else { return (false, nil, "فقط در نسخه iOS در دسترس است.") }
+        let (granted, error) = await withCheckedContinuation { (c: CheckedContinuation<(Bool, String?), Never>) in
+            requestAuthorization { ok, err in c.resume(returning: (ok, err)) }
+        }
+        guard granted else {
+            setHealthKitEnabled(false, store: store)
+            return (false, nil, error ?? "دسترسی Apple Health تأیید نشد.")
+        }
+        setHealthKitEnabled(true, store: store)
+        let summary = await syncFromAppleHealth(store: store)
+        return (true, summary, nil)
+    }
+
+    /// `syncHealthKitFromAppleHealth()` — pulls today's steps / active calories and upserts the
+    /// deduplicated `apple-health:<date>` activity entry. `nil` when disabled or unavailable.
+    @MainActor
+    @discardableResult
+    func syncFromAppleHealth(store: GampetooStore) async -> CachedHealthSummary? {
+        guard isHealthKitEnabled(store: store), let username = store.currentUsername else { return nil }
+        let raw: [String: Any] = await withCheckedContinuation { c in
+            fetchTodaySummary { c.resume(returning: $0) }
+        }
+        let summary = HealthKitTodaySummary(
+            available: (raw["available"] as? Bool) ?? false,
+            steps: Self.number(raw["steps"]),
+            activeCalories: Self.number(raw["activeCalories"]),
+            waterMl: Self.number(raw["waterMl"]),
+            latestWeightKg: raw["latestWeightKg"].map { Self.number($0) }
+        )
+        let cached = syncEngine(store).apply(summary, username: username)
+        if cached != nil {
+            store.notifyMutation(baseKey: SyncKeys.activityLog)
+            store.notifyMutation(baseKey: SyncKeys.activityLogEntries)
+        }
+        return cached
+    }
+
+    /// `pushWaterToHealthKit(glasses)` (250 mL per glass).
+    @MainActor
+    func pushWater(glasses: Int, store: GampetooStore) {
+        guard isHealthKitEnabled(store: store), glasses > 0 else { return }
+        logWater(milliliters: HealthKitSyncEngine.glassesToMilliliters(Double(glasses))) { _ in }
+    }
+
+    /// `pushWeightToHealthKit(kg)`.
+    @MainActor
+    func pushWeight(kg: Double, store: GampetooStore) {
+        guard isHealthKitEnabled(store: store), kg > 0 else { return }
+        logWeight(kg: kg) { _ in }
+    }
+
+    /// `pushWorkoutToHealthKit(kind, minutes, calories, title)`; kind is "workout" or "walk".
+    @MainActor
+    func pushWorkout(kind: String, durationMinutes: Double, calories: Double, title: String, store: GampetooStore) {
+        guard isHealthKitEnabled(store: store) else { return }
+        logWorkout(kind: kind, durationMinutes: durationMinutes, activeCalories: calories, title: title) { _ in }
+    }
+
+    @MainActor
+    private func syncEngine(_ store: GampetooStore) -> HealthKitSyncEngine {
+        HealthKitSyncEngine(store: store.kvStore, activity: ActivityLogEngine(store: store.kvStore))
+    }
+
+    private static func number(_ any: Any?) -> Double {
+        if let d = any as? Double { return d }
+        if let i = any as? Int { return Double(i) }
+        return 0
+    }
 }

@@ -1,566 +1,645 @@
 import SwiftUI
 import GampetooCore
 
-private enum TrainingSubTab: String, Hashable {
+private enum TrainingSubTab: Hashable {
     case workout
     case activity
 }
 
-/// Exact iOS counterpart of `DailyProgramPage.tsx` (isNativeIos == true):
-/// Top Liquid Glass pill bar ("برنامه تمرینی" / "فعالیت") + smooth 120fps swipeable pages.
+/// Everything `WorkoutPage` derives on a render, computed once (the web recomputes it inline each render).
+private struct WorkoutPageContext {
+    var plan: TodayPlan
+    var started: Bool
+    var workout: WorkoutDefinition?
+    var exercises: [Exercise]
+    var checkedIds: Set<String>
+    var orderKey: String?
+    var ordered: [Exercise]
+    var warmupExercises: [Exercise]
+    var specializedWarmup: SpecializedWarmup?
+    var enabledWarmupGroups: [WarmupGroup]
+    var gender: Gender?
+}
+
+/// Native counterpart of `DailyProgramPage.tsx` (iOS branch) + `WorkoutPage.tsx`:
+/// pill tab bar ("برنامه تمرینی" / "فعالیت") over swipeable pages inside one vertical scroll view.
+///
+/// - `onOpenWorkoutLibrary`: web `navigate('/settings/workouts/<type>')`; receives the workout type (nil = whole library).
 public struct TrainingTabView: View {
     @Environment(GampetooStore.self) private var store
 
+    private let onOpenWorkoutLibrary: (String?) -> Void
+
+    public init(onOpenWorkoutLibrary: @escaping (String?) -> Void = { _ in }) {
+        self.onOpenWorkoutLibrary = onOpenWorkoutLibrary
+    }
+
     @State private var subTab: TrainingSubTab = .workout
-    @State private var expandedExerciseId: String?
-    @State private var warmupExpanded = false
-    @State private var restRemainingSeconds: Int = 0
-    @State private var restTotalSeconds: Int = 90
-    @State private var restExerciseName: String = ""
-    @State private var restTimerTask: Task<Void, Never>?
 
-    @State private var healthSteps: Int = 0
-    @State private var healthActiveCalories: Int = 0
-    @State private var healthAvailable: Bool = false
-
-    private let tabs: [LiquidTabItem<TrainingSubTab>] = [
-        LiquidTabItem(id: .workout, title: "برنامه تمرینی", systemImage: "dumbbell.fill"),
-        LiquidTabItem(id: .activity, title: "فعالیت", systemImage: "figure.run"),
-    ]
+    // WorkoutPage state
+    @State private var confirmOpen = false
+    @State private var resetKey = 0
+    @State private var addCaloriesToActivity = true
+    @State private var walkConfirmOpen = false
+    @State private var walkResetKey = 0
+    @State private var reorderMode = false
+    @State private var reorderList: [Exercise] = []
+    @State private var editChoiceOpen = false
+    @State private var changingPlan = false
+    @State private var warmupOpen = false
+    @State private var scheduleOpen = false
+    @State private var forgotOpen = false
+    @State private var expanded: [String: Bool] = [:]
+    @State private var exerciseOverlay: ExerciseOverlay?
+    @State private var chartExercise: Exercise?
+    @State private var chartOpen = false
+    /// Bumped after local mutations (web `forceRerender`) on top of the store's own `revision`.
+    @State private var tick = 0
 
     private var username: String { store.currentUsername ?? "" }
 
+    private var resolver: TodayPlanResolver {
+        TodayPlanResolver(
+            programEngine: store.programEngine, workoutEngine: store.workoutEngine,
+            names: WorkoutPlanNames(store: store.kvStore))
+    }
+
+    // MARK: - Body
+
     public var body: some View {
-        VStack(spacing: 12) {
-            IosLiquidBubbleBar(
-                items: tabs,
-                selection: $subTab,
-                height: 48,
-                compactHorizontal: true
-            )
-            .padding(.horizontal, 20)
-            .padding(.top, 10)
+        ScrollView(.vertical, showsIndicators: false) {
+            VStack(spacing: 0) {
+                GampetooPillTabBar(
+                    items: GampetooPillTabItem.trainingTabs(workout: TrainingSubTab.workout, activity: .activity),
+                    selection: $subTab)
 
-            TabView(selection: $subTab) {
-                workoutSubView
-                    .tag(TrainingSubTab.workout)
-                activitySubView
-                    .tag(TrainingSubTab.activity)
+                GampetooSwipeablePages(ids: [TrainingSubTab.workout, .activity], selection: $subTab) { id in
+                    switch id {
+                    case .workout: workoutPanel
+                    case .activity: ActivityTabView(scrollable: false)
+                    }
+                }
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
+            .padding(.bottom, 144) // pb-36
         }
-        .onDisappear {
-            restTimerTask?.cancel()
+        .refreshable { await store.syncNow() }
+        .gampetooModalHost() // modals declared inside pager panels centre on the screen, not the panel
+        .overlay { WeeklyScheduleSheet(isPresented: $scheduleOpen) }
+        .overlay { ForgotYesterdaySheet(isPresented: $forgotOpen, onConfirmed: forgotConfirmed) }
+        .overlay { completeSheet }
+        .overlay {
+            WalkCompleteSheet(
+                isPresented: $walkConfirmOpen,
+                onCancel: { walkConfirmOpen = false; walkResetKey += 1 },
+                onConfirm: finishWalk)
         }
-        .task {
-            refreshHealthSummary()
+        .overlay { editChoiceOverlay }
+        .overlay { ExerciseOverlayHost(overlay: $exerciseOverlay, onNoteSaved: { _ in pushExternalContexts() }) }
+        .overlay {
+            ExerciseProgressChartSheet(
+                isPresented: $chartOpen, exerciseId: chartExercise?.id ?? "", exerciseName: chartExercise?.name ?? "")
         }
     }
 
-    // MARK: - Workout Plan SubView
+    // MARK: - Context
 
-    private var workoutSubView: some View {
-        ScrollView {
-            VStack(spacing: 14) {
-                if restRemainingSeconds > 0 {
-                    restTimerBanner
-                }
-
-                if let resolved = store.todaysWorkout {
-                    workoutHeaderCard(resolved)
-
-                    if resolved.activity == "workout",
-                       let wType = resolved.workoutType,
-                       let warmup = store.workoutEngine.getWarmup(workoutType: wType, username: username) {
-                        let enabledGroups = warmup.groups.filter(\.enabled)
-                        if !enabledGroups.isEmpty {
-                            warmupCard(title: warmup.title, groups: enabledGroups)
-                        }
-                    }
-
-                    if resolved.activity == "workout" {
-                        if resolved.exercises.isEmpty {
-                            Text("برای این روز حرکت فعالی انتخاب نشده است.")
-                                .font(GampetooFont.font(size: 14, weight: .medium))
-                                .foregroundStyle(Color.white.opacity(0.75))
-                                .frame(maxWidth: .infinity)
-                                .padding(28)
-                                .gampetooGlassPanel(cornerRadius: 24)
-                        } else {
-                            ForEach(resolved.exercises) { exercise in
-                                exerciseRowCard(exercise: exercise, checked: resolved.checkedIds.contains(exercise.id))
-                            }
-                        }
-                    } else {
-                        restDayCard(completed: resolved.completed)
-                    }
-
-                    completeButton(resolved)
-                }
-            }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 132)
+    private func makeContext() -> WorkoutPageContext {
+        _ = store.revision
+        _ = tick
+        let plan = resolver.resolve(username: username)
+        let engine = store.workoutEngine
+        let session = engine.getSession(username: username)
+        let workout = plan.effectiveWorkoutType.flatMap {
+            engine.getWorkoutWithVariant(workoutType: $0, variantId: plan.effectiveVariantId, username: username)
         }
-        .refreshable {
-            await store.syncNow()
+        let exercises = (workout?.groups.flatMap(\.exercises) ?? []).filter(\.enabled)
+        let orderKey = plan.effectiveWorkoutType.map { "\($0):\(plan.effectiveVariantId ?? WorkoutVariant.defaultId)" }
+        let ordered = orderKey.map { engine.applyExerciseOrder(exercises, orderKey: $0, username: username) } ?? exercises
+        let warmupEngine = WarmupEngine(store: store.kvStore)
+        let specialized = plan.workoutType.flatMap { warmupEngine.getSpecializedWarmup(workoutType: $0, username: username) }
+        return WorkoutPageContext(
+            plan: plan,
+            started: store.programEngine.hasProgramStarted(username: username),
+            workout: workout, exercises: exercises,
+            checkedIds: Set(session.checkedExercises),
+            orderKey: orderKey, ordered: ordered,
+            warmupExercises: WarmupEngine.generalWarmupExercises(from: engine.getLibrary(username: username)),
+            specializedWarmup: specialized,
+            enabledWarmupGroups: (specialized?.groups ?? []).filter(\.enabled),
+            gender: UserBodyProfile.read(store: store.kvStore, username: username).gender)
+    }
+
+    // MARK: - Workout panel (WorkoutPage.tsx)
+
+    @ViewBuilder private var workoutPanel: some View {
+        let ctx = makeContext()
+        let plan = ctx.plan
+        Group {
+            if !ctx.started {
+                notStartedCard
+            } else if plan.showChooser(changingPlan: changingPlan) {
+                chooserScreen(ctx)
+            } else if !plan.isWorkout {
+                restDayScreen(ctx)
+            } else if ctx.workout == nil || ctx.exercises.isEmpty {
+                emptyWorkoutScreen(ctx)
+            } else {
+                workoutScreen(ctx)
+            }
+        }
+        .onChange(of: syncKey(plan), initial: true) { _, _ in pushExternalContexts() }
+    }
+
+    private func syncKey(_ plan: TodayPlan) -> String {
+        "\(plan.effectiveWorkoutType ?? "-")|\(plan.effectiveVariantId ?? "-")|\(plan.day.activity.rawValue)|\(plan.sessionCompleted)"
+    }
+
+    private func pushExternalContexts() {
+        GampetooWatchContext.push(store: store)
+        GampetooWidgetSnapshot.push(store: store)
+    }
+
+    private func pagePadding<C: View>(@ViewBuilder _ content: () -> C) -> some View {
+        content()
+            .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 20)
+    }
+
+    private func header(
+        title: String, belowTitle: String? = nil, onEdit: (() -> Void)? = nil
+    ) -> some View {
+        WorkoutHeaderView(
+            title: title, belowTitle: belowTitle, showForgotButton: true,
+            onEditWorkout: onEdit, onForgot: { forgotOpen = true }
+        ) {
+            WeeklyScheduleButton { scheduleOpen = true }
         }
     }
 
-    private func workoutHeaderCard(_ resolved: ResolvedTodaysWorkout) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(resolved.activity == "workout" ? "تمرین امروز" : "روز استراحت")
-                        .font(GampetooFont.font(size: 12.5, weight: .medium))
-                        .foregroundStyle(Color.white.opacity(0.70))
-                    Text(resolved.title)
-                        .font(GampetooFont.font(size: 24, weight: .bold))
-                        .foregroundStyle(.white)
-                }
-                Spacer()
-                if resolved.activity == "workout" && !resolved.exercises.isEmpty {
-                    let doneCount = resolved.exercises.filter { resolved.checkedIds.contains($0.id) }.count
-                    Text("\(DateUtility.toPersianDigits("\(doneCount)")) / \(DateUtility.toPersianDigits("\(resolved.exercises.count)"))")
-                        .font(GampetooFont.font(size: 14, weight: .bold))
-                        .foregroundStyle(GampetooColors.avocadoYellow)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .gampetooGlassChip(cornerRadius: 14)
-                }
-            }
-
-            if resolved.availableVariantIds.count >= 2, let workoutType = resolved.workoutType {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(resolved.availableVariantIds, id: \.self) { vid in
-                            let label: String = vid == WorkoutVariant.defaultId
-                                ? "برنامه پیش‌فرض"
-                                : (store.workoutEngine.getVariant(id: vid, username: username)?.name ?? "برنامه")
-                            let selected = (resolved.variantId ?? WorkoutVariant.defaultId) == vid
-                            Button {
-                                GampetooHaptics.selection()
-                                store.workoutEngine.setSelectedVariant(vid, username: username)
-                            } label: {
-                                Text(label)
-                                    .font(GampetooFont.font(size: 12.5, weight: selected ? .bold : .medium))
-                                    .foregroundStyle(selected ? GampetooColors.avocadoYellow : Color.white.opacity(0.8))
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 7)
-                                    .gampetooGlassChip(
-                                        cornerRadius: 14,
-                                        ringColor: selected ? GampetooColors.avocadoYellow : nil
-                                    )
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-                }
-                .accessibilityIdentifier("variant-picker-\(workoutType)")
-            }
-        }
-        .padding(18)
-        .gampetooGlassPanel(cornerRadius: 26)
-    }
-
-    private func warmupCard(title: String, groups: [WarmupGroup]) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Button {
-                withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
-                    warmupExpanded.toggle()
-                }
-            } label: {
-                HStack {
-                    Image(systemName: "flame.fill")
-                        .foregroundStyle(GampetooColors.avocadoYellow)
-                    Text(title)
-                        .font(GampetooFont.font(size: 15, weight: .bold))
-                        .foregroundStyle(.white)
-                    Spacer()
-                    Image(systemName: warmupExpanded ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(Color.white.opacity(0.7))
-                }
-            }
-            .buttonStyle(.plain)
-
-            if warmupExpanded {
-                ForEach(groups) { group in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(group.title)
-                            .font(GampetooFont.font(size: 13, weight: .semibold))
-                            .foregroundStyle(GampetooColors.avocadoYellow.opacity(0.9))
-                        ForEach(group.exercises) { ex in
-                            Text("• \(ex.name)")
-                                .font(GampetooFont.font(size: 13, weight: .regular))
-                                .foregroundStyle(Color.white.opacity(0.85))
-                        }
-                    }
-                    .padding(.top, 4)
-                }
-            }
-        }
-        .padding(16)
-        .gampetooGlassPanel(cornerRadius: 22)
-    }
-
-    private func exerciseRowCard(exercise: Exercise, checked: Bool) -> some View {
-        let isExpanded = expandedExerciseId == exercise.id
-        let sets = currentSets(for: exercise)
-
-        return VStack(spacing: 12) {
-            HStack(spacing: 12) {
-                Button {
-                    GampetooHaptics.medium()
-                    store.toggleExercise(exercise.id)
-                } label: {
-                    Image(systemName: checked ? "checkmark.circle.fill" : "circle")
-                        .font(.system(size: 24, weight: .medium))
-                        .foregroundStyle(checked ? GampetooColors.avocadoLime : Color.white.opacity(0.45))
-                }
-                .buttonStyle(.plain)
-
-                Button {
-                    withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
-                        expandedExerciseId = isExpanded ? nil : exercise.id
-                    }
-                } label: {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(exercise.name)
-                            .font(GampetooFont.font(size: 15.5, weight: .bold))
-                            .foregroundStyle(checked ? Color.white.opacity(0.60) : .white)
-                            .strikethrough(checked, color: Color.white.opacity(0.5))
-                        if let en = exercise.nameEn, !en.isEmpty {
-                            Text(en)
-                                .font(.system(size: 11.5, weight: .regular))
-                                .foregroundStyle(Color.white.opacity(0.55))
-                        }
-                    }
-                    Spacer()
-                    let unitLabel: String = {
-                        switch exercise.unit {
-                        case .seconds: return "ثانیه"
-                        case .minutes: return "دقیقه"
-                        default: return "تکرار"
-                        }
-                    }()
-                    Text("\(DateUtility.toPersianDigits("\(exercise.sets)"))×\(DateUtility.toPersianDigits("\(exercise.reps)")) \(unitLabel)")
-                        .font(GampetooFont.font(size: 12.5, weight: .semibold))
-                        .foregroundStyle(GampetooColors.avocadoYellow)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .gampetooGlassChip(cornerRadius: 12)
-                }
-                .buttonStyle(.plain)
-            }
-
-            if isExpanded {
-                VStack(spacing: 8) {
-                    ForEach(Array(sets.enumerated()), id: \.element.id) { idx, entry in
-                        setRow(exercise: exercise, sets: sets, index: idx, entry: entry)
-                    }
-
-                    Button {
-                        GampetooHaptics.light()
-                        var next = sets
-                        let last = next.last
-                        next.append(SetEntry(
-                            id: UUID().uuidString.lowercased(),
-                            weight: last?.weight ?? 0,
-                            reps: last?.reps ?? exercise.reps,
-                            confirmed: false
-                        ))
-                        store.workoutEngine.upsertSets(for: exercise.id, sets: next, username: username)
-                    } label: {
-                        Label("افزودن ست", systemImage: "plus.circle")
-                            .font(GampetooFont.font(size: 13, weight: .semibold))
-                            .foregroundStyle(Color.white.opacity(0.85))
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 8)
-                            .gampetooGlassChip(cornerRadius: 12)
-                    }
-                    .buttonStyle(.plain)
-                }
-                .padding(.top, 4)
-            }
-        }
-        .padding(16)
-        .gampetooGlassPanel(cornerRadius: 22)
-    }
-
-    private func setRow(exercise: Exercise, sets: [SetEntry], index: Int, entry: SetEntry) -> some View {
-        HStack(spacing: 10) {
-            Text("ست \(DateUtility.toPersianDigits("\(index + 1)"))")
-                .font(GampetooFont.font(size: 12.5, weight: .semibold))
-                .foregroundStyle(Color.white.opacity(0.75))
-                .frame(width: 44, alignment: .leading)
-
-            HStack(spacing: 4) {
-                Button("-") {
-                    adjustSet(exercise: exercise, sets: sets, index: index, weightDelta: -2.5, repsDelta: 0)
-                }
-                .frame(width: 26, height: 26)
-                .gampetooGlassChip(cornerRadius: 8)
-                Text("\(DateUtility.toPersianDigits(String(format: "%g", entry.weight))) kg")
-                    .font(GampetooFont.font(size: 13, weight: .bold))
-                    .frame(minWidth: 50)
-                Button("+") {
-                    adjustSet(exercise: exercise, sets: sets, index: index, weightDelta: 2.5, repsDelta: 0)
-                }
-                .frame(width: 26, height: 26)
-                .gampetooGlassChip(cornerRadius: 8)
-            }
-            .foregroundStyle(.white)
-
-            Spacer()
-
-            HStack(spacing: 4) {
-                Button("-") {
-                    adjustSet(exercise: exercise, sets: sets, index: index, weightDelta: 0, repsDelta: -1)
-                }
-                .frame(width: 26, height: 26)
-                .gampetooGlassChip(cornerRadius: 8)
-                Text("\(DateUtility.toPersianDigits("\(entry.reps)"))")
-                    .font(GampetooFont.font(size: 13, weight: .bold))
-                    .frame(minWidth: 24)
-                Button("+") {
-                    adjustSet(exercise: exercise, sets: sets, index: index, weightDelta: 0, repsDelta: 1)
-                }
-                .frame(width: 26, height: 26)
-                .gampetooGlassChip(cornerRadius: 8)
-            }
-            .foregroundStyle(.white)
-
-            Button {
-                var next = sets
-                next[index].confirmed.toggle()
-                store.workoutEngine.upsertSets(for: exercise.id, sets: next, username: username)
-                GampetooHaptics.success()
-                if next[index].confirmed {
-                    let restSec = store.nutritionEngine.getAppSettings(username: username).restSeconds
-                    startRestTimer(seconds: restSec, exerciseName: exercise.name)
-                }
-            } label: {
-                Image(systemName: entry.confirmed ? "checkmark.circle.fill" : "checkmark.circle")
-                    .font(.system(size: 22))
-                    .foregroundStyle(entry.confirmed ? GampetooColors.avocadoLime : Color.white.opacity(0.45))
-            }
-            .buttonStyle(.plain)
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
-        .gampetooGlassChip(cornerRadius: 14, ringColor: entry.confirmed ? GampetooColors.avocadoLime : nil)
-    }
-
-    private var restTimerBanner: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "timer")
-                .font(.system(size: 20, weight: .bold))
-                .foregroundStyle(GampetooColors.avocadoYellow)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("استراحت — \(restExerciseName)")
-                    .font(GampetooFont.font(size: 12.5, weight: .medium))
-                    .foregroundStyle(Color.white.opacity(0.8))
-                let mins = restRemainingSeconds / 60
-                let secs = restRemainingSeconds % 60
-                Text(DateUtility.toPersianDigits(String(format: "%d:%02d", mins, secs)))
-                    .font(GampetooFont.font(size: 20, weight: .bold))
-                    .foregroundStyle(GampetooColors.avocadoYellow)
-            }
-            Spacer()
-            Button("+۳۰") {
-                restRemainingSeconds += 30
-                restTotalSeconds += 30
-            }
-            .font(GampetooFont.font(size: 13, weight: .bold))
-            .foregroundStyle(.white)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .gampetooGlassChip(cornerRadius: 10)
-
-            Button("بستن") {
-                restTimerTask?.cancel()
-                restRemainingSeconds = 0
-            }
-            .font(GampetooFont.font(size: 13, weight: .semibold))
-            .foregroundStyle(GampetooColors.proteinUnder)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .gampetooGlassChip(cornerRadius: 10)
-        }
-        .padding(14)
-        .gampetooGlassPanel(cornerRadius: 22)
-    }
-
-    private func restDayCard(completed: Bool) -> some View {
-        VStack(spacing: 12) {
-            Image(systemName: "figure.walk")
-                .font(.system(size: 44))
-                .foregroundStyle(GampetooColors.avocadoYellow)
-            Text("امروز روز استراحت و ریکاوری است")
-                .font(GampetooFont.font(size: 18, weight: .bold))
+    private var notStartedCard: some View {
+        pagePadding {
+            Text("امروز تمرینی نداری")
+                .font(GampetooFont.font(size: 20, weight: .bold))
                 .foregroundStyle(.white)
-            Text(completed ? "پیاده‌روی امروز ثبت شد." : "یک پیاده‌روی سبک برای ریکاوری عالیه.")
-                .font(GampetooFont.font(size: 13.5, weight: .regular))
-                .foregroundStyle(Color.white.opacity(0.78))
+                .frame(maxWidth: .infinity)
+                .padding(24)
+                .gampetooGlassPanel(cornerRadius: 24)
         }
-        .frame(maxWidth: .infinity)
-        .padding(28)
-        .gampetooGlassPanel(cornerRadius: 26)
     }
 
-    private func completeButton(_ resolved: ResolvedTodaysWorkout) -> some View {
-        Button {
-            GampetooHaptics.success()
-            store.completeTodaysWorkout()
-        } label: {
-            HStack(spacing: 8) {
-                Image(systemName: resolved.completed ? "checkmark.seal.fill" : "checkmark.circle.fill")
-                Text(resolved.completed ? "تمرین امروز تکمیل شد" : (resolved.activity == "workout" ? "تکمیل تمرین امروز" : "تکمیل پیاده‌روی امروز"))
-                    .font(GampetooFont.font(size: 16, weight: .bold))
-            }
-            .foregroundStyle(resolved.completed ? GampetooColors.avocadoLime : GampetooColors.avocadoYellow)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 16)
-            .gampetooGlassAction(cornerRadius: 22)
-        }
-        .buttonStyle(.plain)
-        .disabled(resolved.completed)
-    }
-
-    // MARK: - Activity SubView (HealthKit + Water)
-
-    private var activitySubView: some View {
-        ScrollView {
-            VStack(spacing: 14) {
-                HStack(spacing: 14) {
-                    GampetooInfoCard(
-                        systemImage: "figure.walk",
-                        title: "قدم‌های امروز",
-                        value: DateUtility.toPersianDigits("\(healthSteps)"),
-                        accentColor: GampetooColors.avocadoYellow
-                    )
-                    GampetooInfoCard(
-                        systemImage: "flame.fill",
-                        title: "کالری فعال",
-                        value: "\(DateUtility.toPersianDigits("\(healthActiveCalories)")) kcal",
-                        accentColor: .orange
-                    )
-                }
-
-                VStack(spacing: 12) {
-                    HStack {
-                        Image(systemName: "drop.fill")
-                            .foregroundStyle(.cyan)
-                        Text("آب مصرفی امروز")
-                            .font(GampetooFont.font(size: 16, weight: .bold))
-                            .foregroundStyle(.white)
-                        Spacer()
-                        Text("\(DateUtility.toPersianDigits("\(store.todaysWaterGlasses)")) از \(DateUtility.toPersianDigits("\(store.waterGoal)")) لیوان")
-                            .font(GampetooFont.font(size: 14, weight: .semibold))
-                            .foregroundStyle(.cyan)
-                    }
-                    HStack(spacing: 12) {
+    private func chooserScreen(_ ctx: WorkoutPageContext) -> some View {
+        let plan = ctx.plan
+        return pagePadding {
+            VStack(spacing: 16) {
+                header(title: plan.day.title)
+                Text("امروز کدوم برنامه رو می‌خوای انجام بدی؟")
+                    .font(GampetooFont.font(size: 16))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                VStack(spacing: 8) {
+                    ForEach(plan.chooserOptions(changingPlan: changingPlan), id: \.self) { variantId in
                         Button {
-                            GampetooHaptics.light()
-                            store.logWater(-1)
+                            store.workoutEngine.setSelectedVariant(variantId, username: username)
+                            changingPlan = false
+                            tick += 1
                         } label: {
-                            Text("−۱ لیوان")
-                                .font(GampetooFont.font(size: 14, weight: .bold))
+                            Text(resolver.planLabel(variantId: variantId, workoutType: plan.workoutType, username: username))
+                                .font(GampetooFont.font(size: 16, weight: .bold))
                                 .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity)
-                                .padding(.vertical, 12)
-                                .gampetooGlassChip(cornerRadius: 16)
+                                .padding(.vertical, 16)
+                                .gampetooSelectorPill(cornerRadius: 16)
+                                .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
-
-                        Button {
-                            GampetooHaptics.light()
-                            store.logWater(1)
-                        } label: {
-                            Text("+۱ لیوان")
-                                .font(GampetooFont.font(size: 14, weight: .bold))
-                                .foregroundStyle(GampetooColors.avocadoYellow)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 12)
-                                .gampetooGlassAction(cornerRadius: 16)
-                        }
-                        .buttonStyle(.plain)
+                        .buttonStyle(GampetooPressScaleStyle())
                     }
                 }
-                .padding(18)
+            }
+        }
+    }
+
+    private func completedCapsule(_ text: String) -> some View {
+        Text(text)
+            .font(GampetooFont.font(size: 18, weight: .semibold))
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 16)
+            .gampetooGlassPanel(cornerRadius: 30)
+            .padding(.top, 24) // mt-6
+    }
+
+    private func restDayScreen(_ ctx: WorkoutPageContext) -> some View {
+        pagePadding {
+            VStack(spacing: 24) {
+                header(title: "روز استراحت")
+
+                VStack(spacing: 12) {
+                    BundleAssetImage(CharacterIcons.walkIconName(gender: ctx.gender))
+                        .scaledToFit()
+                        .frame(width: 96, height: 96)
+                        .accessibilityHidden(true)
+                    Text("استراحت و پیاده روی سبک به مدت ۴۵ تا ۶۰ دقیقه")
+                        .font(GampetooFont.font(size: 14))
+                        .foregroundStyle(.white)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(24)
                 .gampetooGlassPanel(cornerRadius: 24)
 
-                if healthAvailable {
-                    Button {
-                        GampetooHaptics.light()
-                        GampetooHealthManager.shared.requestAuthorization { _, _ in
-                            refreshHealthSummary()
-                        }
-                    } label: {
-                        Label("همگام‌سازی با Apple Health", systemImage: "heart.fill")
-                            .font(GampetooFont.font(size: 14, weight: .bold))
-                            .foregroundStyle(.pink)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
-                            .gampetooGlassAction(cornerRadius: 20)
+                if !ctx.plan.sessionCompleted {
+                    CompleteWorkoutButtonView(label: "پیاده روی امروز رو انجام دادم 💪🏻", style: .accent) {
+                        walkConfirmOpen = true
                     }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 132)
-        }
-    }
-
-    // MARK: - Helpers
-
-    private func currentSets(for exercise: Exercise) -> [SetEntry] {
-        let existing = store.workoutEngine.getSets(for: exercise.id, username: username)
-        if !existing.isEmpty { return existing }
-        let count = max(1, exercise.repsPerSet?.count ?? exercise.sets)
-        return (0..<count).map { idx in
-            SetEntry(
-                id: "seed-\(exercise.id)-\(idx)",
-                weight: 0,
-                reps: exercise.repsPerSet?[idx] ?? exercise.reps,
-                confirmed: false
-            )
-        }
-    }
-
-    private func adjustSet(exercise: Exercise, sets: [SetEntry], index: Int, weightDelta: Double, repsDelta: Int) {
-        GampetooHaptics.selection()
-        var next = sets
-        next[index].weight = max(0, next[index].weight + weightDelta)
-        next[index].reps = max(1, next[index].reps + repsDelta)
-        store.workoutEngine.upsertSets(for: exercise.id, sets: next, username: username)
-    }
-
-    private func startRestTimer(seconds: Int, exerciseName: String) {
-        restTimerTask?.cancel()
-        restTotalSeconds = max(15, seconds)
-        restRemainingSeconds = restTotalSeconds
-        restExerciseName = exerciseName
-        restTimerTask = Task { @MainActor in
-            while restRemainingSeconds > 0 && !Task.isCancelled {
-                try? await Task.sleep(nanoseconds: 1_000_000_000)
-                guard !Task.isCancelled else { break }
-                restRemainingSeconds = max(0, restRemainingSeconds - 1)
-                if restRemainingSeconds == 0 {
-                    GampetooHaptics.success()
+                    .id(walkResetKey)
+                } else {
+                    completedCapsule("تمرین امروز رو انجام دادی☺️")
                 }
             }
         }
     }
 
-    private func refreshHealthSummary() {
-        healthAvailable = GampetooHealthManager.shared.isAvailable
-        guard healthAvailable else { return }
-        GampetooHealthManager.shared.fetchTodaySummary { summary in
-            DispatchQueue.main.async {
-                healthSteps = (summary["steps"] as? Int) ?? 0
-                healthActiveCalories = (summary["activeCalories"] as? Int) ?? 0
+    private func emptyWorkoutScreen(_ ctx: WorkoutPageContext) -> some View {
+        pagePadding {
+            VStack(spacing: 24) {
+                header(title: ctx.plan.day.title)
+
+                Text("برای این تمرین هنوز حرکتی انتخاب نشده.")
+                    .font(GampetooFont.font(size: 16))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(20) // p-2 + m-3
+                    .gampetooGlassPanel(cornerRadius: 24)
+
+                if !ctx.plan.sessionCompleted {
+                    CompleteWorkoutButtonView(label: "رفتن به کتابخانه تمرین‌ها") {
+                        onOpenWorkoutLibrary(ctx.plan.workoutType)
+                    }
+                } else {
+                    completedCapsule("تمرین امروز رو انجام دادی ☺️")
+                }
             }
+        }
+    }
+
+    // MARK: Full workout
+
+    private func workoutScreen(_ ctx: WorkoutPageContext) -> some View {
+        let plan = ctx.plan
+        let title = ctx.workout?.title ?? ""
+        let blocks = SupersetEngine.buildDisplayBlocks(ordered: ctx.ordered, checkedIds: ctx.checkedIds)
+        let checkedForSummary = ctx.exercises.filter { ctx.checkedIds.contains($0.id) }
+        let summaryCount = checkedForSummary.count
+        let summarySets = checkedForSummary.reduce(0) { $0 + $1.sets }
+
+        return pagePadding {
+            VStack(spacing: 24) {
+                header(title: title, belowTitle: plan.resolvedVariantName, onEdit: { editChoiceOpen = true })
+
+                warmupRow(ctx)
+
+                if !reorderMode {
+                    VStack(spacing: 16) {
+                        ForEach(blocks) { block in
+                            blockView(block, ctx: ctx)
+                        }
+                    }
+                    .animation(ExerciseCardView.layoutSpring, value: blocks.map(\.id))
+                } else {
+                    reorderListView(ctx)
+                    reorderButtons(ctx)
+                }
+
+                if !plan.sessionCompleted && !reorderMode {
+                    CompleteWorkoutButtonView(label: "تمرین امروز رو انجام دادم 💪🏻", style: .accent) {
+                        confirmOpen = true
+                    }
+                    .id(resetKey)
+                }
+
+                if plan.sessionCompleted {
+                    VStack(spacing: 12) {
+                        Text("تمرین امروز رو انجام دادی☺️")
+                            .font(GampetooFont.font(size: 18, weight: .semibold))
+                            .foregroundStyle(.white)
+                        Text("خلاصه تمرین امروز")
+                            .font(GampetooFont.font(size: 14))
+                            .foregroundStyle(Color.white.opacity(0.7))
+                        WorkoutSummaryView(exercises: summaryCount, sets: summarySets)
+                    }
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(20)
+                    .gampetooGlassPanel(cornerRadius: 24)
+                    .padding(.top, 24) // mt-6
+                }
+            }
+        }
+    }
+
+    private func warmupRow(_ ctx: WorkoutPageContext) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            WarmupBlockView(exercises: ctx.warmupExercises, compact: true, open: $warmupOpen)
+                .frame(maxWidth: .infinity, alignment: .top)
+            if let specialized = ctx.specializedWarmup {
+                SpecializedWarmupBlockView(
+                    title: "🎯 \(specialized.title)", groups: ctx.enabledWarmupGroups, compact: true, open: $warmupOpen)
+                    .frame(maxWidth: .infinity, alignment: .top)
+            }
+        }
+    }
+
+    private func expandedBinding(_ id: String) -> Binding<Bool> {
+        Binding(get: { expanded[id] ?? false }, set: { expanded[id] = $0 })
+    }
+
+    private func exerciseCard(
+        _ exercise: Exercise, ctx: WorkoutPageContext, nested: Bool = false, nextName: String? = nil
+    ) -> some View {
+        let workoutId = ctx.plan.effectiveWorkoutType ?? ""
+        let variantId = ctx.plan.effectiveVariantId ?? WorkoutVariant.defaultId
+        return RestAwareCard(exerciseId: exercise.id) { secondsLeft in
+            ExerciseCardView(
+                exercise: exercise,
+                checked: ctx.checkedIds.contains(exercise.id),
+                workoutId: workoutId, variantId: variantId,
+                expanded: expandedBinding(exercise.id),
+                nestedInSuperset: nested, supersetNextName: nextName,
+                onToggleChecked: { toggle(exercise) },
+                onSetLogged: { ex, _, completed, total in setLogged(ex, completed: completed, total: total, ctx: ctx) },
+                restSecondsLeft: secondsLeft,
+                onCancelRest: { RestTimerController.shared.skip(); pushExternalContexts() },
+                onEditNote: { ex in exerciseOverlay = .note(workoutId: workoutId, variantId: variantId, exercise: ex) },
+                onShowDescription: { ex in exerciseOverlay = .description(ex) },
+                onShowChart: { ex in chartExercise = ex; chartOpen = true })
+        }
+    }
+
+    @ViewBuilder private func blockView(_ block: WorkoutDisplayBlock, ctx: WorkoutPageContext) -> some View {
+        switch block {
+        case .single(let exercise, _):
+            exerciseCard(exercise, ctx: ctx)
+        case .superset(_, let members, let allChecked):
+            VStack(spacing: 8) {
+                HStack {
+                    HStack(spacing: 6) {
+                        Image(systemName: "bolt").font(.system(size: 12, weight: .semibold))
+                        Text("سوپرست · \(DateUtility.toPersianDigits(String(members.count))) حرکت")
+                            .font(GampetooFont.font(size: 11, weight: .bold))
+                    }
+                    .foregroundStyle(GampetooColors.avocadoYellow)
+                    .padding(.horizontal, 10).padding(.vertical, 2)
+                    .background(Capsule().fill(GampetooColors.avocadoYellow.opacity(0.15)))
+                    Spacer(minLength: 0)
+                    Text("پشت‌سرهم انجام بده")
+                        .font(GampetooFont.font(size: 10.5))
+                        .foregroundStyle(Color.white.opacity(0.5))
+                }
+                .padding(.horizontal, 4)
+
+                VStack(spacing: 6) {
+                    ForEach(Array(members.enumerated()), id: \.element.id) { idx, exercise in
+                        exerciseCard(
+                            exercise, ctx: ctx, nested: true,
+                            nextName: idx + 1 < members.count ? members[idx + 1].name : nil)
+                        if idx < members.count - 1 {
+                            HStack(spacing: 4) {
+                                Image(systemName: "link").font(.system(size: 10, weight: .semibold))
+                                Text("سوپرست").font(GampetooFont.font(size: 10, weight: .semibold))
+                            }
+                            .foregroundStyle(GampetooColors.avocadoYellow.opacity(0.9))
+                            .padding(.horizontal, 8).padding(.vertical, 2)
+                            .background(Capsule().fill(GampetooColors.avocadoYellow.opacity(0.12)))
+                            .padding(.vertical, 2)
+                            .frame(maxWidth: .infinity)
+                        }
+                    }
+                }
+            }
+            .padding(12)
+            .gampetooGlassPanel(cornerRadius: 24)
+            .overlay(
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .strokeBorder(GampetooColors.avocadoYellow.opacity(0.30), lineWidth: 1))
+            .opacity(allChecked ? 0.55 : 1)
+            .animation(.easeInOut(duration: 0.15), value: allChecked)
+        }
+    }
+
+    // MARK: Reorder mode
+
+    private func moveReorderItem(_ index: Int, _ direction: Int) {
+        let target = index + direction
+        guard reorderList.indices.contains(target) else { return }
+        reorderList.swapAt(index, target)
+    }
+
+    private func reorderListView(_ ctx: WorkoutPageContext) -> some View {
+        let notes = ExerciseNoteStore(store: store.kvStore)
+        let workoutId = ctx.plan.effectiveWorkoutType ?? ""
+        let variantId = ctx.plan.effectiveVariantId ?? WorkoutVariant.defaultId
+        return VStack(spacing: 8) {
+            ForEach(Array(reorderList.enumerated()), id: \.element.id) { index, exercise in
+                let note = notes.getExerciseNote(
+                    workoutId: workoutId, variantId: variantId, exerciseId: exercise.id, username: username)
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(exercise.name)
+                            .font(GampetooFont.font(size: 14, weight: .medium))
+                            .foregroundStyle(.white).lineLimit(1)
+                        if !note.isEmpty {
+                            Text(note)
+                                .font(GampetooFont.font(size: 11))
+                                .foregroundStyle(GampetooColors.avocadoYellow.opacity(0.8)).lineLimit(1)
+                        }
+                        if exercise.supersetGroupId != nil {
+                            HStack(spacing: 4) {
+                                Image(systemName: "bolt").font(.system(size: 10, weight: .semibold))
+                                Text("سوپرست").font(GampetooFont.font(size: 10, weight: .semibold))
+                            }
+                            .foregroundStyle(GampetooColors.avocadoYellow)
+                            .padding(.top, 2)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                    HStack(spacing: 4) {
+                        reorderArrow("chevron.up", disabled: index == 0) { moveReorderItem(index, -1) }
+                        reorderArrow("chevron.down", disabled: index == reorderList.count - 1) { moveReorderItem(index, 1) }
+                    }
+                }
+                .padding(12)
+                .gampetooGlassChip(cornerRadius: 12)
+            }
+        }
+    }
+
+    private func reorderArrow(_ systemName: String, disabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: systemName)
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 32, height: 32)
+                .gampetooGlassChip(cornerRadius: 8)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(disabled)
+        .opacity(disabled ? 0.3 : 1)
+    }
+
+    private func reorderButtons(_ ctx: WorkoutPageContext) -> some View {
+        HStack(spacing: 12) {
+            Button { reorderMode = false } label: {
+                Text("انصراف")
+                    .font(GampetooFont.font(size: 14, weight: .medium))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity).padding(.vertical, 12)
+                    .gampetooGlassChip(cornerRadius: 16)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+
+            Button { saveReorder(ctx) } label: {
+                Text("ذخیره ترتیب")
+                    .font(GampetooFont.font(size: 14, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity).padding(.vertical, 12)
+                    .gampetooGlassAction(cornerRadius: 16)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private func saveReorder(_ ctx: WorkoutPageContext) {
+        if let key = ctx.orderKey {
+            store.workoutEngine.setExerciseOrder(reorderList.map(\.id), orderKey: key, username: username)
+            GampetooWatchContext.push(store: store)
+        }
+        reorderMode = false
+        tick += 1
+    }
+
+    // MARK: - Actions
+
+    private func toggle(_ exercise: Exercise) {
+        store.toggleExercise(exercise.id)
+        tick += 1
+        pushExternalContexts()
+    }
+
+    private func setLogged(_ exercise: Exercise, completed: Int, total: Int, ctx: WorkoutPageContext) {
+        let seconds = store.nutritionEngine.getAppSettings(username: username).restSeconds
+        RestTimerController.shared.start(
+            exerciseId: exercise.id, exerciseName: exercise.name, seconds: seconds,
+            context: .init(
+                workoutTitle: ctx.workout?.title ?? "تمرین امروز", completedSets: completed, totalSets: total,
+                completedExercises: ctx.exercises.filter { ctx.checkedIds.contains($0.id) }.count,
+                totalExercises: ctx.exercises.count))
+        pushExternalContexts()
+    }
+
+    private func finishWalk(_ calories: Int?) {
+        walkConfirmOpen = false
+        WorkoutCompletionService.finishWalk(store: store, calories: calories)
+        RestTimerController.shared.endAll()
+        tick += 1
+        pushExternalContexts()
+    }
+
+    private func forgotConfirmed() {
+        reorderMode = false
+        changingPlan = false
+        tick += 1
+        pushExternalContexts()
+    }
+
+    // MARK: - Overlays
+
+    private var completeSheet: some View {
+        let ctx = confirmOpen ? makeContext() : nil
+        let checked = ctx?.exercises.filter { ctx?.checkedIds.contains($0.id) == true } ?? []
+        let calories = ctx.map {
+            WorkoutCompletionService.estimateCheckedCalories(store: store, exercises: $0.exercises, checkedIds: $0.checkedIds)
+        } ?? 0
+        return WorkoutCompleteSheet(
+            isPresented: $confirmOpen,
+            workoutTitle: ctx?.workout?.title ?? "",
+            exercises: checked.count,
+            sets: checked.reduce(0) { $0 + $1.sets },
+            calories: calories,
+            addToActivity: $addCaloriesToActivity,
+            onCancel: { confirmOpen = false; resetKey += 1 },
+            onConfirm: {
+                confirmOpen = false
+                guard let ctx else { return }
+                WorkoutCompletionService.completeWorkout(
+                    store: store, plan: ctx.plan, workoutTitle: ctx.workout?.title ?? "",
+                    checkedCalories: calories, addToActivity: addCaloriesToActivity)
+                RestTimerController.shared.endAll()
+                tick += 1
+                pushExternalContexts()
+            })
+    }
+
+    private var editChoiceOverlay: some View {
+        Color.clear
+            .allowsHitTesting(false)
+            .gampetooModal(isPresented: $editChoiceOpen) {
+                let ctx = makeContext()
+                VStack(spacing: 12) {
+                    Text("ویرایش تمرین امروز")
+                        .font(GampetooFont.font(size: 18, weight: .bold))
+                        .foregroundStyle(.white)
+
+                    TrainingPrimaryButton(title: "تغییر ترتیب") {
+                        editChoiceOpen = false
+                        reorderList = ctx.ordered
+                        reorderMode = true
+                    }
+                    editChoiceButton("تغییر تمرین‌ها و ست‌ها") {
+                        editChoiceOpen = false
+                        if let type = ctx.plan.workoutType { onOpenWorkoutLibrary(type) }
+                    }
+                    if ctx.plan.canChangePlan {
+                        editChoiceButton("تغییر پلن امروز") {
+                            editChoiceOpen = false
+                            store.workoutEngine.setSelectedVariant(nil, username: username)
+                            changingPlan = true
+                            tick += 1
+                        }
+                    }
+                    TrainingGhostButton(title: "بستن") { editChoiceOpen = false }
+                }
+            }
+    }
+
+    private func editChoiceButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(GampetooFont.font(size: 16, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .gampetooSelectorPill(cornerRadius: 16)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(GampetooPressScaleStyle())
+    }
+}
+
+/// Re-renders an exercise card each second while a rest timer applies to it, so the in-card rest chip counts down.
+/// The `TimelineView` is always present (only its period changes) so the card keeps its identity and local state.
+private struct RestAwareCard<Card: View>: View {
+    let exerciseId: String
+    @ViewBuilder let card: (Int?) -> Card
+
+    var body: some View {
+        let controller = RestTimerController.shared
+        let active = controller.timer(forExercise: exerciseId) != nil
+        TimelineView(.periodic(from: .now, by: active ? 1 : 3600)) { ctx in
+            card(controller.timer(forExercise: exerciseId, now: ctx.date)?.secondsLeft(now: ctx.date))
         }
     }
 }

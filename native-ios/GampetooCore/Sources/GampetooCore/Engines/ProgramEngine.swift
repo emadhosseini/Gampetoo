@@ -5,7 +5,7 @@ import Foundation
 /// days advance automatically).
 public final class ProgramEngine: @unchecked Sendable {
     private let store: KeyValueStore
-    private let seedLoader: SeedDataLoader
+    let seedLoader: SeedDataLoader
     private let onUserMutation: (String, String) -> Void
 
     public init(
