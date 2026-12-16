@@ -63,7 +63,7 @@ public extension Notification.Name {
 /// so Dynamic Island / Lock Screen buttons execute immediately even when the app
 /// is suspended, and stay 100% in sync with the WebView & Apple Watch.
 public enum GampetooLiveActivityBridge {
-    public static let appGroupId = "group.com.gampetoo.app"
+    public static let appGroupId = "group.com.gampetoo.app.native"
     private static let metaKey = "gampetoo_live_activity_meta_v1"
     private static let pendingActionsKey = "gampetoo_pending_live_activity_actions_v1"
     private static let widgetSnapshotKey = "gampetoo_widget_snapshot_v1"

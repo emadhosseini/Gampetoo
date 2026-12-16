@@ -8,11 +8,77 @@
 
 /* Begin PBXBuildFile section */
 		A10000010000000000000001 /* GampetooCore in Frameworks */ = {isa = PBXBuildFile; productRef = A20000010000000000000001 /* GampetooCore */; };
+		BE0000010000000000000001 /* GampetooWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B0100010000000000000001 /* GampetooWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BE0000020000000000000001 /* GampetooWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = B0100020000000000000001 /* GampetooWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BE0000030000000000000001 /* GampetooWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B0100030000000000000001 /* GampetooWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BC0000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B0400010000000000000001;
+			remoteInfo = GampetooWidgets;
+		};
+		BC0000020000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B0400020000000000000001;
+			remoteInfo = GampetooWatch;
+		};
+		BC0000030000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B0400030000000000000001;
+			remoteInfo = GampetooWatchWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BF0000010000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BE0000010000000000000001,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BF0000030000000000000001 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				BE0000020000000000000001,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BF0000020000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BE0000030000000000000001,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A30000010000000000000001 /* GampetooNative.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GampetooNative.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A30000020000000000000001 /* Config/Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
+		B0100010000000000000001 /* GampetooWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GampetooWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0100020000000000000001 /* GampetooWatch.app */ = {isa = PBXFileReference; explicitFileType = "wrapper.application"; includeInIndex = 0; path = GampetooWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0100030000000000000001 /* GampetooWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GampetooWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -23,6 +89,27 @@
 			);
 			target = A70000010000000000000001 /* GampetooNative */;
 		};
+		B0200010000000000000001 = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = B0400010000000000000001 /* GampetooWidgets */;
+		};
+		B0200020000000000000001 = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = B0400020000000000000001 /* GampetooWatch */;
+		};
+		B0200030000000000000001 = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = B0400030000000000000001 /* GampetooWatchWidgets */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +119,30 @@
 				A40000010000000000000001 /* Exceptions for "GampetooApp" folder in "GampetooNative" target */,
 			);
 			path = GampetooApp;
+			sourceTree = "<group>";
+		};
+		B0300010000000000000001 /* GampetooWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B0200010000000000000001,
+			);
+			path = GampetooWidgets;
+			sourceTree = "<group>";
+		};
+		B0300020000000000000001 /* GampetooWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B0200020000000000000001,
+			);
+			path = GampetooWatch;
+			sourceTree = "<group>";
+		};
+		B0300030000000000000001 /* GampetooWatchWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B0200030000000000000001,
+			);
+			path = GampetooWatchWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -45,6 +156,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B0600010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0600020000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0600030000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -52,6 +184,9 @@
 			isa = PBXGroup;
 			children = (
 				A50000010000000000000001 /* GampetooApp */,
+				B0300010000000000000001 /* GampetooWidgets */,
+				B0300020000000000000001 /* GampetooWatch */,
+				B0300030000000000000001 /* GampetooWatchWidgets */,
 				A30000020000000000000001 /* Config/Base.xcconfig */,
 				A60000030000000000000001 /* Products */,
 			);
@@ -61,6 +196,9 @@
 			isa = PBXGroup;
 			children = (
 				A30000010000000000000001 /* GampetooNative.app */,
+				B0100030000000000000001 /* GampetooWatchWidgets.appex */,
+				B0100020000000000000001 /* GampetooWatch.app */,
+				B0100010000000000000001 /* GampetooWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -75,10 +213,14 @@
 				A90000010000000000000001 /* Sources */,
 				A60000010000000000000001 /* Frameworks */,
 				A90000020000000000000001 /* Resources */,
+				BF0000010000000000000001 /* Embed Foundation Extensions */,
+				BF0000030000000000000001 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				BD0000010000000000000001 /* PBXTargetDependency */,
+				BD0000020000000000000001 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A50000010000000000000001 /* GampetooApp */,
@@ -90,6 +232,68 @@
 			productName = GampetooNative;
 			productReference = A30000010000000000000001 /* GampetooNative.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B0400010000000000000001 /* GampetooWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0800010000000000000001;
+			buildPhases = (
+				B0500010000000000000001 /* Sources */,
+				B0600010000000000000001 /* Frameworks */,
+				B0700010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B0300010000000000000001 /* GampetooWidgets */,
+			);
+			name = GampetooWidgets;
+			productName = GampetooWidgets;
+			productReference = B0100010000000000000001 /* GampetooWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B0400020000000000000001 /* GampetooWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0800020000000000000001;
+			buildPhases = (
+				B0500020000000000000001 /* Sources */,
+				B0600020000000000000001 /* Frameworks */,
+				B0700020000000000000001 /* Resources */,
+				BF0000020000000000000001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BD0000030000000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B0300020000000000000001 /* GampetooWatch */,
+			);
+			name = GampetooWatch;
+			productName = GampetooWatch;
+			productReference = B0100020000000000000001 /* GampetooWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B0400030000000000000001 /* GampetooWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0800030000000000000001;
+			buildPhases = (
+				B0500030000000000000001 /* Sources */,
+				B0600030000000000000001 /* Frameworks */,
+				B0700030000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B0300030000000000000001 /* GampetooWatchWidgets */,
+			);
+			name = GampetooWatchWidgets;
+			productName = GampetooWatchWidgets;
+			productReference = B0100030000000000000001 /* GampetooWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -120,12 +324,36 @@
 			projectRoot = "";
 			targets = (
 				A70000010000000000000001 /* GampetooNative */,
+				B0400010000000000000001 /* GampetooWidgets */,
+				B0400020000000000000001 /* GampetooWatch */,
+				B0400030000000000000001 /* GampetooWatchWidgets */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		A90000020000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0700010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0700020000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0700030000000000000001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -142,7 +370,46 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B0500010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0500020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0500030000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BD0000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0400010000000000000001 /* GampetooWidgets */;
+			targetProxy = BC0000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		BD0000020000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0400020000000000000001 /* GampetooWatch */;
+			targetProxy = BC0000020000000000000001 /* PBXContainerItemProxy */;
+		};
+		BD0000030000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0400030000000000000001 /* GampetooWatchWidgets */;
+			targetProxy = BC0000030000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		AC0000010000000000000001 /* Debug */ = {
@@ -210,6 +477,128 @@
 			};
 			name = Release;
 		};
+		B0900010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = GampetooWidgets/GampetooWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YZ37YD3BVG;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GampetooWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.gampetoo.app.native.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		B0A00010000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = GampetooWidgets/GampetooWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YZ37YD3BVG;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GampetooWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.gampetoo.app.native.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		B0900020000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GampetooWatch/GampetooWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YZ37YD3BVG;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GampetooWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.gampetoo.app.native.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		B0A00020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GampetooWatch/GampetooWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YZ37YD3BVG;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GampetooWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.gampetoo.app.native.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		B0900030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = GampetooWatchWidgets/GampetooWatchWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YZ37YD3BVG;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GampetooWatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.gampetoo.app.native.watchkitapp.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		B0A00030000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = GampetooWatchWidgets/GampetooWatchWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YZ37YD3BVG;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GampetooWatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.gampetoo.app.native.watchkitapp.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -227,6 +616,33 @@
 			buildConfigurations = (
 				AC0000030000000000000001 /* Debug */,
 				AC0000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0800010000000000000001 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0900010000000000000001 /* Debug */,
+				B0A00010000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0800020000000000000001 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0900020000000000000001 /* Debug */,
+				B0A00020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0800030000000000000001 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0900030000000000000001 /* Debug */,
+				B0A00030000000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -81,6 +81,10 @@ public struct RootShellView: View {
         }
         .onChange(of: store.revision) { _, _ in
             pushWidgetSnapshot()
+            GampetooWatchContext.push(store: store)
+        }
+        .onChange(of: store.isSignedIn) { _, signedIn in
+            if signedIn { GampetooExternalActions.shared.drain() }
         }
     }
 

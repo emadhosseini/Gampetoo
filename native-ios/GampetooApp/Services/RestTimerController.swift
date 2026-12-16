@@ -25,7 +25,7 @@ import ActivityKit
 ///   correct after backgrounding / lock. Call `refresh()` on `scenePhase == .active` (the controller also
 ///   does so itself via `UIApplication.didBecomeActiveNotification`).
 /// - `restSeconds <= 0` => `start` is a no-op returning false (web: only starts when `restSeconds > 0`).
-/// - Persisted state (App Group `group.com.gampetoo.app`, `UserDefaults` key `gampetoo_rest_timer_v1`) is the JSON of
+/// - Persisted state (App Group `group.com.gampetoo.app.native`, `UserDefaults` key `gampetoo_rest_timer_v1`) is the JSON of
 ///   `ActiveRestTimer` = `{ exerciseId?, exerciseName, endAt (epoch ms), totalSeconds }`, identical to the web store payload,
 ///   so a future widget / Watch target can read it. The Live Activity uses `GampetooRestTimerAttributes`; the local
 ///   notification uses `GampetooLiveActivityBridge` (id `gampetoo_ios_rest_done`); Watch gets `restEndAtUnix`
@@ -68,7 +68,6 @@ public final class RestTimerController {
     @ObservationIgnored private var liveContext = LiveContext()
     @ObservationIgnored private var tickTask: Task<Void, Never>?
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
-    @ObservationIgnored private var observingActions = false
 
     private static var defaults: UserDefaults {
         UserDefaults(suiteName: GampetooLiveActivityBridge.appGroupId) ?? .standard
@@ -110,6 +109,8 @@ public final class RestTimerController {
     public func start(exerciseId: String?, exerciseName: String, seconds: Int, context: LiveContext? = nil) -> Bool {
         guard seconds > 0 else { return false }
         if let context { liveContext = context }
+        // "Complete next set" on the Dynamic Island needs to know which exercise is running.
+        GampetooLiveActivityBridge.saveMeta(exerciseId: exerciseId ?? "", defaultRestSeconds: seconds)
         let t = ActiveRestTimer(exerciseId: exerciseId, exerciseName: exerciseName,
                                 endAt: ActiveRestTimer.nowMs() + Double(seconds) * 1000, totalSeconds: seconds)
         apply(t, scheduleSideEffects: true)
@@ -140,7 +141,9 @@ public final class RestTimerController {
     }
 
     /// Adopt a timer coming from the Watch / Live Activity intent (`syncRestTimer`: `restEndAtUnix` in seconds; 0 clears).
-    public func syncFromExternal(restEndAtUnix: Double, restTotalSeconds: Int, exerciseName: String, exerciseId: String? = nil) {
+    public func syncFromExternal(restEndAtUnix: Double, restTotalSeconds: Int, exerciseName: String, exerciseId: String? = nil,
+                                 context: LiveContext? = nil) {
+        if let context { liveContext = context }
         guard restEndAtUnix * 1000 > ActiveRestTimer.nowMs() else {
             if active != nil { clear(updateLiveActivity: false, notifyWatch: false) }
             return
@@ -152,16 +155,8 @@ public final class RestTimerController {
         apply(t, scheduleSideEffects: true, notifyWatch: false)
     }
 
-    /// Opt-in: process `syncRestTimer` actions enqueued by Live Activity intents in the App Group queue.
-    /// NOTE: this drains the shared pending-action queue; other action types are ignored.
-    public func startObservingLiveActivityActions() {
-        guard !observingActions else { return }
-        observingActions = true
-        observers.append(NotificationCenter.default.addObserver(
-            forName: .gampetooLiveActivityAction, object: nil, queue: .main
-        ) { [weak self] _ in Task { @MainActor in self?.drainLiveActivityActions() } })
-        drainLiveActivityActions()
-    }
+    /// Workout progress currently shown on the Live Activity.
+    var currentLiveContext: LiveContext { liveContext }
 
     /// Re-evaluate against the wall clock (finishes if rest ended while backgrounded).
     public func refresh() {
@@ -216,14 +211,6 @@ public final class RestTimerController {
                 guard let self, !Task.isCancelled else { return }
                 self.refresh()
             }
-        }
-    }
-
-    private func drainLiveActivityActions() {
-        for action in GampetooLiveActivityBridge.drainPendingActions() where (action["type"] as? String) == "syncRestTimer" {
-            let end = (action["restEndAtUnix"] as? Double) ?? (action["restEndAtUnix"] as? NSNumber)?.doubleValue ?? 0
-            let total = (action["restTotalSeconds"] as? Int) ?? (action["restTotalSeconds"] as? NSNumber)?.intValue ?? 0
-            syncFromExternal(restEndAtUnix: end, restTotalSeconds: total, exerciseName: (action["exerciseName"] as? String) ?? "")
         }
     }
 

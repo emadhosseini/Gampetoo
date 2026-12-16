@@ -6,7 +6,7 @@ import GampetooCore
 /// so the Home/Lock Screen widgets can read it, then reloads their timelines.
 @MainActor
 enum GampetooWidgetSnapshot {
-    static let appGroup = "group.com.gampetoo.app"
+    static let appGroup = "group.com.gampetoo.app.native"
     static let defaultsKey = "gampetoo_widget_snapshot_v1"
 
     /// `getEffectiveProteinTarget(getLatestWeight(), getCalorieGoal() ?? "maintain")?.grams`:

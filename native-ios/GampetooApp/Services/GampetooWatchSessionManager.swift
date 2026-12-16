@@ -425,8 +425,8 @@ final class GampetooWatchSessionManager: NSObject {
                 )
             }
 
-            let isAppActive = UIApplication.shared.applicationState == .active
-            if self.isBridgeReady, isAppActive, let listener = self.onWatchAction {
+            // The handler is native, so it can apply actions in a background wake as well.
+            if self.isBridgeReady, let listener = self.onWatchAction {
                 listener(payload)
             } else {
                 self.enqueueAction(payload)

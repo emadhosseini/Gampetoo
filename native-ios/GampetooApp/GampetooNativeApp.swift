@@ -25,12 +25,15 @@ struct GampetooNativeApp: App {
         let rawAnon = (info?["SUPABASE_ANON_KEY"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         let config = SupabaseConfig(urlString: rawUrl, anonKey: rawAnon)
 
-        self._store = State(initialValue: GampetooStore(
+        let store = GampetooStore(
             kvStore: FileKeyValueStore.defaultStore(),
             supabaseConfig: config
-        ))
+        )
+        self._store = State(initialValue: store)
 
         GampetooWatchSessionManager.shared.activate()
+        // In `init`, not a view: Watch messages and Live Activity buttons can launch the app in the background.
+        MainActor.assumeIsolated { GampetooExternalActions.shared.install(store: store) }
     }
 
     var body: some Scene {
